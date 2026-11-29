@@ -2000,17 +2000,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#managing-indexes-during-deletion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Managing indexes during deletion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#defining-termination-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3304,17 +3293,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#managing-indexes-during-deletion" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Managing indexes during deletion
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#defining-termination-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3471,11 +3449,6 @@ delete, query and filter, and metadata options.</p>
 <td><code>-m</code>, <code>--delete-mode=&lt;mode&gt;</code></td>
 <td>Delete mode: <code>delete</code>, <code>terminate</code>.</td>
 <td><code>terminate</code></td>
-</tr>
-<tr>
-<td><code>--index-mode=&lt;mode&gt;</code></td>
-<td>Index mode: keep, drop, drop_create. Consider dropping indexes when processing large quantities of data.</td>
-<td><code>keep</code></td>
 </tr>
 <tr>
 <td><code>--preview</code></td>
@@ -3829,27 +3802,6 @@ thus <code>invalid</code> at that date:</p>
 <li>The validity options override the <code>"validity"</code> setting of the query in a
   <a href="../delete-config/#validity-options">configuration file</a>.</li>
 </ul>
-</div>
-<h3 id="managing-indexes-during-deletion">Managing indexes during deletion<a class="headerlink" href="#managing-indexes-during-deletion" title="Link to this headline for referencing">¶</a></h3>
-<p>When deleting data, database indexes are updated in real time, which can slow down the delete process, especially
-with large databases. The <code>--index-mode</code> option offers the following modes for handling indexes during the delete
-operation:</p>
-<ul>
-<li><code>keep</code>: The indexes remain unchanged. This is the default mode.</li>
-<li><code>drop</code>: The indexes are removed before the delete operation starts, improving delete performance.</li>
-<li><code>drop_create</code>: Similar to <code>drop</code>, but the indexes are re-created after the deletion completes, ensuring they are
-  available for subsequent queries.</li>
-</ul>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Dropping and re-creating indexes can also take a significant amount of time, depending on the size of the database. This
-mode is beneficial when deleting large amounts of features. However, as the database grows, the overhead of dropping and
-re-creating indexes may outweigh the benefits, especially when deleting smaller sets of features.</p>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>The <a href="../index-command/"><code>index</code></a> command allows you to manage indexes independently of the delete operation, giving you
-greater control over index handling.</p>
 </div>
 <h3 id="defining-termination-metadata">Defining termination metadata<a class="headerlink" href="#defining-termination-metadata" title="Link to this headline for referencing">¶</a></h3>
 <p>When running in <code>terminate</code> mode, the metadata of the affected features in the database can be updated to track
