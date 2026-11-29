@@ -32,12 +32,12 @@ For more details on the global options and usage hints, see [here](cli.md#option
 
 ### Delete options
 
-| Option                       | Description                                                                                              | Default value |
-|------------------------------|----------------------------------------------------------------------------------------------------------|---------------|
-| `--temp-dir=<dir>`           | Store temporary files in this directory.                                                                 |               |
-| `-m`, `--delete-mode=<mode>` | Delete mode: `delete`, `terminate`.                                                                      | `terminate`   |
-| `--preview`                  | Run in preview mode. Features will not be deleted.                                                       |               |
-| `-c`, `--commit=<number>`    | Commit changes after deleting this number of features.                                                   |               |
+| Option                       | Description                                            | Default value |
+|------------------------------|--------------------------------------------------------|---------------|
+| `--temp-dir=<dir>`           | Store temporary files in this directory.               |               |
+| `-m`, `--delete-mode=<mode>` | Delete mode: `delete`, `terminate`.                    | `terminate`   |
+| `--preview`                  | Run in preview mode. Features will not be deleted.     |               |
+| `-c`, `--commit=<number>`    | Commit changes after deleting this number of features. |               |
 
 ### Metadata options for termination operation
 
