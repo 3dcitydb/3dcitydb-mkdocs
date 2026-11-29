@@ -23,10 +23,19 @@ The Metadata module is **extensible**, allowing the addition of user-defined typ
 to store domain-specific data not covered by CityGML. As a result, the 3DCityDB `v5` fully supports the
 CityGML [Application Domain Extension (ADE)](https://docs.ogc.org/is/20-010/20-010.html#toc66) mechanism.
 
-![metadata module](assets/metadata-module.png)
-/// figure-caption
-Metadata module of the 3DCityDB `v5` relational schema.
-///
+=== "PostgreSQL"
+
+    ![metadata module](assets/metadata-module.png)
+    /// figure-caption
+    Metadata module of the 3DCityDB `v5` relational schema for PostgreSQL/PostGIS.
+    ///
+
+=== "Oracle"
+
+    ![metadata module for Oracle](assets/metadata-module-oracle.png)
+    /// figure-caption
+    Metadata module of the 3DCityDB `v5` relational schema for Oracle.
+    ///
 
 ## `NAMESPACE` table
 
@@ -575,19 +584,21 @@ hierarchical structure for complex data types within the `PROPERTY` table. See
 ## `DATABASE_SRS` table
 
 The `DATABASE_SRS` table holds information about the Coordinate Reference System (CRS) of the 3DCityDB `v5` instance.
-This CRS is defined during the [database setup](./../first-steps/setup.md) and applies to all geometries stored in
+This CRS is defined during the database setup ([PostgreSQL](./../first-steps/setup.md), [Oracle](./../first-steps/setup-oracle.md)) and applies to all geometries stored in
 the 3DCityDB (with a few exceptions, such as implicit geometries). The `DATABASE_SRS` table contains only two columns
 with the following meanings:
 
 | Column     | Description                                                                                                                                                   |
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `srid`     | The database-specific SRID (**S**patial **R**eference **ID**) of the CRS defined for the 3DCityDB instance. The SRID is typically identical to the EPSG code. |
+| `srid`     | The database-specific SRID (**S**patial **R**eference **ID**) of the CRS defined for the 3DCityDB instance. The SRID is typically identical to the EPSG code. In Oracle, the SRID must be defined in `MDSYS.CS_SRS`. |
 | `srs_name` | The OGC-compliant name of the CRS. The `srs_name` is, for instance, written to CityGML/CityJSON files when exporting data from the database.                  |
 
 !!! tip
     The coordinate reference system can be changed at any time after setup using the database function
-    `citydb_pkg.change_schema_srid`. However, **changing the values directly in the `DATABASE_SRS` table will have no impact
-    on the geometries stored in the database**. Refer to the [database functions section](../3dcitydb/db-functions.md) for more information.
+    `citydb_pkg.change_schema_srid` (PostgreSQL) or `citydb_srs_admin.change_schema_srid` (Oracle). However, **changing
+    the values directly in the `DATABASE_SRS` table will have no impact on the geometries stored in the database**. Refer to
+    the database functions section for [PostgreSQL](../3dcitydb/db-functions.md#crs-functions) or
+    [Oracle](../3dcitydb/db-functions-oracle.md#crs-functions) for more information.
 
 ## `ADE` table
 

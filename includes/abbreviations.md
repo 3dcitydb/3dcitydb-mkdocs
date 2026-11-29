@@ -12,3 +12,4 @@
 *[JDK]: Java Development Kit
 *[JVM]: Java Virtual Machine
 *[JDBC]: Java Database Connectivity
+*[PDB]: Pluggable Database

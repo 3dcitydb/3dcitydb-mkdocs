@@ -12,10 +12,16 @@ tags:
   - template database
 ---
 
+# Setting up a 3DCityDB
+
 The recommended way to set up a bare metal 3D City Database (3DCityDB) instance is by using the installation scripts
 provided as separate 3DCityDB download package. These scripts are also included in each `citydb-tool` distribution.
 Follow the [download instruction](../download.md) to obtain them. Alternatively, [use Docker :material-docker:](docker.md) for
 a simpler setup and deployment of a 3DCityDB instance.
+
+!!! info "Oracle"
+    This page describes the setup on PostgreSQL/PostGIS. To set up a 3DCityDB on Oracle AI Database, follow the
+    [Oracle setup instructions](setup-oracle.md).
 
 ## 3DCityDB setup steps
 

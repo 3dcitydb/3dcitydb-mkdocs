@@ -13,10 +13,19 @@ descriptions or definitions. Many CityGML properties are designed to take values
 or suggested by an authority within an organization or community, or more informally defined and used within an
 application domain.
 
-![codelist module](assets/codelist-module.png)
-/// figure-caption
-Codelist module of the 3DCityDB `v5` relational schema.
-///
+=== "PostgreSQL"
+
+    ![codelist module](assets/codelist-module.png)
+    /// figure-caption
+    Codelist module of the 3DCityDB `v5` relational schema for PostgreSQL/PostGIS.
+    ///
+
+=== "Oracle"
+
+    ![codelist module for Oracle](assets/codelist-module-oracle.png)
+    /// figure-caption
+    Codelist module of the 3DCityDB `v5` relational schema for Oracle.
+    ///
 
 ## `CODELIST` table
 
