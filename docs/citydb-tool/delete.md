@@ -36,7 +36,6 @@ For more details on the global options and usage hints, see [here](cli.md#option
 |------------------------------|----------------------------------------------------------------------------------------------------------|---------------|
 | `--temp-dir=<dir>`           | Store temporary files in this directory.                                                                 |               |
 | `-m`, `--delete-mode=<mode>` | Delete mode: `delete`, `terminate`.                                                                      | `terminate`   |
-| `--index-mode=<mode>`        | Index mode: keep, drop, drop_create. Consider dropping indexes when processing large quantities of data. | `keep`        |
 | `--preview`                  | Run in preview mode. Features will not be deleted.                                                       |               |
 | `-c`, `--commit=<number>`    | Commit changes after deleting this number of features.                                                   |               |
 
@@ -268,26 +267,6 @@ thus `invalid` at that date:
       start point is undefined.
     - The validity options override the `"validity"` setting of the query in a
       [configuration file](delete-config.md#validity-options).
-
-### Managing indexes during deletion
-
-When deleting data, database indexes are updated in real time, which can slow down the delete process, especially
-with large databases. The `--index-mode` option offers the following modes for handling indexes during the delete
-operation:
-
-- `keep`: The indexes remain unchanged. This is the default mode.
-- `drop`: The indexes are removed before the delete operation starts, improving delete performance.
-- `drop_create`: Similar to `drop`, but the indexes are re-created after the deletion completes, ensuring they are
-  available for subsequent queries.
-
-!!! note
-    Dropping and re-creating indexes can also take a significant amount of time, depending on the size of the database. This
-    mode is beneficial when deleting large amounts of features. However, as the database grows, the overhead of dropping and
-    re-creating indexes may outweigh the benefits, especially when deleting smaller sets of features.
-
-!!! tip
-    The [`index`](index-command.md) command allows you to manage indexes independently of the delete operation, giving you
-    greater control over index handling.
 
 ### Defining termination metadata
 
