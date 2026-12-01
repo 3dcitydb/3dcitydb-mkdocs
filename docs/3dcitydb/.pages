@@ -7,8 +7,14 @@ nav:
     - Appearance module: appearance-module.md
     - Metadata module: metadata-module.md
     - Codelist module: codelist-module.md
-  - db-scripts.md
-  - db-functions.md
+  - Database scripts:
+    - PostgreSQL: db-scripts.md
+    - Oracle: db-scripts-oracle.md
+  - Database functions:
+    - PostgreSQL: db-functions.md
+    - Oracle: db-functions-oracle.md
   - db-upgrade.md
-  - docker.md
+  - 3DCityDB Docker:
+    - PostgreSQL: docker.md
+    - Oracle: docker-oracle.md
   - ...
