@@ -114,6 +114,8 @@ The `--lod-mapping` option selects a specific refined LoD for a CityGML LoD, for
 belong to the CityGML LoD, so `2=1.2` is ignored with a warning. If a city object has no geometry in the given refined LoD,
 the mapping strategy is used for this city object instead.
 
+Both options can be combined. `--lod-mapping` sets the refined LoD for the CityGML LoDs it names, and `--lod-mapping-strategy` applies to all other CityGML LoDs. For example, `--lod-mapping=2=2.1 --lod-mapping-strategy=minimum` uses `2.1` for LoD 2 and the lowest refined LoD for all other LoDs.
+
 === "Linux"
 
     ```bash
