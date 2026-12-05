@@ -1255,6 +1255,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Delete functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clearing-a-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing a schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3029,6 +3046,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Delete functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#clearing-a-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clearing a schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3140,7 +3174,8 @@ processes and workflows and for integration with third-party tools.</p>
 <p class="admonition-title">Tip</p>
 <p>For PostgreSQL, the functions are written in <code>PL/pgSQL</code> and reside in a dedicated <code>citydb_pkg</code> schema. Since
 <code>citydb_pkg</code> is automatically added to the database <code>search_path</code> during setup, they can be called without explicitly
-specifying the schema as a prefix.</p>
+specifying the schema as a prefix. Explicit qualification remains possible when needed, for example
+<code>citydb_pkg.delete_feature()</code>.</p>
 </div>
 <h2 id="delete-functions">Delete functions<a class="headerlink" href="#delete-functions" title="Link to this headline for referencing">¶</a></h2>
 <p>The delete functions enable the removal of single or multiple city objects while automatically managing integrity
@@ -3160,9 +3195,9 @@ reimplementing their core functionality.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong><code>cleanup_schema</code></strong> <br><code>(schema_name TEXT)</code></td>
-<td><code>void</code></td>
-<td>Truncates all data tables</td>
+<td><strong><code>cleanup_schema</code></strong> <br><code>()</code> or <br><code>(schema_name TEXT)</code></td>
+<td><code>SETOF VOID</code></td>
+<td>Truncates all data tables, see <a href="#clearing-a-schema">Clearing a schema</a></td>
 </tr>
 <tr>
 <td><strong><code>delete_feature</code></strong><br><code>(pid bigint, schema_name TEXT)</code> or <br> <code>(pid_array bigint[], schema_name TEXT)</code></td>
@@ -3200,9 +3235,9 @@ reimplementing their core functionality.</p>
 <td>Deletes entries from <code>TEX_IMAGE</code> table<br>based on an <code>id</code> or <code>id</code> array</td>
 </tr>
 <tr>
-<td>**<code>delete_address</code>  **<br><code>(pid bigint, schema_name TEXT)</code> or <br> <code>(pid_array bigint[], schema_name TEXT)</code></td>
+<td><strong><code>delete_address</code></strong><br><code>(pid bigint, schema_name TEXT)</code> or <br> <code>(pid_array bigint[], schema_name TEXT)</code></td>
 <td><code>BIGINT</code> or<br><code>SETOF BIGINT</code></td>
-<td>Deletes entries from <code>ADDRESS</code> table<br>based on an id or id array</td>
+<td>Deletes entries from <code>ADDRESS</code> table<br>based on an <code>id</code> or <code>id</code> array</td>
 </tr>
 </tbody>
 </table>
@@ -3221,6 +3256,8 @@ successfully deleted entries as a <code>SETOF BIGINT</code>, allowing multiple e
 <p>All functions offer an optional <code>schema_name</code> parameter, allowing you to apply them to different database schemas within your
 PostgreSQL database. The provided target schema must contain a 3DCityDB <code>v5</code> instance. For more information, see
 <a href="#applying-functions-to-different-schemas">below</a>.</p>
+<p>Feature IDs in the input array that do not match a row in <code>FEATURE</code> are ignored and do not prevent matching features
+in the same array from being deleted.</p>
 <p>The following example demonstrates how to delete features based on a query result:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- delete a single feature by id</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">delete_feature</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">feature</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">;</span>
@@ -3264,19 +3301,30 @@ using the single-<code>id</code> version of <code>delete_feature</code>:</p>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When deleting a feature, all its subfeatures connected through
-<a href="../feature-module/#relationships"><code>contains</code></a> relationships (<code>val_relation_type = 1</code>), which are considered a part
-of the feature, are deleted as well. However, features connected through other relationship types are not deleted.
-The distinction is determined by the <code>val_relation_type</code> column of the
-<a href="../feature-module/#property-table"><code>PROPERTY</code></a> table. A subfeature that is also contained by another feature is kept.
-If all its remaining parents are terminated, the subfeature is terminated with
-<a href="#terminate-functions"><code>terminate_feature</code></a>, because every feature below a terminated feature is terminated itself.</p>
+<p>When deleting a feature, its subfeatures connected through
+<a href="../feature-module/#relationships"><code>contains</code></a> relationships (<code>val_relation_type = 1</code>) are considered part of the
+feature and are deleted as well, unless another feature still contains them. A subfeature contained by several
+features is therefore only deleted together with its last parent. If all its remaining parents are terminated, the
+subfeature is terminated with <a href="#terminate-functions"><code>terminate_feature</code></a> instead, because every feature below a
+terminated feature is terminated itself. Features connected through other relationship types, such as
+<code>generalizesTo</code>, are independent features and are never deleted together with a feature that references them. The
+relationship type is stored in the <code>val_relation_type</code> column of the
+<a href="../feature-module/#property-table"><code>PROPERTY</code></a> table. Likewise, addresses and implicit geometries are only deleted
+with a feature or with <code>delete_property</code> if no other property references them anymore.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>The <code>cleanup_schema</code> function serves a specific purpose: it <strong>truncates all database tables</strong> with a single function call.
-This is the most convenient and fastest way to delete all content from your 3DCityDB <code>v5</code>. However, be cautious when using
-this function, as it cannot be rolled back.</p>
+<h3 id="clearing-a-schema">Clearing a schema<a class="headerlink" href="#clearing-a-schema" title="Link to this headline for referencing">¶</a></h3>
+<p>The <code>cleanup_schema</code> function removes all content from a schema with a single function call. This is the most
+convenient and fastest way to clean up an entire 3DCityDB <code>v5</code> instance and reset its state. In addition to truncating
+the data tables, it resets all sequences of the schema, which no other delete function does, so new IDs start again
+at their initial values. The metadata tables <code>ADE</code>, <code>DATATYPE</code>, <code>DATABASE_SRS</code>, <code>CODELIST</code>, <code>CODELIST_ENTRY</code>,
+<code>NAMESPACE</code>, and <code>OBJECTCLASS</code> are kept.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">-- remove all content from the citydb schema</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">cleanup_schema</span><span class="p">(</span><span class="s1">'citydb'</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>cleanup_schema</code> <strong>truncates all data tables</strong> of the schema and cannot be rolled back. Use it only on databases
+whose content can be discarded.</p>
 </div>
 <h2 id="terminate-functions">Terminate functions<a class="headerlink" href="#terminate-functions" title="Link to this headline for referencing">¶</a></h2>
 <p>The delete functions physically remove city objects from the 3DCityDB instance, helping keep the database streamlined
@@ -3319,14 +3367,14 @@ subfeatures, while its parent remains active. Other relationship types are not t
 if no active parent still references it. Features that are already terminated are left unchanged and keep their
 termination date; their subfeatures are not traversed, because they are already terminated.</p>
 <p>The following example demonstrates how to terminate a single feature based on its database <code>id</code>.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">terminate_feature</span><span class="p">(</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="mi">2060316</span><span class="p">,</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="s1">'{</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s1">        "reason_for_update": "test reason",</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s1">        "updating_person": "test person",</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s1">        "lineage": "test lineage"</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="s1">    }'</span><span class="p">::</span><span class="n">jsonb</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">);</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">terminate_feature</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="mi">2060316</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="s1">'{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s1">        "reason_for_update": "test reason",</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s1">        "updating_person": "test person",</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s1">        "lineage": "test lineage"</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s1">    }'</span><span class="p">::</span><span class="n">jsonb</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">);</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -3506,7 +3554,7 @@ and manage schemas.</p>
 </table>
 <p>The functions <code>get_current_schema</code> and <code>set_current_schema</code> simplify managing the active 3DCityDB schema. While <code>get_current_schema</code>
 returns the schema currently set in the <code>search_path</code>, <code>set_current_schema</code> updates it to the specified name. The
-<code>local</code> parameter controls the scope of the change: when set to true (default), it applies the current transaction only;
+<code>local</code> parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, <code>set_current_schema</code> automatically
 includes required schemas like <code>citydb_pkg</code> and <code>public</code>.</p>
 <p>The <code>schema_exists</code> function can be used to verify whether the specified schema is a valid 3DCityDB data schema.</p>
