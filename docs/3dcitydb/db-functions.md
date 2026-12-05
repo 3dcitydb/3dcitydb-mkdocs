@@ -14,7 +14,8 @@ processes and workflows and for integration with third-party tools.
 !!! tip
     For PostgreSQL, the functions are written in `PL/pgSQL` and reside in a dedicated `citydb_pkg` schema. Since
     `citydb_pkg` is automatically added to the database `search_path` during setup, they can be called without explicitly
-    specifying the schema as a prefix.
+    specifying the schema as a prefix. Explicit qualification remains possible when needed, for example
+    `citydb_pkg.delete_feature()`.
 
 ## Delete functions
 
@@ -29,7 +30,7 @@ The available delete functions are listed below.
 
 | Function                                                                                                              | Return type                    | Description                                                                       |
 |-----------------------------------------------------------------------------------------------------------------------|--------------------------------|-----------------------------------------------------------------------------------|
-| **`cleanup_schema`** <br/>`(schema_name TEXT) `                                                                       | `void`                         | Truncates all data tables                                                         |
+| **`cleanup_schema`** <br/>`()` or <br/>`(schema_name TEXT)`                                                           | `SETOF VOID`                   | Truncates all data tables, see [Clearing a schema](#clearing-a-schema)            |
 | **`delete_feature`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`           | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `FEATURE` table<br/>based on an `id` or `id` array           |
 | **`delete_property`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`          | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `PROPERTY` table<br/>based on an `id` or `id` array          |
 | **`delete_geometry_data`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`     | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `GEOMETRY_DATA` table<br/>based on an `id` or `id` array     |
@@ -37,7 +38,7 @@ The available delete functions are listed below.
 | **`delete_appearance`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`        | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `APPEARANCE` table<br/>based on an `id` or `id` array        |
 | **`delete_surface_data`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`      | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `SURFACE_DATA` table<br/>based on an `id` or `id` array      |
 | **`delete_tex_image`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`         | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `TEX_IMAGE` table<br/>based on an `id` or `id` array         |
-| **`delete_address`  **<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`         | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `ADDRESS` table<br/>based on an id or id array               |                                                                      |
+| **`delete_address`**<br/>`(pid bigint, schema_name TEXT)` or <br/> `(pid_array bigint[], schema_name TEXT)`           | `BIGINT` or<br/>`SETOF BIGINT` | Deletes entries from `ADDRESS` table<br/>based on an `id` or `id` array           |
 
 Most delete functions are provided in two forms:
 
@@ -51,6 +52,9 @@ successfully deleted entries as a `SETOF BIGINT`, allowing multiple entries to b
 All functions offer an optional `schema_name` parameter, allowing you to apply them to different database schemas within your
 PostgreSQL database. The provided target schema must contain a 3DCityDB `v5` instance. For more information, see
 [below](#applying-functions-to-different-schemas).
+
+Feature IDs in the input array that do not match a row in `FEATURE` are ignored and do not prevent matching features
+in the same array from being deleted.
 
 The following example demonstrates how to delete features based on a query result:
 
@@ -104,18 +108,33 @@ END $$;
 ```
 
 !!! note
-    When deleting a feature, all its subfeatures connected through
-    [`contains`](feature-module.md#relationships) relationships (`val_relation_type = 1`), which are considered a part
-    of the feature, are deleted as well. However, features connected through other relationship types are not deleted.
-    The distinction is determined by the `val_relation_type` column of the
-    [`PROPERTY`](feature-module.md#property-table) table. A subfeature that is also contained by another feature is kept.
-    If all its remaining parents are terminated, the subfeature is terminated with
-    [`terminate_feature`](#terminate-functions), because every feature below a terminated feature is terminated itself.
+    When deleting a feature, its subfeatures connected through
+    [`contains`](feature-module.md#relationships) relationships (`val_relation_type = 1`) are considered part of the
+    feature and are deleted as well, unless another feature still contains them. A subfeature contained by several
+    features is therefore only deleted together with its last parent. If all its remaining parents are terminated, the
+    subfeature is terminated with [`terminate_feature`](#terminate-functions) instead, because every feature below a
+    terminated feature is terminated itself. Features connected through other relationship types, such as
+    `generalizesTo`, are independent features and are never deleted together with a feature that references them. The
+    relationship type is stored in the `val_relation_type` column of the
+    [`PROPERTY`](feature-module.md#property-table) table. Likewise, addresses and implicit geometries are only deleted
+    with a feature or with `delete_property` if no other property references them anymore.
 
-!!! tip
-    The `cleanup_schema` function serves a specific purpose: it **truncates all database tables** with a single function call.
-    This is the most convenient and fastest way to delete all content from your 3DCityDB `v5`. However, be cautious when using
-    this function, as it cannot be rolled back.
+### Clearing a schema
+
+The `cleanup_schema` function removes all content from a schema with a single function call. This is the most
+convenient and fastest way to clean up an entire 3DCityDB `v5` instance and reset its state. In addition to truncating
+the data tables, it resets all sequences of the schema, which no other delete function does, so new IDs start again
+at their initial values. The metadata tables `ADE`, `DATATYPE`, `DATABASE_SRS`, `CODELIST`, `CODELIST_ENTRY`,
+`NAMESPACE`, and `OBJECTCLASS` are kept.
+
+```sql
+-- remove all content from the citydb schema
+SELECT cleanup_schema('citydb');
+```
+
+!!! warning
+    `cleanup_schema` **truncates all data tables** of the schema and cannot be rolled back. Use it only on databases
+    whose content can be discarded.
 
 ## Terminate functions
 
@@ -261,7 +280,7 @@ and manage schemas.
 
 The functions `get_current_schema` and `set_current_schema` simplify managing the active 3DCityDB schema. While `get_current_schema`
 returns the schema currently set in the `search_path`, `set_current_schema` updates it to the specified name. The
-`local` parameter controls the scope of the change: when set to true (default), it applies the current transaction only;
+`local` parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, `set_current_schema` automatically
 includes required schemas like `citydb_pkg` and `public`.
 
