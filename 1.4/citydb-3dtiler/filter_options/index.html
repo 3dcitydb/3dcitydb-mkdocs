@@ -3262,10 +3262,15 @@
 </ul>
 <h2 id="-filter-f">--filter (-f)<a class="headerlink" href="#-filter-f" title="Link to this headline for referencing">¶</a></h2>
 <p><abbr title="OGC Common Query Language">CQL2</abbr> filter expression. </p>
-<p>Use the attribute names listed in the advice.yml file exactly as they are written in the file ( Common pattern : <code>[NAMESPACE]_[PROPERTY]</code> ). Use <code>~geom</code> to refer to the geometry column.</p>
+<p>Use the attribute names listed in the advice.yml file in the file( Common pattern : <code>[NAMESPACE_ALIAS]_[PROPERTY_NAME]</code> .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (<code>\</code>) and double quote (<code>"</code>) to encapsulate the whole attribute name (i.e. <code>\"gen_地区計画\"</code> .) The terms <code>~geom</code>, <code>~class</code> and <code>~namespace</code> can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).</p>
+<details class="warning">
+<summary>there is known issue about the &lt;, &gt;, &lt;=, &gt;=</summary>
+<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).</p>
+</details>
 <ul>
-<li>Example : <code>--filter "gen_revision_jahr &gt;= 2021"</code></li>
-<li>Example : <code>s_overlaps(~geom,BBOX(9.978199, 53.541309, 10.010294, 53.557241, 4326)</code></li>
+<li>Example : <code>--filter "bldg_usage = '1100' AND S_INTERSECTS(~geom, POINT(29.52 41.38) )"</code></li>
+<li>Example : <code>--filter " \"gen_地区計画\" = '汐留西地区' AND S_WITHIN(~geom,BUFFER(POINT(139.754951 35.668526),0.0005))"</code></li>
+<li>Example : <code>--filter "S_OVERLAPS(~geom,BBOX(9.978199, 53.541309, 10.010294, 53.557241, 4326)"</code></li>
 </ul>
 <details class="warning">
 <summary>Must be wrapped in quotes</summary>
@@ -3277,9 +3282,16 @@ An example: <code>--filter "bldg_usage ='1100'"</code>. You can use the single q
 <p>If the selected spatial operator does not work with the 3D geometries, try to use : <code>'st_envelope(~geom)'</code> or <code>st_convexhull(~geom)</code> (would give more reliable results)</p>
 </details>
 <h2 id="-sql-filter">--sql-filter<a class="headerlink" href="#-sql-filter" title="Link to this headline for referencing">¶</a></h2>
-<p>The SQL Filter accepts WHERE conditions just as they are written in standard SQL queries. Use '~geom' to refer to the geometry column.</p>
+<p>The SQL Filter accepts WHERE conditions just as they are written in standard SQL queries. Use the attribute names listed in the advice.yml file in the file( Common pattern : <code>[NAMESPACE_ALIAS]_[PROPERTY_NAME]</code> .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (<code>\</code>) and double quote (<code>"</code>) to encapsulate the whole attribute name (i.e. <code>\"gen_地区計画\"</code> .) The terms <code>~geom</code>, <code>~class</code> and <code>~namespace</code> can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).</p>
+<details class="warning">
+<summary>there is known issue about the &lt;, &gt;, &lt;=, &gt;=</summary>
+<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).</p>
+</details>
 <ul>
-<li>Example : <code>bldg_usage = ‘residential’ AND bldg_height__measured_height &gt; 12.5</code> </li>
+<li>Example : <code>--sql-filter "bldg_usage = 'residential'"</code></li>
+<li>Example : <code>--sql-filter "~namespace &lt;&gt; 'dem'"</code></li>
+<li>Example : <code>--sql-filter " \"gen_地区計画\" = '汐留西地区' AND ST_DWITHIN(~geom,ST_BUFFER(ST_GEOMFROMTEXT('POINT(139.754951 35.668526)',6697),0.0005))"</code></li>
+<li>Example : <code>--sql-filter "bldg_usage like '4%' AND ST_INTERSECTS(ST_BUFFER(ST_GEOMFROMTEXT('LINESTRING(139.754951 35.668526, 139.753383 35.665119, 139.757382 35.663719)', 6697), 0.0003), ~geom)"</code></li>
 </ul>
 
 
