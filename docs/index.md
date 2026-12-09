@@ -18,7 +18,7 @@ tools to import, export, manage, analyse, and visualize virtual 3D city models o
     | - | - |
     | 3D City Database: | `5.2` |
     | citydb-tool: | `2.0` |
-    | citydb-3dtiler: | `1.0` |
+    | citydb-3dtiler: | `0.9.6-a |
 </div>
 
 ## Content overview
