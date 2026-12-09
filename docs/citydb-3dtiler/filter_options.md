@@ -76,10 +76,14 @@ This option can be used to specify the method of the boundary box usage as the f
 
 CQL2 filter expression. 
 
-Use the attribute names listed in the advice.yml file exactly as they are written in the file ( Common pattern : `[NAMESPACE]_[PROPERTY]` ). Use `~geom` to refer to the geometry column.
+Use the attribute names listed in the advice.yml file in the file( Common pattern : `[NAMESPACE_ALIAS]_[PROPERTY_NAME]` .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (`\`) and double quote (`"`) to encapsulate the whole attribute name (i.e. `\"gen_地区計画\"` .) The terms `~geom`, `~class` and `~namespace` can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).
 
-- Example : `--filter "gen_revision_jahr >= 2021"`
-- Example : `s_overlaps(~geom,BBOX(9.978199, 53.541309, 10.010294, 53.557241, 4326)`
+??? warning "there is known issue about the <, >, <=, >="
+    There is known issue about the comparison operators <, >, <=, >=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).
+
+- Example : `--filter "bldg_usage = '1100' AND S_INTERSECTS(~geom, POINT(29.52 41.38) )"`
+- Example : `--filter " \"gen_地区計画\" = '汐留西地区' AND S_WITHIN(~geom,BUFFER(POINT(139.754951 35.668526),0.0005))"`
+- Example : `--filter "S_OVERLAPS(~geom,BBOX(9.978199, 53.541309, 10.010294, 53.557241, 4326)"`
 
 ??? warning "Must be wrapped in quotes"
     Both SQL and CQL2 filters' arguments must be wrapped in quotes.
@@ -90,6 +94,12 @@ Use the attribute names listed in the advice.yml file exactly as they are writte
 
 ## --sql-filter
 
-The SQL Filter accepts WHERE conditions just as they are written in standard SQL queries. Use '~geom' to refer to the geometry column.
+The SQL Filter accepts WHERE conditions just as they are written in standard SQL queries. Use the attribute names listed in the advice.yml file in the file( Common pattern : `[NAMESPACE_ALIAS]_[PROPERTY_NAME]` .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (`\`) and double quote (`"`) to encapsulate the whole attribute name (i.e. `\"gen_地区計画\"` .) The terms `~geom`, `~class` and `~namespace` can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).
 
-- Example : `bldg_usage = ‘residential’ AND bldg_height__measured_height > 12.5` 
+??? warning "there is known issue about the <, >, <=, >="
+    There is known issue about the comparison operators <, >, <=, >=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).
+
+- Example : `--sql-filter "bldg_usage = 'residential'"`
+- Example : `--sql-filter "~namespace <> 'dem'"`
+- Example : `--sql-filter " \"gen_地区計画\" = '汐留西地区' AND ST_DWITHIN(~geom,ST_BUFFER(ST_GEOMFROMTEXT('POINT(139.754951 35.668526)',6697),0.0005))"`
+- Example : `--sql-filter "bldg_usage like '4%' AND ST_INTERSECTS(ST_BUFFER(ST_GEOMFROMTEXT('LINESTRING(139.754951 35.668526, 139.753383 35.665119, 139.757382 35.663719)', 6697), 0.0003), ~geom)"`
