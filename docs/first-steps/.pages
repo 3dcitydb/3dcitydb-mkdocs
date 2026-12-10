@@ -1,7 +1,9 @@
 nav:
   - index.md
   - requirements.md
-  - setup.md
+  - Setting up a 3DCityDB:
+    - PostgreSQL: setup.md
+    - Oracle: setup-oracle.md
   - citydb-tool.md
   - docker.md
   - migration.md

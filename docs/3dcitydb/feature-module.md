@@ -13,10 +13,19 @@ The Feature module defines the tables for storing city objects, including their 
 with other features, geometries, and appearances. It provides a streamlined yet powerful framework capable of
 representing all city objects defined in CityGML.
 
-![feature module](assets/feature-module.png)
-/// figure-caption
-Feature module of the 3DCityDB `v5` relational schema.
-///
+=== "PostgreSQL"
+
+    ![feature module](assets/feature-module.png)
+    /// figure-caption
+    Feature module of the 3DCityDB `v5` relational schema for PostgreSQL/PostGIS.
+    ///
+
+=== "Oracle"
+
+    ![feature module for Oracle](assets/feature-module-oracle.png)
+    /// figure-caption
+    Feature module of the 3DCityDB `v5` relational schema for Oracle.
+    ///
 
 ## `FEATURE` table
 
