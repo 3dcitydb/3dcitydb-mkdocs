@@ -3556,7 +3556,7 @@ and manage schemas.</p>
 returns the schema currently set in the <code>search_path</code>, <code>set_current_schema</code> updates it to the specified name. The
 <code>local</code> parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, <code>set_current_schema</code> automatically
-includes required schemas like <code>citydb_pkg</code> and <code>public</code>.</p>
+includes required schemas like <code>citydb_pkg</code> and <code>public</code>. A <code>NULL</code> schema name raises an error.</p>
 <p>The <code>schema_exists</code> function can be used to verify whether the specified schema is a valid 3DCityDB data schema.</p>
 <h2 id="applying-functions-to-different-schemas">Applying functions to different schemas<a class="headerlink" href="#applying-functions-to-different-schemas" title="Link to this headline for referencing">¶</a></h2>
 <p>The 3DCityDB supports using multiple data schemas within the same PostgreSQL database. The default schema
@@ -3566,7 +3566,7 @@ schemas is included in the 3DCityDB software package and is documented <a href="
 target schema. If this parameter is provided, the function temporarily sets the database <code>search_path</code> to the given
 schema, making it the active schema for that operation. This change to the <code>search_path</code> applies only for the duration
 of the current transaction — not the entire session. This ensures that any change to the <code>search_path</code> remains isolated
-and does not affect other operations outside the transaction, helping to avoid unintended side effects.</p>
+and does not affect other operations outside the transaction, helping to avoid unintended side effects. Passing <code>NULL</code> as <code>schema_name</code> raises an error.</p>
 <p>If <code>schema_name</code> is omitted, the function uses the schema currently set in the <code>search_path</code>. This offers
 flexibility, allowing users to configure the <code>search_path</code> according to their needs before calling any 3DCityDB
 database functions.</p>
