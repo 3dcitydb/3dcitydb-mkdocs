@@ -282,7 +282,7 @@ The functions `get_current_schema` and `set_current_schema` simplify managing th
 returns the schema currently set in the `search_path`, `set_current_schema` updates it to the specified name. The
 `local` parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, `set_current_schema` automatically
-includes required schemas like `citydb_pkg` and `public`.
+includes required schemas like `citydb_pkg` and `public`. A `NULL` schema name raises an error.
 
 The `schema_exists` function can be used to verify whether the specified schema is a valid 3DCityDB data schema.
 
@@ -296,7 +296,7 @@ Most of the database functions accept an optional `schema_name` parameter to spe
 target schema. If this parameter is provided, the function temporarily sets the database `search_path` to the given
 schema, making it the active schema for that operation. This change to the `search_path` applies only for the duration
 of the current transaction — not the entire session. This ensures that any change to the `search_path` remains isolated
-and does not affect other operations outside the transaction, helping to avoid unintended side effects.
+and does not affect other operations outside the transaction, helping to avoid unintended side effects. Passing `NULL` as `schema_name` raises an error.
 
 If `schema_name` is omitted, the function uses the schema currently set in the `search_path`. This offers
 flexibility, allowing users to configure the `search_path` according to their needs before calling any 3DCityDB
