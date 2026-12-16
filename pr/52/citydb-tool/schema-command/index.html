@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/52" style="font-weight: 600;">
-    🔍 Preview of pull request #52 (commit 4060747) — not the official documentation.
+    🔍 Preview of pull request #52 (commit 6383160) — not the official documentation.
   </a>
   
 
@@ -3473,8 +3473,8 @@ to <a href="../cql2-properties/#finding-properties-and-data-types">find properti
 <p>For more details on the database connection options and usage hints, see <a href="../database/#using-command-line-options">here</a>.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Link to this headline for referencing">¶</a></h2>
 <h3 id="listing-all-types">Listing all types<a class="headerlink" href="#listing-all-types" title="Link to this headline for referencing">¶</a></h3>
-<p>Without a type name, the <code>schema describe</code> command lists all feature types, followed by all data types, each with the
-beginning of its description. Use this list to find the name of a type.</p>
+<p>Without a type name, the <code>schema describe</code> command lists the names of all feature types and data types. Use this list to
+find the name of a type.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3495,18 +3495,24 @@ beginning of its description. Use this list to find the name of a type.</p>
 </div>
 </div>
 </div>
-<p>The list is divided into two parts, shortened here to a few types:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>=== Feature types ===
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>...
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bldg:Building                          A Building is a free-standing, self-supporting construction that is roofed, us...
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bldg:BuildingPart                      A BuildingPart is a physical or functional subdivision of a Building. It would...
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>...
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>=== Data types ===
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>...
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>con:Elevation                          Elevation is a data type that includes the elevation value itself and informat...
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>con:Height                             Height represents a vertical distance (measured or estimated) between a low re...
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>...
+<p>The list is divided into three parts, shortened here to a few types:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>=== Top-level feature types ===
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bldg:Building
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>brid:Bridge
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>...
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>=== Feature types ===
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>...
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>bldg:Building
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>bldg:BuildingConstructiveElement
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>...
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>=== Data types ===
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>...
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>con:Elevation
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>con:Height
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>...
 </span></code></pre></div>
+<p>The top-level feature types come first and are repeated in the complete list of feature types. Data types whose name
+starts with <code>ADEOf</code> are not listed. They are only extension points for ADEs and have no properties.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The types are read from the <a href="../../3dcitydb/metadata-module/">metadata tables</a> of the database you connect to. The
