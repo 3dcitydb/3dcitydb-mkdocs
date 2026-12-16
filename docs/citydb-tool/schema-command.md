@@ -233,7 +233,6 @@ The JSON output is always an array with one object per type. The following examp
     "abstract": false,
     "topLevel": true,
     "superType": "bldg:AbstractBuilding",
-    "subTypes": [],
     "properties": [
       {
         "name": "core:boundary",
@@ -258,7 +257,8 @@ The JSON output is always an array with one object per type. The following examp
 ```
 
 The JSON output contains the same information as the console output and always includes the descriptions of the
-properties. The following names are not self-explanatory:
+properties. Names without a value are left out, for example `subTypes` if a type has no subtypes. The following names
+are not self-explanatory:
 
 | Property                 | Description                                                                                                                      |
 |--------------------------|----------------------------------------------------------------------------------------------------------------------------------|
