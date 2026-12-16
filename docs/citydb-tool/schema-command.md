@@ -48,8 +48,8 @@ For more details on the database connection options and usage hints, see [here](
 
 ### Listing all types
 
-Without a type name, the `schema describe` command lists all feature types, followed by all data types, each with the
-beginning of its description. Use this list to find the name of a type.
+Without a type name, the `schema describe` command lists the names of all feature types and data types. Use this list to
+find the name of a type.
 
 === "Linux"
 
@@ -71,20 +71,27 @@ beginning of its description. Use this list to find the name of a type.
         -p mySecret
     ```
 
-The list is divided into two parts, shortened here to a few types:
+The list is divided into three parts, shortened here to a few types:
 
 ```text
+=== Top-level feature types ===
+bldg:Building
+brid:Bridge
+...
 === Feature types ===
 ...
-bldg:Building                          A Building is a free-standing, self-supporting construction that is roofed, us...
-bldg:BuildingPart                      A BuildingPart is a physical or functional subdivision of a Building. It would...
+bldg:Building
+bldg:BuildingConstructiveElement
 ...
 === Data types ===
 ...
-con:Elevation                          Elevation is a data type that includes the elevation value itself and informat...
-con:Height                             Height represents a vertical distance (measured or estimated) between a low re...
+con:Elevation
+con:Height
 ...
 ```
+
+The top-level feature types come first and are repeated in the complete list of feature types. Data types whose name
+starts with `ADEOf` are not listed. They are only extension points for ADEs and have no properties.
 
 !!! note
     The types are read from the [metadata tables](../3dcitydb/metadata-module.md) of the database you connect to. The
