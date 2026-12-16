@@ -32,6 +32,7 @@ citydb [OPTIONS] COMMAND
 | [`export`](export.md)                 | [Export data in a supported format.](export.md)                                      |
 | [`delete`](delete.md)                 | [Delete features from the database.](delete.md)                                      |
 | [`index`](index-command.md)           | [Perform index operations.](index-command.md)                                        |
+| [`schema`](schema-command.md)         | [Perform schema operations.](schema-command.md)                                      |
 
 !!! note
     If [plugins](#plugins) are registered for citydb-tool, they may extend the command list by adding their own

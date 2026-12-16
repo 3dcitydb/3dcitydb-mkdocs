@@ -23,6 +23,7 @@ languages. For the general CQL2 concepts, it refers to the standard where approp
 !!! note
     The feature types, properties, and namespaces available in filters are defined by the schema mapping of the
     3DCityDB `v5`. The 3DCityDB `v5` data model implements the CityGML 3.0 Conceptual Model but is not identical to it.
+    Use the [`schema describe`](schema-command.md) command to look up the available types and their properties.
 
 ## Overview
 

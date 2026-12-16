@@ -14,6 +14,7 @@ nav:
     - CityJSON export: export-cityjson.md
   - delete.md
   - index-command.md
+  - schema-command.md
   - JSON configuration:
     - Configuration overview: config.md
     - Import configuration: import-config.md

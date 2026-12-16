@@ -24,7 +24,8 @@ A property is referenced by its name, optionally preceded by the alias of its na
 `con:height` or `core:name`. The namespace aliases are defined in the
 [`NAMESPACE`](../3dcitydb/metadata-module.md#namespace-table) table of the 3DCityDB `v5`, for example `core`, `bldg`,
 `con`, and `gen`. The available properties and their namespaces are defined by the JSON-based schema mapping of the
-feature types in the [`OBJECTCLASS`](../3dcitydb/metadata-module.md#objectclass-table) table.
+feature types in the [`OBJECTCLASS`](../3dcitydb/metadata-module.md#objectclass-table) table. Use the
+`schema describe` command to [look them up](#finding-properties-and-data-types).
 
 Property names are resolved against the feature types selected with the `--type-name` option. If several feature
 types are selected, their closest common supertype is used. Without `--type-name`, all top-level feature types are
@@ -195,6 +196,72 @@ Without the feature type step, `core:boundary.core:area > 10` fails, since `core
 
     For all other complex attributes, such as `core:ExternalReference`, the nested property must always be given in the
     path, for example `core:externalReference.core:targetResource`.
+
+## Finding properties and data types
+
+The [`schema describe`](schema-command.md) command shows the properties of a feature type and how they can be used in a
+filter. Start with the feature type you select with `--type-name`:
+
+```bash
+citydb schema describe [...] bldg:Building
+```
+
+The output lists the properties with their types. A few of them are shown here:
+
+```text
+Attributes:
+  core:creationDate              0..1  timestamp
+  con:elevation                  0..*  con:Elevation
+  con:height                     0..*  con:Height (double)
+  bldg:storeyHeightsAboveGround  0..1  core:MeasureOrNilReasonList (array)
+Geometries:
+  core:lod2Solid                 0..1  core:AbstractSolid
+Related objects:
+  core:boundary                  0..*  -> core:AbstractSpaceBoundary (contains)
+  bldg:address                   0..*  -> core:Address
+```
+
+The names in the first column are the steps of a property path. The last column shows how the path can continue and
+what the property can be compared with:
+
+| Last column                                        | Use in a filter                                                                                                      | Example                                               |
+|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| Value type, such as `timestamp` or `(double)`      | Compare the property directly with a literal of this type, see below.                                                | `con:height > 20`                                     |
+| Data type, such as `con:Height` or `con:Elevation` | Describe the data type and continue the path with one of its properties. This is required if no value type is given. | `con:height.con:status = 'measured'`                  |
+| `(array)` or, for example, `doubleArray`           | The property cannot be compared. Only `IS NULL` and `IS NOT NULL` are possible.                                      | `bldg:storeyHeightsAboveGround IS NOT NULL`           |
+| Geometry type                                      | Use the property in a [spatial predicate](cql2-predicates.md#spatial-predicates).                                    | `S_INTERSECTS(core:lod2Solid, POINT(458795 5438345))` |
+| Target type after the arrow (`->`)                 | Describe the target type or one of its subtypes and continue the path with one of its properties.                    | `bldg:address.core:city = 'Karlsruhe'`                |
+
+The value types correspond to the following literals:
+
+| Value type          | Literal                                                      | Example                                        |
+|---------------------|--------------------------------------------------------------|------------------------------------------------|
+| `string`            | [String](cql2-predicates.md#strings)                         | `bldg:roofType = '1000'`                       |
+| `integer`, `double` | [Number](cql2-predicates.md#numbers-and-booleans)            | `bldg:storeysAboveGround >= 5`                 |
+| `boolean`           | [Boolean](cql2-predicates.md#numbers-and-booleans)           | `TRUE`, `FALSE`                                |
+| `timestamp`         | [Date or timestamp](cql2-predicates.md#dates-and-timestamps) | `con:dateOfConstruction >= DATE('1990-01-01')` |
+
+Properties that can occur more than once, such as `con:height` with `0..*`, follow the rules for
+[multi-valued properties](#multi-valued-properties).
+
+The following steps show how to create a filter for buildings with a roof surface larger than 100 square meters:
+
+1. The description of `bldg:Building` contains the property `core:boundary`, which leads to features of type
+   `core:AbstractSpaceBoundary`. The path starts with `core:boundary`.
+2. `core:AbstractSpaceBoundary` has no property for the area. Its description lists `core:AbstractThematicSurface` as
+   one of its subtypes. Following the subtypes from there leads to `con:RoofSurface`.
+3. The description of `con:RoofSurface` contains the property `core:area`. Since this property is not defined for
+   `core:AbstractSpaceBoundary`, the feature type must be part of the path: `core:boundary.con:RoofSurface.core:area`.
+4. The type of `core:area` is shown as `core:QualifiedArea (double)`, so it can be compared with a number.
+
+```text
+core:boundary.con:RoofSurface.core:area > 100
+```
+
+!!! note
+    Generic attributes are not part of the schema, so `schema describe` does not list them. Use the [`info`](info.md)
+    command with the `--include-generic-attributes` option to find out which [generic attributes](#generic-attributes)
+    exist in the database.
 
 ## Conditions on path steps
 
