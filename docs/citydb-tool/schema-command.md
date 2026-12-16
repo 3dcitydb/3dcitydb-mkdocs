@@ -221,39 +221,45 @@ Without a type name, the JSON output contains the full details of all types.
     citydb schema describe [...] con:Height -o -
     ```
 
-The JSON output is always an array with one object per type. The following example shows the output for
-`bldg:Building`, shortened to two properties.
+The JSON output contains the name and version of the database and an array with one object per type. The following
+example shows the output for `bldg:Building`, shortened to two properties.
 
 ```json
-[
-  {
-    "name": "bldg:Building",
-    "kind": "featureType",
-    "description": "A Building is a free-standing, self-supporting construction ...",
-    "abstract": false,
-    "topLevel": true,
-    "superType": "bldg:AbstractBuilding",
-    "properties": [
-      {
-        "name": "core:boundary",
-        "description": "Relates to surfaces that bound the space.",
-        "type": "core:FeatureProperty",
-        "target": "core:AbstractSpaceBoundary",
-        "relationType": "contains",
-        "minOccurs": 0,
-        "maxOccurs": "unbounded"
-      },
-      {
-        "name": "con:height",
-        "description": "Specifies qualified heights of the construction above ground or below ground.",
-        "type": "con:Height",
-        "valueType": "double",
-        "minOccurs": 0,
-        "maxOccurs": "unbounded"
-      }
-    ]
-  }
-]
+{
+  "database": {
+    "name": "3D City Database",
+    "version": "5.2.0"
+  },
+  "types": [
+    {
+      "name": "bldg:Building",
+      "kind": "featureType",
+      "description": "A Building is a free-standing, self-supporting construction ...",
+      "abstract": false,
+      "topLevel": true,
+      "superType": "bldg:AbstractBuilding",
+      "properties": [
+        {
+          "name": "core:boundary",
+          "description": "Relates to surfaces that bound the space.",
+          "type": "core:FeatureProperty",
+          "target": "core:AbstractSpaceBoundary",
+          "relationType": "contains",
+          "minOccurs": 0,
+          "maxOccurs": "unbounded"
+        },
+        {
+          "name": "con:height",
+          "description": "Specifies qualified heights of the construction above ground or below ground.",
+          "type": "con:Height",
+          "valueType": "double",
+          "minOccurs": 0,
+          "maxOccurs": "unbounded"
+        }
+      ]
+    }
+  ]
+}
 ```
 
 The JSON output contains the same information as the console output and always includes the descriptions of the
@@ -262,6 +268,7 @@ are not self-explanatory:
 
 | Property                 | Description                                                                                                                      |
 |--------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| `database`               | Database from which the descriptions were created.                                                                               |
 | `kind`                   | `featureType` or `dataType`.                                                                                                     |
 | `valueType`              | [Value type](#value-types) of the property or data type. Not present if it cannot be compared.                                   |
 | `arrayType`              | Type of the array, given instead of `valueType` if the value is an array.                                                        |
