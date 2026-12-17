@@ -30,13 +30,28 @@ creates a database user and sets up the 3DCityDB schema for this user, following
 
 ## TL;DR
 
+!!! note "Password rules for `ORACLE_PWD`"
+    Replace `<theSecretPassword>` with your own password before running these commands. It must:
+
+    - be at least 15 characters long and start with a letter;
+    - contain at least two uppercase letters, two lowercase letters, and two digits;
+    - contain at least two special characters selected from `_`, `$`, and `#`;
+    - use only letters, digits, `_`, `$`, and `#`;
+    - not match the username, its reverse, or the database name, and not contain `oracle` in any casing;
+    - when changing an existing password, differ from the previous password by at least 8 characters;
+    - be no longer than 1,024 bytes (the Oracle AI Database 26ai maximum).
+
+!!! note "Oracle PDB names"
+    Replace `<PDB name>` in the run commands with the PDB service name for the selected base image: `FREEPDB1` for
+    Oracle AI Database Free or `ORCLPDB1` for Oracle AI Database Enterprise Edition. Use the actual PDB name for other images.
+
 === "Linux"
 
     ``` bash
     git clone https://github.com/3dcitydb/3dcitydb.git
     cd 3dcitydb
 
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
 
     docker run -d --name citydb-oracle -p 1521:1521 \
         -e ORACLE_PWD=<theSecretPassword> \
@@ -45,7 +60,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
         [-e SRS_NAME=<mySrsName>] \
         [-e CHANGELOG=<yes|no>] \
         [-e DB_USER=<username>] \
-        [-e ORACLE_PDB=<PDB name>] \
+        -e ORACLE_PDB=<PDB name> \
         -v citydb-oradata:/opt/oracle/oradata \
     3dcitydb-oracle
 
@@ -58,7 +73,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
     git clone https://github.com/3dcitydb/3dcitydb.git
     cd 3dcitydb
 
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
 
     docker run -d --name citydb-oracle -p 1521:1521 ^
         -e ORACLE_PWD=<theSecretPassword> ^
@@ -67,7 +82,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
         [-e SRS_NAME=<mySrsName>] ^
         [-e CHANGELOG=<yes|no>] ^
         [-e DB_USER=<username>] ^
-        [-e ORACLE_PDB=<PDB name>] ^
+        -e ORACLE_PDB=<PDB name> ^
         -v citydb-oradata:/opt/oracle/oradata ^
     3dcitydb-oracle
 
@@ -93,7 +108,7 @@ Clone the repository and run `docker build` from its root directory:
     ``` bash
     git clone https://github.com/3dcitydb/3dcitydb.git
     cd 3dcitydb
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
     ```
 
 === "Windows CMD"
@@ -101,7 +116,7 @@ Clone the repository and run `docker build` from its root directory:
     ``` bat
     git clone https://github.com/3dcitydb/3dcitydb.git
     cd 3dcitydb
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
     ```
 
 Docker builds the image for the CPU architecture of your machine. Images for `amd64` and `arm64` are both supported.
@@ -113,63 +128,66 @@ Docker builds the image for the CPU architecture of your machine. Images for `am
 
 ### Build arguments
 
-The following build arguments are supported. Pass them to `docker build` using `--build-arg <NAME>=<value>`.
+The following build-argument settings select one of the two recommended full Oracle base images. Pass each argument to `docker build` using `--build-arg <NAME>=<value>`. The examples below explicitly select the `latest` tag.
 
-| Build argument      | Default value                                 | Description                                                                                                                                             |
-|---------------------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `BASEIMAGE_NAME`    | `container-registry.oracle.com/database/free` | Name of the Oracle Database base image.                                                                                                                 |
-| `BASEIMAGE_TAG`     | `23.26.3.0`                                   | Tag of the Oracle Database base image.                                                                                                                  |
-| `BUILDER_IMAGE_TAG` | `21-jdk-jammy`                                | Tag of the Eclipse Temurin image used in the build stage.                                                                                               |
-| `CITYDB_VERSION`    | _version of the sources_                      | 3DCityDB version shown in the container log. If not set, the version is read from the `version.txt` file of the sources. Usually, there is no need to set it. |
+#### Oracle AI Database Free
+
+| Build argument      | Value for the recommended image                         | Description                                                                                                                                                  |
+|---------------------|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `BASEIMAGE_NAME`    | `container-registry.oracle.com/database/free`           | Oracle AI Database Free base image.                                                                                                                          |
+| `BASEIMAGE_TAG`     | `latest`                                                | Latest image tag in the Free repository. The Dockerfile default is `23.26.3.0`; pass `latest` explicitly to use the latest image.                              |
+| `BUILDER_IMAGE_TAG` | `21-jdk-jammy`                                          | Tag of the Eclipse Temurin image used in the build stage (Dockerfile default).                                                                                |
+| `CITYDB_VERSION`    | _omit to use the source version_                        | Version shown in the container log. If omitted, it is read from the source `version.txt` file.                                                               |
 
 /// table-caption
-Build arguments of the 3DCityDB Oracle Dockerfile.
+Build arguments for the recommended Oracle AI Database Free image.
 ///
+
+#### Oracle AI Database Enterprise Edition
+
+| Build argument      | Value for the recommended image                              | Description                                                                                                                                                  |
+|---------------------|--------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `BASEIMAGE_NAME`    | `container-registry.oracle.com/database/enterprise`          | Oracle AI Database Enterprise Edition base image.                                                                                                            |
+| `BASEIMAGE_TAG`     | `latest`                                                     | Latest image tag in the Enterprise Edition repository. The Dockerfile default is `23.26.3.0`; pass `latest` explicitly to use the latest image.                |
+| `BUILDER_IMAGE_TAG` | `21-jdk-jammy`                                               | Tag of the Eclipse Temurin image used in the build stage (Dockerfile default).                                                                                |
+| `CITYDB_VERSION`    | _omit to use the source version_                             | Version shown in the container log. If omitted, it is read from the source `version.txt` file.                                                               |
+
+/// table-caption
+Build arguments for the recommended Oracle AI Database Enterprise Edition image.
+///
+
+!!! note "Version-specific tags"
+    The Dockerfile's current default tag, `23.26.3.0`, corresponds to the full Oracle AI Database version `23.26.3.0.0`; the registry tag omits the final `.0` segment. Oracle's five-part release number identifies the major release, release-update year, update quarter, monthly recommended patch level, and recut level, respectively.
 
 ### Choose a base image
 
-The following examples show how to build the image on different Oracle Database base images.
+Oracle publishes additional database images and variants. The following two full images are the recommended choices for 3DCityDB. Oracle's [Container Registry guide](https://docs.oracle.com/en/operating-systems/oracle-linux/podman/registries.html#registry_ocr){target="blank"} uses Podman commands, but the registry requirements also apply to Docker: licensed images require sign-in and acceptance of their license terms, and Docker users authenticate with `docker login`.
 
-=== "Free"
+=== "Oracle AI Database Free"
 
-    Oracle AI Database 26ai Free is the default base image. It is free to use and can be pulled without signing in to the
-    Oracle Container Registry.
+    Oracle AI Database 26ai Free is available without signing in to the Oracle Container Registry. It is suitable for smaller 3DCityDB datasets that fit the Free Edition limits: up to 2 CPUs, 2 GB of RAM, and 12 GB of user data. See Oracle's [Free Edition licensing restrictions](https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html){target="blank"}.
 
-    ``` bash
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+    ```bash
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle:free \
+        --build-arg BASEIMAGE_NAME=container-registry.oracle.com/database/free \
+        --build-arg BASEIMAGE_TAG=latest .
     ```
 
-=== "Free (lite)"
+=== "Oracle AI Database Enterprise Edition"
 
-    The `lite` variants of the Free image are considerably smaller and start faster, but omit some database
-    components. They are well suited for testing, development, and CI pipelines. The 3DCityDB is tested with the
-    `lite` images.
+    Choose Enterprise Edition when a dataset or workload exceeds the Free Edition limits. Sign in to the Oracle Container Registry and accept the Enterprise Edition license terms before building:
 
-    ``` bash
-    docker build -f Dockerfile.oracle -t 3dcitydb-oracle:lite \
-        --build-arg BASEIMAGE_TAG=23.26.3.0-lite .
-    ```
-
-=== "Enterprise Edition"
-
-    The Enterprise Edition images require you to sign in to the Oracle Container Registry and to accept the license
-    terms of the `database/enterprise` repository on the registry website before you can pull them.
-
-    ``` bash
+    ```bash
     docker login container-registry.oracle.com
 
     docker build -f Dockerfile.oracle -t 3dcitydb-oracle:ee \
         --build-arg BASEIMAGE_NAME=container-registry.oracle.com/database/enterprise \
-        --build-arg BASEIMAGE_TAG=<tag> .
+        --build-arg BASEIMAGE_TAG=latest .
     ```
 
-    !!! warning
-        The 3DCityDB requires Oracle AI Database 26ai. Make sure the selected tag refers to a 26ai release. Also note
-        that the default PDB name of the Enterprise Edition images is `ORCLPDB1`, so you have to set the
-        [`ORACLE_PDB`](#usage-and-configuration) environment variable accordingly when running the container.
+    The Enterprise Edition image uses `ORCLPDB1` as its default PDB name. Set the [`ORACLE_PDB`](#usage-and-configuration) environment variable accordingly when starting the container.
 
-Refer to the [Oracle Container Registry](https://container-registry.oracle.com/ords/ocr/ba/database){target="blank"}
-for the list of available images and tags.
+Oracle also publishes additional images and variants, including Lite and release-update-specific tags. This guide recommends the full Free and Enterprise Edition images above. For image details and available tags, see the [Oracle Container Registry](https://container-registry.oracle.com/ords/ocr/ba/database){target="blank"}. The `latest` tag moves as Oracle publishes new images; check that it refers to a database release supported by the 3DCityDB version you are building.
 
 ## Usage and configuration
 
@@ -184,17 +202,16 @@ The following variables are read by the 3DCityDB startup script.
 | `SRS_NAME`           | The srsName to be used in CityGML exports. If this variable is not set, it is automatically created in the form `urn:ogc:def:crs,crs:EPSG::<SRID>[,crs:EPSG::<HEIGHT_EPSG>]`. If `SRS_NAME` is set, `HEIGHT_EPSG` is ignored.                                       |
 | `CHANGELOG`          | __yes__ or __no__ (default value) to specify whether the changelog extension should be created in the 3DCityDB instance.                                                                                                                                             |
 | `DB_USER`            | Name of the database user that owns the 3DCityDB instance. The user is created in the PDB if it does not exist. The default value is `citydb`.                                                                                                                       |
-| `ORACLE_PDB`         | Name of the pluggable database (PDB) in which the 3DCityDB instance is created. The default value is `FREEPDB1`, which is the PDB of the Free images. Set it to the PDB name of your base image when using other images, e.g., `ORCLPDB1` for the Enterprise Edition. |
+| `ORACLE_PDB`         | Name of the PDB in which the 3DCityDB instance is created. The suggested default PDB name is `FREEPDB1` for Oracle AI Database Free and `ORCLPDB1` for Enterprise Edition. If omitted, this variable defaults to `FREEPDB1`; set it to the PDB name of the selected base image. |
 
 /// table-caption
 Environment variables of the 3DCityDB Oracle image.
 ///
 
 !!! warning "Password rules"
-    The value of `ORACLE_PWD` is used unquoted in SQL statements and connection strings by the startup script. Use a
-    password that starts with a letter and only contains letters, digits, and the characters `_`, `$`, and `#`.
-    Also note that the same password is used for the administrative accounts and the 3DCityDB user. Change the passwords
-    after the first start if the container is not only used for testing.
+    The startup script uses `ORACLE_PWD` unquoted in SQL statements and connection strings. Follow the password rules in the
+    note under [TL;DR](#tl-dr). The same password is used for the administrative accounts and the 3DCityDB user. Change the
+    passwords after the first start if the container is not only used for testing.
 
 Additional options of the Oracle base images, such as `ORACLE_CHARACTERSET`, `ENABLE_ARCHIVELOG`, or
 `ENABLE_FORCE_LOGGING`, are documented in the
@@ -250,10 +267,15 @@ an existing instance, or start over with a new container and an empty data volum
 Oracle stores its data files in `/opt/oracle/oradata` inside the container. Mount a named volume or a host directory to
 this path to keep your 3DCityDB instance when the container is removed or the image is updated:
 
+!!! note
+    Replace `<theSecretPassword>` with your own password and `<PDB name>` with the PDB service name for the selected
+    base image, using the mapping in the Oracle PDB names note above.
+
 ``` bash
 docker run -d --name citydb-oracle -p 1521:1521 \
-    -e ORACLE_PWD=changeMe_1234 \
-    -e SRID=25832 \
+    -e ORACLE_PWD=<theSecretPassword> \
+    -e SRID=25832 \
+    -e ORACLE_PDB=<PDB name> \
     -v citydb-oradata:/opt/oracle/oradata \
 3dcitydb-oracle
 ```
@@ -267,13 +289,17 @@ docker run -d --name citydb-oracle -p 1521:1521 \
 The container listens on the default Oracle port `1521`. Use the `docker run -p` switch to expose it to the host. A
 container started with the command above hosts a 3DCityDB instance configured like this:
 
+!!! note
+    Replace `<PDB name>` below with the same PDB service name used for `ORACLE_PDB`: `FREEPDB1` for Free Edition or
+    `ORCLPDB1` for Enterprise Edition. Replace `<theSecretPassword>` with the password you provided to `ORACLE_PWD`.
+
 ``` text
 CONTAINER NAME    citydb-oracle
 DB HOST           localhost or 127.0.0.1
 DB PORT           1521
-DB SERVICE (PDB)  FREEPDB1
+DB SERVICE (PDB)  <PDB name>
 DB USER           citydb
-DB PASSWD         changeMe_1234
+DB PASSWD         <theSecretPassword>
 DB SRID           25832
 DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
 ```
@@ -281,12 +307,12 @@ DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
 SQL*Plus is included in the image, so you can open an SQL session inside the container:
 
 ``` bash
-docker exec -it citydb-oracle sqlplus citydb/changeMe_1234@FREEPDB1
+docker exec -it citydb-oracle sqlplus citydb/<theSecretPassword>@<PDB name>
 ```
 
 From the host or other machines, connect with any Oracle client using the service name of the PDB, for example
-`citydb@//localhost:1521/FREEPDB1` with SQL*Plus or SQLcl, or the JDBC URL
-`jdbc:oracle:thin:@//localhost:1521/FREEPDB1`.
+`citydb@//localhost:1521/<PDB name>` with SQL*Plus or SQLcl, or the JDBC URL
+`jdbc:oracle:thin:@//localhost:1521/<PDB name>`.
 
 ### Check the 3DCityDB instance
 

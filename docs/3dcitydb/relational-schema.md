@@ -83,8 +83,8 @@ In addition to the data types, the Oracle implementation of the schema has the f
 - **Schema:** All tables, sequences, and [PL/SQL packages](db-functions-oracle.md) are created in the schema of the
   database user that runs the setup. There is no separate schema for the database functions like `citydb_pkg` in
   PostgreSQL.
-- **Sequences:** Like in PostgreSQL, primary keys are populated from sequences named `<table>_SEQ` (e.g.,
-  `FEATURE_SEQ`), which are used as column default values.
+- **Sequences:** Like in PostgreSQL, primary keys in most tables are populated from sequences named `<table>_SEQ` (e.g.,
+  `FEATURE_SEQ`), which are used as column default values. The `NAMESPACE`, `OBJECTCLASS`, and `DATATYPE` tables use predefined IDs, while `DATABASE_SRS.SRID` is set from the selected CRS; these keys do not use sequences.
 - **Spatial metadata:** Every `SDO_GEOMETRY` column is registered in the Oracle spatial metadata view
   `USER_SDO_GEOM_METADATA` with the SRID of the 3DCityDB instance. Implicit geometries in the `implicit_geometry` column of
   the `GEOMETRY_DATA` table use local coordinates and are registered without SRID.

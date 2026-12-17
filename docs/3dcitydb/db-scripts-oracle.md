@@ -50,18 +50,22 @@ their tasks. The `connection-details` script serves a special purpose, as it def
 them. This includes the path to the SQL*Plus client, which is required by all scripts.
 
 Open the `connection-details` script with a text editor of your choice and enter the necessary information, as shown
-below. The meaning of each variable is explained in the [setup instructions](../first-steps/setup-oracle.md#step-3-edit-the-connection-details-script).
+below. The meaning of each variable and its default values are explained in the [setup instructions](../first-steps/setup-oracle.md#step-3-edit-the-connection-details-script).
+
+!!! note "Oracle PDB names"
+    Replace `<PDB name>` in the examples with the service name of the PDB for your database: `FREEPDB1` for Oracle AI
+    Database Free or `ORCLPDB1` for Enterprise Edition. Use the actual PDB name for other images.
 
 === "Linux"
 
     ```bash
     #!/bin/bash
     # Provide your database details here ------------------------------------------
-    export ORACLE_CLIENT=/opt/oracle/instantclient_[version]
-    export DB_HOST=localhost
-    export DB_PORT=1521
-    export ORACLE_PDB=FREEPDB1
-    export DB_USER=citydb_v5
+    export ORACLE_CLIENT=/opt/oracle/instantclient_<version>
+    export DB_HOST=<DB host>
+    export DB_PORT=<DB port>
+    export ORACLE_PDB=<PDB name>
+    export DB_USER=<DB user>
     #------------------------------------------------------------------------------
     ```
 
@@ -69,11 +73,11 @@ below. The meaning of each variable is explained in the [setup instructions](../
 
     ```bat
     :: Provide your database details here -----------------------------------------
-    set ORACLE_CLIENT=C:\oracle\instantclient_[version]
-    set DB_HOST=localhost
-    set DB_PORT=1521
-    set ORACLE_PDB=FREEPDB1
-    set DB_USER=citydb_v5
+    set ORACLE_CLIENT=C:\oracle\instantclient_<version>
+    set DB_HOST=<DB host>
+    set DB_PORT=<DB port>
+    set ORACLE_PDB=<PDB name>
+    set DB_USER=<DB user>
     ::-----------------------------------------------------------------------------
     ```
 
@@ -138,8 +142,9 @@ the scripts must be run from within the `sql-scripts` directory so that nested s
 | `grant-access.sql`     | `<GRANTEE> <SCHEMA_NAME> <ACCESS_MODE (RO\|RU\|RW)>` |
 | `revoke-access.sql`    | `<GRANTEE> <SCHEMA_NAME>`                   |
 
-Below is an example of how to invoke the `create-db.sql` script to set up a 3DCityDB `v5` instance. The required input
-parameters for this script are discussed in the [setup instructions](../first-steps/setup-oracle.md#3dcitydb-setup-steps).
+Below is an example of how to invoke the `create-db.sql` script to set up a 3DCityDB `v5` instance. Replace the
+connection-string placeholders with the values from `connection-details`. The required input parameters for this script
+are discussed in the [setup instructions](../first-steps/setup-oracle.md#3dcitydb-setup-steps).
 Refer to the [SQL*Plus documentation](https://docs.oracle.com/en/database/oracle/oracle-database/23/sqpug/){target="blank"}
 for more details on its usage and command-line options.
 
@@ -147,7 +152,7 @@ for more details on its usage and command-line options.
 
     ```bash
     cd /path/to/3dcitydb/oracle/sql-scripts
-    sqlplus -L "citydb_v5@localhost:1521/FREEPDB1" \
+    sqlplus -L "<DB user>@<DB host>:<DB port>/<PDB name>" \
         @create-db.sql 25832 "urn:ogc:def:crs:EPSG::25832" no
     ```
 
@@ -155,7 +160,7 @@ for more details on its usage and command-line options.
 
     ```bat
     cd /d C:\path\to\3dcitydb\oracle\sql-scripts
-    sqlplus -L "citydb_v5@localhost:1521/FREEPDB1" ^
+    sqlplus -L "<DB user>@<DB host>:<DB port>/<PDB name>" ^
         @create-db.sql 25832 "urn:ogc:def:crs:EPSG::25832" no
     ```
 
