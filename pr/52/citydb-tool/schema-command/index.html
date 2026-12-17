@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Describing the feature types and data types of the 3DCityDB">
+        <meta name="description" content="Listing and describing the feature types and data types of the 3DCityDB">
       
       
         <meta name="author" content="3DCityDB Steering Group">
@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/52" style="font-weight: 600;">
-    🔍 Preview of pull request #52 (commit 6383160) — not the official documentation.
+    🔍 Preview of pull request #52 (commit ecb6c15) — not the official documentation.
   </a>
   
 
@@ -1946,10 +1946,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#describe-options" class="md-nav__link">
+  <a href="#schema-list-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Describe options
+        Schema list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-describe-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema describe options
       
     </span>
   </a>
@@ -1973,6 +1984,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#usage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1985,10 +2007,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listing-all-types" class="md-nav__link">
+  <a href="#listing-types" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Listing all types
+        Listing types
       
     </span>
   </a>
@@ -2022,6 +2044,17 @@
     <span class="md-ellipsis">
       
         Value types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#including-generic-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Including generic attributes
       
     </span>
   </a>
@@ -3167,10 +3200,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#describe-options" class="md-nav__link">
+  <a href="#schema-list-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Describe options
+        Schema list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schema-describe-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema describe options
       
     </span>
   </a>
@@ -3194,6 +3238,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#usage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3206,10 +3261,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#listing-all-types" class="md-nav__link">
+  <a href="#listing-types" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Listing all types
+        Listing types
       
     </span>
   </a>
@@ -3243,6 +3298,17 @@
     <span class="md-ellipsis">
       
         Value types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#including-generic-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Including generic attributes
       
     </span>
   </a>
@@ -3318,16 +3384,17 @@
 
   <h1>Schema command</h1>
 
-<p>The <code>schema describe</code> command shows which feature types and data types are available in the 3DCityDB <code>v5</code>, which
-properties they have, and how they are related to each other.</p>
+<p>The <code>schema</code> command shows which feature types and data types are available in the 3DCityDB <code>v5</code>, which properties they
+have, and how they are related to each other. It provides <a href="#commands">subcommands</a> for listing and describing the types.</p>
 <p>This information is particularly useful for writing filters: it tells you the names of the properties, how to build a
 property path, and which values a property can be compared with. The <abbr title="OGC Common Query Language">CQL2</abbr> documentation explains how to use the output
 to <a href="../cql2-properties/#finding-properties-and-data-types">find properties and data types</a> for a filter.</p>
 <h2 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Link to this headline for referencing">¶</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;type&gt;...<span class="o">]</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>citydb<span class="w"> </span>schema<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND
 </span></code></pre></div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Link to this headline for referencing">¶</a></h2>
-<p>The <code>schema describe</code> command inherits global options from the main <a href="../cli/"><code>citydb</code></a> command.</p>
+<p>The <code>schema</code> command inherits global options from the main <a href="../cli/"><code>citydb</code></a> command. Additionally, the <code>schema list</code>
+and <code>schema describe</code> subcommands offer more options tailored to their respective tasks.</p>
 <h3 id="global-options">Global options<a class="headerlink" href="#global-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
@@ -3391,7 +3458,7 @@ to <a href="../cql2-properties/#finding-properties-and-data-types">find properti
 </tbody>
 </table>
 <p>For more details on the global options and usage hints, see <a href="../cli/#options">here</a>.</p>
-<h3 id="describe-options">Describe options<a class="headerlink" href="#describe-options" title="Link to this headline for referencing">¶</a></h3>
+<h3 id="schema-list-options">Schema list options<a class="headerlink" href="#schema-list-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
 <tr>
@@ -3403,7 +3470,35 @@ to <a href="../cql2-properties/#finding-properties-and-data-types">find properti
 <tbody>
 <tr>
 <td><code>[&lt;type&gt;...]</code></td>
-<td>Feature types and data types to describe, given as <code>[prefix:]name</code>. Without types, all types are listed.</td>
+<td>Types whose subtypes are listed, given as <code>[prefix:]name</code>. Without types, all types are listed.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--tree</code></td>
+<td>Show the type hierarchy as a tree.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The above options are only available for the <code>schema list</code> command.</p>
+<h3 id="schema-describe-options">Schema describe options<a class="headerlink" href="#schema-describe-options" title="Link to this headline for referencing">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;type&gt;...</code></td>
+<td>Feature types and data types to describe, given as <code>[prefix:]name</code>.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>Describe all types.</td>
 <td></td>
 </tr>
 <tr>
@@ -3416,8 +3511,19 @@ to <a href="../cql2-properties/#finding-properties-and-data-types">find properti
 <td>Print the descriptions of the properties on the console.</td>
 <td></td>
 </tr>
+<tr>
+<td><code>--include-generic-attributes</code></td>
+<td>Include generic attributes and their data types.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-s</code>, <code>--feature-scope=&lt;scope&gt;</code></td>
+<td>Feature scope: <code>all</code>, <code>active</code>. For <code>active</code>, only generic attributes of non-terminated features are considered.</td>
+<td><code>all</code></td>
+</tr>
 </tbody>
 </table>
+<p>The above options are only available for the <code>schema describe</code> command. Either type names or <code>--all</code> must be given.</p>
 <h3 id="database-connection-options">Database connection options<a class="headerlink" href="#database-connection-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
@@ -3471,14 +3577,36 @@ to <a href="../cql2-properties/#finding-properties-and-data-types">find properti
 </tbody>
 </table>
 <p>For more details on the database connection options and usage hints, see <a href="../database/#using-command-line-options">here</a>.</p>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Link to this headline for referencing">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../cli/#help-and-cli-documentation"><code>help</code></a></td>
+<td><a href="../cli/#help-and-cli-documentation">Display help information about the specified command.</a></td>
+</tr>
+<tr>
+<td><a href="#listing-types"><code>list</code></a></td>
+<td><a href="#listing-types">List feature types and data types of the database schema.</a></td>
+</tr>
+<tr>
+<td><a href="#describing-types"><code>describe</code></a></td>
+<td><a href="#describing-types">Describe feature types and data types with their properties.</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Link to this headline for referencing">¶</a></h2>
-<h3 id="listing-all-types">Listing all types<a class="headerlink" href="#listing-all-types" title="Link to this headline for referencing">¶</a></h3>
-<p>Without a type name, the <code>schema describe</code> command lists the names of all feature types and data types. Use this list to
-find the name of a type.</p>
+<h3 id="listing-types">Listing types<a class="headerlink" href="#listing-types" title="Link to this headline for referencing">¶</a></h3>
+<p>Use the <code>schema list</code> command to find the name of a type. Without a type name, it lists all feature types and data types.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>list<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-H<span class="w"> </span>localhost<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>-d<span class="w"> </span>citdb<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>-u<span class="w"> </span>citydb_user<span class="w"> </span><span class="se">\</span>
@@ -3486,7 +3614,7 @@ find the name of a type.</p>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb schema describe <span class="se">^</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb schema list <span class="se">^</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="se"> </span>   -H localhost <span class="se">^</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="se"> </span>   -d citdb <span class="se">^</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="se"> </span>   -u citydb_user <span class="se">^</span>
@@ -3495,81 +3623,118 @@ find the name of a type.</p>
 </div>
 </div>
 </div>
-<p>The list is divided into three parts, shortened here to a few types:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>=== Top-level feature types ===
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bldg:Building
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>brid:Bridge
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>...
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>=== Feature types ===
+<p>The list is divided into two parts, shortened here to a few types. Top-level feature types are marked.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>=== Feature types ===
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>...
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bldg:AbstractBuilding
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>bldg:Building (top-level)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>bldg:BuildingConstructiveElement
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>...
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>bldg:Building
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>bldg:BuildingConstructiveElement
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>...
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>=== Data types ===
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>=== Data types ===
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>...
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>con:Elevation
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>con:Height
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>...
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>con:Elevation
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>con:Height
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>...
 </span></code></pre></div>
-<p>The top-level feature types come first and are repeated in the complete list of feature types. Data types whose name
-starts with <code>ADEOf</code> are not listed. They are only extension points for ADEs and have no properties.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The types are read from the <a href="../../3dcitydb/metadata-module/">metadata tables</a> of the database you connect to. The
-command describes what can be stored in the database, not what it contains. Use the <a href="../info/"><code>info</code></a> command to find
-out which feature types and generic attributes are present in your data.</p>
-</div>
-<h3 id="describing-types">Describing types<a class="headerlink" href="#describing-types" title="Link to this headline for referencing">¶</a></h3>
-<p>To get the details of a type, pass its name. You can specify several types, and feature types and data types can be
-mixed. They are described in the given order.</p>
+<p>If you pass the name of a type, only this type and all its direct and indirect subtypes are listed. The <code>--tree</code> option
+shows the hierarchy instead of a sorted list. It can be used with and without type names.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building<span class="w"> </span>con:Height
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>con:AbstractConstruction
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>list<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>con:AbstractConstruction<span class="w"> </span>--tree
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>citydb schema describe [...] bldg:Building
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>citydb schema describe [...] bldg:Building con:Height
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>citydb schema list [...] con:AbstractConstruction
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>citydb schema list [...] con:AbstractConstruction --tree
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>For a given type, the tree also contains its supertypes. The type itself is marked with <code>*</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>=== Hierarchy of con:AbstractConstruction ===
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>core:AbstractObject
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>`-- core:AbstractFeature
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    `-- core:AbstractFeatureWithLifespan
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        `-- core:AbstractCityObject
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>            `-- core:AbstractSpace
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>                `-- core:AbstractPhysicalSpace
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>                    `-- core:AbstractOccupiedSpace
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>                        `-- * con:AbstractConstruction
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>                            |-- bldg:AbstractBuilding
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>                            |   |-- bldg:Building (top-level)
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>                            |   `-- bldg:BuildingPart
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>                            |-- brid:AbstractBridge
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>                            |   |-- brid:Bridge (top-level)
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>                            |   `-- brid:BridgePart
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>                            |-- con:OtherConstruction (top-level)
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>                            `-- tun:AbstractTunnel
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>                                |-- tun:Tunnel (top-level)
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>                                `-- tun:TunnelPart
+</span></code></pre></div>
+<p>Data types whose name starts with <code>ADEOf</code> are not listed. They are only extension points for ADEs and have no properties.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The types are read from the <a href="../../3dcitydb/metadata-module/">metadata tables</a> of the database you connect to. The
+command shows what can be stored in the database, not what it contains. Use the <a href="../info/"><code>info</code></a> command to find out
+which feature types are present in your data.</p>
+</div>
+<h3 id="describing-types">Describing types<a class="headerlink" href="#describing-types" title="Link to this headline for referencing">¶</a></h3>
+<p>To get the details of a type, pass its name to the <code>schema describe</code> command. You can specify several types, and feature
+types and data types can be mixed. They are described in the given order. Use <code>--all</code> to describe all types, for example
+to <a href="#writing-json">write them to a JSON file</a>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building<span class="w"> </span>con:Height
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>citydb schema describe [...] bldg:Building
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>citydb schema describe [...] bldg:Building con:Height
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>The prefix can be omitted, in which case upper and lower case are ignored. For example, <code>building</code> is the same as
-<code>bldg:Building</code>. With a prefix, the name must be written exactly as shown in the list of types.</p>
+<code>bldg:Building</code>. With a prefix, the name must be written exactly as shown in the list of types. The same rules apply to
+the <code>schema list</code> command.</p>
 <h3 id="reading-the-output">Reading the output<a class="headerlink" href="#reading-the-output" title="Link to this headline for referencing">¶</a></h3>
 <p>The following example shows the output for <code>bldg:Building</code>, shortened to a few properties. The timestamps and log levels
 in front of each line are omitted.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>=== bldg:Building (top-level feature type) ===
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Description: A Building is a free-standing, self-supporting construction that is roofed, usually walled, ...
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Supertype: bldg:AbstractBuilding
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Subtypes: none
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Attributes:
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  core:identifier                    0..1  string
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    core:codeSpace                   1..1  string
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>  core:name                          0..*  core:Code (string)
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>  core:creationDate                  0..1  timestamp
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>  con:elevation                      0..*  con:Elevation
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>  con:height                         0..*  con:Height (double)
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>  bldg:storeysAboveGround            0..1  core:Integer (integer)
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>  bldg:storeyHeightsAboveGround      0..1  core:MeasureOrNilReasonList (array)
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>  ...
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>Geometries:
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>  core:envelope                      0..1  core:Envelope
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>  core:lod2Solid                     0..1  core:AbstractSolid
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>  depr:lod4Solid                     0..1  core:AbstractSolid
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>  ...
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>Related objects:
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>  core:generalizesTo                 0..*  -&gt; core:AbstractCityObject (relates)
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>  core:boundary                      0..*  -&gt; core:AbstractSpaceBoundary (contains)
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>  bldg:address                       0..*  -&gt; core:Address
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>  ...
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>=== bldg:Building (top-level feature type, object class 901) ===
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Description: A Building is a free-standing, self-supporting construction that is roofed, usually walled, ...
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Supertype: bldg:AbstractBuilding
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Subtypes: none
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Attributes:
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  core:identifier                    0..1  string
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    core:codeSpace                   1..1  string
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  core:name                          0..*  core:Code (string)
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  core:creationDate                  0..1  timestamp
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  con:elevation                      0..*  con:Elevation
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  con:height                         0..*  con:Height (double)
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>  bldg:storeysAboveGround            0..1  core:Integer (integer)
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>  bldg:storeyHeightsAboveGround      0..1  core:MeasureOrNilReasonList (array)
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>  ...
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>Geometries:
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>  core:envelope                      0..1  core:Envelope
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>  core:lod2Solid                     0..1  core:AbstractSolid
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>  depr:lod4Solid                     0..1  core:AbstractSolid
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>  ...
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>Related objects:
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>  core:generalizesTo                 0..*  -&gt; core:AbstractCityObject (relates)
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>  core:boundary                      0..*  -&gt; core:AbstractSpaceBoundary (contains)
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>  bldg:address                       0..*  -&gt; core:Address
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>  ...
 </span></code></pre></div>
 <p>The first lines describe the type itself:</p>
 <ul>
-<li>The title contains the name and the kind of the type. Feature types can be abstract or top-level.</li>
-<li><code>Supertype</code> and <code>Subtypes</code> only list the direct relatives. Describe these types to follow the hierarchy further.</li>
+<li>The title contains the name and the kind of the type. Feature types can be abstract or top-level. The number is the ID
+  of the feature type in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code>OBJECTCLASS</code></a> table.</li>
+<li><code>Supertype</code> and <code>Subtypes</code> only list the direct relatives. Use <a href="#listing-types"><code>schema list --tree</code></a> to see the
+  complete hierarchy.</li>
 <li><code>Value type</code> is only shown for data types that have a value, see <a href="#value-types">below</a>.</li>
 </ul>
 <p>The properties include those inherited from all supertypes. They are ordered from general to specific, so that the
@@ -3616,16 +3781,16 @@ is only referenced.</p>
 <p>The value type shows which values a property can be compared with, for example in a <a href="../cql2/"><abbr title="OGC Common Query Language">CQL2</abbr> filter</a>. The
 possible value types are <code>string</code>, <code>integer</code>, <code>double</code>, <code>boolean</code>, and <code>timestamp</code>.</p>
 <p>Some complex data types use one of their own properties as value. Describe the data type to see which one:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>=== con:Height (data type) ===
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Description: Height represents a vertical distance (measured or estimated) between a low reference and a high reference.
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Supertype: none
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Subtypes: none
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Value type: double (from con:value)
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>Attributes:
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  con:highReference  1..1  core:Code (string)
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>  con:lowReference   1..1  core:Code (string)
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>  con:status         1..1  core:String (string)
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>  con:value          1..1  core:Measure (double)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>=== con:Height (data type) ===
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Description: Height represents a vertical distance (measured or estimated) between a low reference and a high reference.
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Supertype: none
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Subtypes: none
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Value type: double (from con:value)
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>Attributes:
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  con:highReference  1..1  core:Code (string)
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>  con:lowReference   1..1  core:Code (string)
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>  con:status         1..1  core:String (string)
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>  con:value          1..1  core:Measure (double)
 </span></code></pre></div>
 <p>There are two special cases:</p>
 <ul>
@@ -3634,65 +3799,136 @@ possible value types are <code>string</code>, <code>integer</code>, <code>double
 <li><strong>Arrays</strong>: The property stores a list in a single value, shown as <code>array</code> or, for example, <code>doubleArray</code>. Such
   values cannot be compared.</li>
 </ul>
-<h3 id="writing-json">Writing JSON<a class="headerlink" href="#writing-json" title="Link to this headline for referencing">¶</a></h3>
-<p>The descriptions can also be written as JSON using the <code>--output</code> option. If a file path is provided, the JSON output
-will be written to that file. If <code>-</code> is specified instead of a file path, the JSON output will be written to <code>stdout</code>.
-Without a type name, the JSON output contains the full details of all types.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
+<h3 id="including-generic-attributes">Including generic attributes<a class="headerlink" href="#including-generic-attributes" title="Link to this headline for referencing">¶</a></h3>
+<p>Generic attributes are not part of the schema but are defined by the data. Use the <code>--include-generic-attributes</code> option
+to add the generic attributes that are stored for the described feature types. They are listed after the properties:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>types.json<span class="w">            </span><span class="c1"># write all types to a file</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>con:Height<span class="w"> </span>-o<span class="w"> </span>-<span class="w">          </span><span class="c1"># write a single type to stdout</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building<span class="w"> </span>--include-generic-attributes
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>citydb schema describe [...] -o types.json
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>citydb schema describe [...] con:Height -o -
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>citydb schema describe [...] bldg:Building --include-generic-attributes
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Generic attributes:
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  gen:energyPerformance  gen:GenericAttributeSet
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    gen:certification    core:String
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    gen:demand           core:Double
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>  gen:ownerName          core:String
+</span></code></pre></div>
+<ul>
+<li>Attributes of a generic attribute set are indented below the set. Sets inside another set are listed without their
+  attributes.</li>
+<li>If an attribute is stored with several data types, all of them are listed.</li>
+<li>For an abstract feature type, the generic attributes of all its subtypes are listed.</li>
+<li>If no generic attributes are stored for a feature type, <code>Generic attributes: none</code> is printed.</li>
+</ul>
+<p>By default, the generic attributes of all features are listed. Use <code>--feature-scope=active</code> to ignore terminated
+features. This option requires <code>--include-generic-attributes</code>.</p>
+<p>The names are the steps of a property path. How to use generic attributes in a filter is explained in the
+<a href="../cql2-properties/#generic-attributes"><abbr title="OGC Common Query Language">CQL2</abbr> documentation</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The generic attributes are read from the stored features. Depending on the size of the database, this may take more
+time.</p>
+</div>
+<h3 id="writing-json">Writing JSON<a class="headerlink" href="#writing-json" title="Link to this headline for referencing">¶</a></h3>
+<p>The descriptions can also be written as JSON using the <code>--output</code> option. If a file path is provided, the JSON output
+will be written to that file. If <code>-</code> is specified instead of a file path, the JSON output will be written to <code>stdout</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label><label for="__tabbed_5_2">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>--all<span class="w"> </span>-o<span class="w"> </span>types.json<span class="w">      </span><span class="c1"># write all types to a file</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>./citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>con:Height<span class="w"> </span>-o<span class="w"> </span>-<span class="w">          </span><span class="c1"># write a single type to stdout</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>citydb schema describe [...] --all -o types.json
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>citydb schema describe [...] con:Height -o -
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>The JSON output contains the name and version of the database and an array with one object per type. The following
-example shows the output for <code>bldg:Building</code>, shortened to two properties.</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"database"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3D City Database"</span><span class="p">,</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.2.0"</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="p">},</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">  </span><span class="nt">"types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="p">{</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:Building"</span><span class="p">,</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"featureType"</span><span class="p">,</span>
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Building is a free-standing, self-supporting construction ..."</span><span class="p">,</span>
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">      </span><span class="nt">"abstract"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">      </span><span class="nt">"topLevel"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">      </span><span class="nt">"superType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:AbstractBuilding"</span><span class="p">,</span>
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">      </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">        </span><span class="p">{</span>
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core:boundary"</span><span class="p">,</span>
-</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">          </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Relates to surfaces that bound the space."</span><span class="p">,</span>
-</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core:FeatureProperty"</span><span class="p">,</span>
-</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">          </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core:AbstractSpaceBoundary"</span><span class="p">,</span>
-</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">          </span><span class="nt">"relationType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contains"</span><span class="p">,</span>
-</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">          </span><span class="nt">"minOccurs"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">          </span><span class="nt">"maxOccurs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unbounded"</span>
-</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">        </span><span class="p">},</span>
-</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">        </span><span class="p">{</span>
-</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"con:height"</span><span class="p">,</span>
-</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">          </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Specifies qualified heights of the construction above ground or below ground."</span><span class="p">,</span>
-</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"con:Height"</span><span class="p">,</span>
-</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">          </span><span class="nt">"valueType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"double"</span><span class="p">,</span>
-</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="w">          </span><span class="nt">"minOccurs"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="w">          </span><span class="nt">"maxOccurs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unbounded"</span>
-</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="w">      </span><span class="p">]</span>
-</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="w">  </span><span class="p">]</span>
-</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="p">}</span>
+example shows the output for <code>bldg:Building</code>, shortened to two types.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="nt">"database"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3D City Database"</span><span class="p">,</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">      </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.2.0"</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">  </span><span class="nt">"types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:Building"</span><span class="p">,</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">      </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"featureType"</span><span class="p">,</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="w">      </span><span class="nt">"objectClassId"</span><span class="p">:</span><span class="w"> </span><span class="mi">901</span><span class="p">,</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="w">      </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A Building is a free-standing, self-supporting construction ..."</span><span class="p">,</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">      </span><span class="nt">"abstract"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">      </span><span class="nt">"topLevel"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">      </span><span class="nt">"superType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:AbstractBuilding"</span><span class="p">,</span>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">      </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:buildingPart"</span><span class="p">,</span>
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">          </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Relates the building parts to the Building."</span><span class="p">,</span>
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core:FeatureProperty"</span><span class="p">,</span>
+</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="w">          </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bldg:BuildingPart"</span><span class="p">,</span>
+</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a><span class="w">          </span><span class="nt">"relationType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contains"</span><span class="p">,</span>
+</span><span id="__span-16-24"><a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="w">          </span><span class="nt">"minOccurs"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-16-25"><a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a><span class="w">          </span><span class="nt">"maxOccurs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unbounded"</span>
+</span><span id="__span-16-26"><a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-16-27"><a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a><span class="w">      </span><span class="p">]</span>
+</span><span id="__span-16-28"><a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-16-29"><a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a><span class="w">    </span><span class="err">...</span>
+</span><span id="__span-16-30"><a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-16-31"><a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"con:AbstractConstruction"</span><span class="p">,</span>
+</span><span id="__span-16-32"><a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a><span class="w">      </span><span class="err">...</span>
+</span><span id="__span-16-33"><a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a><span class="w">      </span><span class="nt">"superType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core:AbstractOccupiedSpace"</span><span class="p">,</span>
+</span><span id="__span-16-34"><a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a><span class="w">      </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-16-35"><a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="w">        </span><span class="err">...</span>
+</span><span id="__span-16-36"><a id="__codelineno-16-36" name="__codelineno-16-36" href="#__codelineno-16-36"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-16-37"><a id="__codelineno-16-37" name="__codelineno-16-37" href="#__codelineno-16-37"></a><span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"con:height"</span><span class="p">,</span>
+</span><span id="__span-16-38"><a id="__codelineno-16-38" name="__codelineno-16-38" href="#__codelineno-16-38"></a><span class="w">          </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Specifies qualified heights of the construction above ground or below ground."</span><span class="p">,</span>
+</span><span id="__span-16-39"><a id="__codelineno-16-39" name="__codelineno-16-39" href="#__codelineno-16-39"></a><span class="w">          </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"con:Height"</span><span class="p">,</span>
+</span><span id="__span-16-40"><a id="__codelineno-16-40" name="__codelineno-16-40" href="#__codelineno-16-40"></a><span class="w">          </span><span class="nt">"valueType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"double"</span><span class="p">,</span>
+</span><span id="__span-16-41"><a id="__codelineno-16-41" name="__codelineno-16-41" href="#__codelineno-16-41"></a><span class="w">          </span><span class="nt">"minOccurs"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-16-42"><a id="__codelineno-16-42" name="__codelineno-16-42" href="#__codelineno-16-42"></a><span class="w">          </span><span class="nt">"maxOccurs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"unbounded"</span>
+</span><span id="__span-16-43"><a id="__codelineno-16-43" name="__codelineno-16-43" href="#__codelineno-16-43"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-16-44"><a id="__codelineno-16-44" name="__codelineno-16-44" href="#__codelineno-16-44"></a><span class="w">        </span><span class="err">...</span>
+</span><span id="__span-16-45"><a id="__codelineno-16-45" name="__codelineno-16-45" href="#__codelineno-16-45"></a><span class="w">      </span><span class="p">]</span>
+</span><span id="__span-16-46"><a id="__codelineno-16-46" name="__codelineno-16-46" href="#__codelineno-16-46"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-16-47"><a id="__codelineno-16-47" name="__codelineno-16-47" href="#__codelineno-16-47"></a><span class="w">    </span><span class="err">...</span>
+</span><span id="__span-16-48"><a id="__codelineno-16-48" name="__codelineno-16-48" href="#__codelineno-16-48"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-16-49"><a id="__codelineno-16-49" name="__codelineno-16-49" href="#__codelineno-16-49"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>The JSON output contains the same information as the console output and always includes the descriptions of the
-properties. Names without a value are left out, for example <code>subTypes</code> if a type has no subtypes. The following names
-are not self-explanatory:</p>
+<p>Unlike on the console, each type only contains the properties it defines itself. The inherited properties are found in its
+supertypes, which are always included in the output. To get all properties of a type, follow <code>superType</code> up to the type
+without a supertype and collect the properties on the way. The requested types come first, followed by the supertypes
+that were not requested.</p>
+<p>With the <code>--include-generic-attributes</code> option, <code>metadata</code> also contains the database connection, the feature scope, and
+the time of creation, because the output then depends on the data. The requested feature types get the additional array
+<code>genericAttributes</code>. It is not added to supertypes that were not requested.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">"genericAttributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="p">{</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gen:energyPerformance"</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="nt">"types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"gen:GenericAttributeSet"</span><span class="p">],</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">    </span><span class="nt">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">      </span><span class="p">{</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gen:certification"</span><span class="p">,</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">        </span><span class="nt">"types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"core:String"</span><span class="p">]</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">      </span><span class="p">},</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">      </span><span class="err">...</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">    </span><span class="p">]</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">  </span><span class="err">...</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="p">]</span>
+</span></code></pre></div>
+<p>The descriptions of the properties are always included in the JSON output. Names without a value are left out, for
+example <code>subTypes</code> if a type has no subtypes. The following names are not self-explanatory:</p>
 <table>
 <thead>
 <tr>
@@ -3702,12 +3938,16 @@ are not self-explanatory:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>database</code></td>
-<td>Database from which the descriptions were created.</td>
+<td><code>metadata</code></td>
+<td>Database from which the descriptions were created and, with generic attributes, how and when they were read.</td>
 </tr>
 <tr>
 <td><code>kind</code></td>
 <td><code>featureType</code> or <code>dataType</code>.</td>
+</tr>
+<tr>
+<td><code>objectClassId</code></td>
+<td>ID of the feature type in the <code>OBJECTCLASS</code> table. Not present for data types.</td>
 </tr>
 <tr>
 <td><code>valueType</code></td>
@@ -3736,6 +3976,10 @@ are not self-explanatory:</p>
 <tr>
 <td><code>properties</code></td>
 <td>Properties of a type or nested properties of a property. The properties of a data type are only listed for the data type itself.</td>
+</tr>
+<tr>
+<td><code>genericAttributes</code></td>
+<td>Generic attributes stored for the feature type with their data types. <code>attributes</code> contains the attributes of a set.</td>
 </tr>
 </tbody>
 </table>
