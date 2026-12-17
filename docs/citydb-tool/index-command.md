@@ -13,7 +13,7 @@ Indexes improve query performance and enable faster data retrieval, both of whic
 databases. However, maintaining indexes comes with a cost, as they are updated in real time, potentially slowing down
 processes such as data imports or deletions. The `index` command gives you control over handling the indexes.
 
-## Usage
+## Synopsis
 
 ```bash
 citydb index [OPTIONS] COMMAND

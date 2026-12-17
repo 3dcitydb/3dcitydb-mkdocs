@@ -248,8 +248,8 @@ The following steps show how to create a filter for buildings with a roof surfac
 
 1. The description of `bldg:Building` contains the property `core:boundary`, which leads to features of type
    `core:AbstractSpaceBoundary`. The path starts with `core:boundary`.
-2. `core:AbstractSpaceBoundary` has no property for the area. Its description lists `core:AbstractThematicSurface` as
-   one of its subtypes. Following the subtypes from there leads to `con:RoofSurface`.
+2. `core:AbstractSpaceBoundary` has no property for the area. The command `schema list core:AbstractSpaceBoundary --tree`
+   shows its subtypes, one of which is `con:RoofSurface`.
 3. The description of `con:RoofSurface` contains the property `core:area`. Since this property is not defined for
    `core:AbstractSpaceBoundary`, the feature type must be part of the path: `core:boundary.con:RoofSurface.core:area`.
 4. The type of `core:area` is shown as `core:QualifiedArea (double)`, so it can be compared with a number.
@@ -259,9 +259,9 @@ core:boundary.con:RoofSurface.core:area > 100
 ```
 
 !!! note
-    Generic attributes are not part of the schema, so `schema describe` does not list them. Use the [`info`](info.md)
-    command with the `--include-generic-attributes` option to find out which [generic attributes](#generic-attributes)
-    exist in the database.
+    Generic attributes are not part of the schema. Use `schema describe` with the
+    [`--include-generic-attributes`](schema-command.md#including-generic-attributes) option to find out which
+    [generic attributes](#generic-attributes) are stored for a feature type.
 
 ## Conditions on path steps
 
