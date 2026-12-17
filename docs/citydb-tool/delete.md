@@ -22,7 +22,7 @@ citydb delete [OPTIONS]
 ## Options
 
 The `delete` command inherits global options from the main [`citydb`](cli.md) command. Additionally, it defines general
-delete, query and filter, and metadata options.
+delete, query and filter, ID list, and metadata options.
 
 ### Global options
 
@@ -58,6 +58,10 @@ For more details on the global options and usage hints, see [here](cli.md#option
 | `--sql-filter=<sql>`                                                                   | SQL query expression to use as filter.                                                              |               |
 | `--limit=<count>`                                                                      | Maximum number of features to process.                                                              |               |
 | `--start-index=<index>`                                                                | Index within the input set from which features are processed.                                       |               |
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/id-list-options.md"
 
 ### Time-based feature history options
 
@@ -122,6 +126,56 @@ The `--type-name` option specifies one or more feature types to delete. For each
 defined in the [`OBJECTCLASS`](../3dcitydb/metadata-module.md#objectclass-table) table of the 3DCityDB `v5`. To avoid
 ambiguity, you can use the namespace alias from the [`NAMESPACE`](../3dcitydb/metadata-module.md#namespace-table) table
 as a prefix in the format `prefix:name`. Only features matching the specified type will be deleted.
+
+#### Feature identifier filter
+
+The `--id` option specifies the features to delete by one or more identifiers, provided as a comma-separated list. For long
+lists, use the `--id-file` option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be deleted.
+
+By default, the identifiers are compared with the `objectid` column of the
+[`FEATURE`](../3dcitydb/feature-module.md#feature-table) table. Set the `--id-type` option to `database` to compare them
+with the primary key in the `id` column instead.
+
+The `--id-column` option defines which column of the file contains the identifiers:
+
+- By number, starting at `1`: The file is read without a header line. By default, the first column is used.
+- By name: The first line of the file must be a header line containing this name.
+
+The columns are separated by commas unless a different delimiter is specified with the `--id-delimiter` option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the [JSON configuration](delete-config.md#id-list-options).
+
+The example below deletes the features listed in the `gmlid` column of a file that uses semicolons as delimiter.
+
+=== "Linux"
+
+    ```bash
+    ./citydb delete [...] \
+        --id-file=ids.csv \
+        --id-column=gmlid \
+        --id-delimiter=";"
+    ```
+
+=== "Windows CMD"
+
+    ```bat
+    citydb delete [...] ^
+        --id-file=ids.csv ^
+        --id-column=gmlid ^
+        --id-delimiter=";"
+    ```
+
+!!! note
+    - If the ID list is empty, no features are deleted. Identifiers without a matching feature are ignored.
+    - The number of identifiers is printed to the console, for an ID file together with the column and its first
+      identifier. This makes it easy to spot a wrong column or delimiter.
+    - Without the `--type-name` option, only top-level features are considered. To delete subfeatures by their identifier, also
+      specify their feature type, for example `--type-name=con:WallSurface`.
+    - Several versions of a feature can share the same `objectid`. By default, only the valid version is deleted (see
+      [here](#deleting-historical-versions)).
+    - ID list options on the command line replace the ID list of a [configuration file](delete-config.md#id-list-options),
+      whereas the other filters of the file still apply.
 
 #### CQL2-based filtering
 

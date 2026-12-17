@@ -20,7 +20,7 @@ citydb import cityjson [OPTIONS] <file>...
 ## Options
 
 The `import cityjson` command inherits global options from the main [`citydb`](cli.md) command and general import,
-metadata, filter, and database connection options from its parent [`import`](import.md) command. Additionally, it provides CityJSON
+metadata, filter, ID list, and database connection options from its parent [`import`](import.md) command. Additionally, it provides CityJSON
 format-specific import options.
 
 ### Global options
@@ -58,6 +58,12 @@ For more details on the metadata options and usage hints, see [here](import.md#m
 --8<-- "docs/citydb-tool/includes/import-filter-options.md"
 
 For more details on the filter options and usage hints, see [here](import.md#filter-options).
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/import-id-list-options.md"
+
+For more details on the ID list options and usage hints, see [here](import.md#id-list-options).
 
 ### Database connection options
 

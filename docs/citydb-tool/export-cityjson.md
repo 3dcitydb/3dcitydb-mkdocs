@@ -22,7 +22,7 @@ citydb export cityjson [OPTIONS]
 ## Options
 
 The `export cityjson` command inherits global options from the main [`citydb`](cli.md) command and general export, query
-and filter, time-based feature history, tiling, and database connection options from its parent [`export`](export.md) command. Additionally, it provides CityJSON
+and filter, ID list, time-based feature history, tiling, and database connection options from its parent [`export`](export.md) command. Additionally, it provides CityJSON
 format-specific export options.
 
 ### Global options
@@ -63,6 +63,12 @@ For more details on the general export options and usage hints, see [here](expor
 --8<-- "docs/citydb-tool/includes/export-filter-options.md"
 
 For more details on the query and filter options and usage hints, see [here](export.md#query-and-filter-options).
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/id-list-options.md"
+
+For more details on the ID list options and usage hints, see [here](export.md#id-list-options).
 
 ### Time-based feature history options
 

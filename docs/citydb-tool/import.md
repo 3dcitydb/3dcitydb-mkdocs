@@ -20,7 +20,7 @@ citydb import [OPTIONS] COMMAND
 ## Options
 
 The `import` command inherits global options from the main [`citydb`](cli.md) command. Additionally, it defines general
-import, metadata, filter, and database connection options, which apply to all of its [subcommands](#commands).
+import, metadata, filter, ID list, and database connection options, which apply to all of its [subcommands](#commands).
 
 ### Global options
 
@@ -39,6 +39,10 @@ For more details on the global options and usage hints, see [here](cli.md#option
 ### Filter options
 
 --8<-- "docs/citydb-tool/includes/import-filter-options.md"
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/import-id-list-options.md"
 
 ### Database connection options
 
@@ -130,8 +134,48 @@ as a prefix in the format `prefix:name`. Only features matching the specified ty
 
 #### Feature identifier filter
 
-The `--id` option enables filtering by one or more feature identifiers provided as a comma-separated list. Only features
-with a matching identifier will be imported.
+The `--id` option specifies the features to import by one or more identifiers, provided as a comma-separated list. For long
+lists, use the `--id-file` option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be imported.
+
+The identifiers are compared with the feature identifiers in the input file (e.g., `gml:id` for CityGML files).
+
+The `--id-column` option defines which column of the file contains the identifiers:
+
+- By number, starting at `1`: The file is read without a header line. By default, the first column is used.
+- By name: The first line of the file must be a header line containing this name.
+
+The columns are separated by commas unless a different delimiter is specified with the `--id-delimiter` option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the [JSON configuration](import-config.md#id-list-options).
+
+The example below imports the features listed in the `gmlid` column of a file that uses semicolons as delimiter.
+
+=== "Linux"
+
+    ```bash
+    ./citydb import citygml [...] my-city.gml \
+        --id-file=ids.csv \
+        --id-column=gmlid \
+        --id-delimiter=";"
+    ```
+
+=== "Windows CMD"
+
+    ```bat
+    citydb import citygml [...] my-city.gml ^
+        --id-file=ids.csv ^
+        --id-column=gmlid ^
+        --id-delimiter=";"
+    ```
+
+!!! note
+    - If the ID list is empty, no features are imported. Identifiers without a matching feature are ignored.
+    - The number of identifiers is printed to the console, for an ID file together with the column and its first
+      identifier. This makes it easy to spot a wrong column or delimiter.
+    - Only top-level features are compared with the ID list, but not their subfeatures.
+    - ID list options on the command line replace the ID list of a [configuration file](import-config.md#id-list-options),
+      whereas the other filters of the file still apply.
 
 #### Bounding box filter
 
@@ -145,7 +189,7 @@ The filter behavior is controlled by the `--bbox-mode` option:
 - `intersects`: Only features whose bounding box overlaps with the filter bounding box will be imported. This is the
   default mode.
 - `contains`: Only features whose bounding box is entirely within the filter bounding box will be imported.
-- `on_tile`: Only features whose bounding box center lies within the filter bounding box or on its left/bottom
+- `on_tile`: Only features whose bounding box center lies within the filter bounding box or on its right/top
   boundary will be imported. This mode ensures that when multiple filter bounding boxes are organized in a tile grid,
   each feature matches exactly one tile.
 

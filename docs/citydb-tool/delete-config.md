@@ -22,7 +22,8 @@ The configuration settings for the `delete` command are shown below.
     "lineage": "myLineage",
     "updatingPerson": "myUpdatingPerson",
     "reasonForUpdate": "myReasonForUpdate",
-    "query": {...}
+    "query": {...},
+    "idList": {...}
   }
 }
 ```
@@ -113,3 +114,41 @@ The `"validity"` property of the `"query"` object filters features based on thei
 | [`"at"`](delete.md#deleting-historical-versions)        | Check validity at a specific point in time. If provided, the time must be in `<YYYY-MM-DD>` or <code>&lt;YYYY-MM-DDThh&#58;mm:ss[(+&#124;-)hh:mm]></code> format. |               |
 | [`"reference"`](delete.md#deleting-historical-versions) | Validity time reference: `database`, `realWorld`.                                                                                                                 | `database`    |
 | [`"lenient"`](delete.md#deleting-historical-versions)   | Ignore incomplete validity intervals of features.                                                                                                                 | `false`       |
+
+## ID list options
+
+The `"idList"` property is a container object for an ID list that defines the features to process. Features must be
+contained in the list and additionally satisfy all conditions of the `"query"` property.
+
+```json
+{
+  "idList": {
+    "ids": ["foo","bar"],
+    "file": "ids.csv",
+    "column": "gmlid",
+    "type": "objectId",
+    "delimiter": ";",
+    "header": true,
+    "quote": "\"",
+    "escape": "\\",
+    "commentMarker": "#",
+    "encoding": "UTF-8"
+  }
+}
+```
+
+| Property                                                 | Description                                                                                                                                                    | Default value |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| [`"ids"`](delete.md#feature-identifier-filter)           | Array of identifiers defining the features to process.                                                                                                         |               |
+| [`"file"`](delete.md#feature-identifier-filter)          | Path to a CSV or text file with the identifiers. A relative path is resolved against the working directory.                                                    |               |
+| [`"column"`](delete.md#feature-identifier-filter)        | Column of the file with the identifiers, either the name as string or the number as integer, starting at `1`.                                                  | `1`           |
+| [`"type"`](delete.md#feature-identifier-filter)          | ID type: `objectId`, `database`.                                                                                                                               | `objectId`    |
+| [`"delimiter"`](delete.md#feature-identifier-filter)     | Delimiter between the columns. It can consist of more than one character.                                                                                      | `,`           |
+| [`"header"`](delete.md#feature-identifier-filter)        | Defines whether the first line of the file is a header line. Only required if the column is given by number, since a column name always implies a header line. | `false`       |
+| [`"quote"`](delete.md#feature-identifier-filter)         | Character enclosing values that contain the delimiter.                                                                                                         | `"`           |
+| [`"escape"`](delete.md#feature-identifier-filter)        | Escape character. By default, no escape character is used.                                                                                                     |               |
+| [`"commentMarker"`](delete.md#feature-identifier-filter) | Lines starting with this character are ignored.                                                                                                                | `#`           |
+| [`"encoding"`](delete.md#feature-identifier-filter)      | Encoding of the file.                                                                                                                                          | `UTF-8`       |
+
+At least one of the `"ids"` and `"file"` properties is required. If both are provided, the identifiers are combined. An
+empty list selects no features.
