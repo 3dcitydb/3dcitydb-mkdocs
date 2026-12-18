@@ -169,11 +169,11 @@ All images are available from [DockerHub]{target="blank"} or Github container re
 
 The following sections provide _quick start_ code snippets for all 3DCityDB Docker images to get you running in a few seconds. For more comprehensive documentation, please visit the individual chapters of each image.
 
-- [3DCityDB Docker](../3dcitydb/docker.md)
+- [3DCityDB Docker for Postgres/PostGIS](../3dcitydb/docker.md)
 - [3DCityDB Docker for Oracle](../3dcitydb/docker-oracle.md)
 - [citydb-tool Docker](../citydb-tool/docker.md)
 
-### 3DCityDB Docker
+### 3DCityDB Docker for Postgres/PostGIS
 
 To run a PostgreSQL/PostGIS 3DCityDB container the only required settings are a database password (`POSTGRES_PASSWORD`) and the EPSG code of the coordinate reference system (`SRID`) of the 3DCityDB instance. Use the `docker run -p` switch to define a port to expose to the host system for database connections. The detailed documentation for the 3DCityDB Docker image is available [here](../3dcitydb/docker.md).
 
@@ -215,6 +215,10 @@ first. The only required settings for running a container are a password (`ORACL
 instance. The detailed documentation for building and running the Oracle image is available
 [here](../3dcitydb/docker-oracle.md).
 
+!!! note
+    Replace `<theSecretPassword>` with your own password before running these commands. Use a password that follows the [Oracle image password rules](../3dcitydb/docker-oracle.md#usage-and-configuration).
+    Also replace `<PDB name>` with `FREEPDB1` for Oracle AI Database Free or `ORCLPDB1` for Enterprise Edition.
+
 === "Linux"
 
     ``` shell
@@ -223,8 +227,10 @@ instance. The detailed documentation for building and running the Oracle image i
     docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
 
     docker run -d -p 1521:1521 --name cdb-oracle \
-      -e ORACLE_PWD=changeMe_1234 \
+      -e ORACLE_PWD=<theSecretPassword> \
       -e SRID=25832 \
+
+      -e ORACLE_PDB=<PDB name> \
     3dcitydb-oracle
     ```
 
@@ -236,8 +242,10 @@ instance. The detailed documentation for building and running the Oracle image i
     docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
 
     docker run -d -p 1521:1521 --name cdb-oracle ^
-      -e ORACLE_PWD=changeMe_1234 ^
+      -e ORACLE_PWD=<theSecretPassword> ^
       -e SRID=25832 ^
+
+      -e ORACLE_PDB=<PDB name> \
     3dcitydb-oracle
     ```
 
@@ -249,9 +257,9 @@ configured like this:
 CONTAINER NAME    cdb-oracle
 DB HOST           localhost or 127.0.0.1
 DB PORT           1521
-DB SERVICE (PDB)  FREEPDB1
+DB SERVICE (PDB)  <PDB name>
 DB USER           citydb
-DB PASSWD         changeMe_1234
+DB PASSWD         <theSecretPassword>
 DB SRID           25832
 DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
 ```

@@ -17,7 +17,7 @@ instance, and utility functions for integrating the 3DCityDB with other tools.
 For Oracle, the functions are written in `PL/SQL` and organized in packages that reside in the schema of the 3DCityDB
 instance, alongside the data tables. Functions are therefore called with the package name as prefix, for example
 `citydb_delete.delete_feature`. Users who access the 3DCityDB instance of another database user must additionally
-qualify the package with the schema name (see [here](db-scripts-oracle.md#granting-and-revoking-access)).
+qualify the package with the schema name (see [schema-qualified examples](db-scripts-oracle.md#granting-and-revoking-access)).
 
 The following table lists the available packages and the [access modes](db-scripts-oracle.md#granting-and-revoking-access)
 for which they are granted to other users.
@@ -30,8 +30,8 @@ for which they are granted to other users.
 | `citydb_envelope_update` | [Envelope functions](#envelope-functions) (updating envelopes) | `RU`, `RW`              |
 | `citydb_srs`             | [CRS functions](#crs-functions) (read-only)                   | `RO`, `RU`, `RW`        |
 | `citydb_srs_admin`       | [CRS functions](#crs-functions) (changing the CRS)            | schema owner only       |
-| `citydb_util`            | [Utility functions](#utility-functions)                       | `RO`, `RU`, `RW`        |
-| `citydb_schema`          | [Utility functions](#utility-functions)                       | `RO`, `RU`, `RW`        |
+| `citydb_util`            | [Utility functions for the 3DCityDB schema](#utility-functions)                       | `RO`, `RU`, `RW`        |
+| `citydb_schema`          | [Utility functions for objects in the 3DCityDB schema](#utility-functions)                       | `RO`, `RU`, `RW`        |
 
 /// table-caption
 PL/SQL packages of the 3DCityDB for Oracle.

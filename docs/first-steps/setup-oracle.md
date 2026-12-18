@@ -69,15 +69,19 @@ unzipped the 3DCityDB software package. Then, change to the subfolder `unix` or 
 system.
 
 Once inside, locate the `connection-details.[sh|bat]` script and open it with a text editor of your choice.
-Enter the connection details of the database user created in step 1 along with the path to the SQL*Plus client.
+Enter the connection details of the database user created in step 1 along with the path to the SQL*Plus client. Replace the angle-bracket placeholders in the examples with the values for your database.
 
 | Variable        | Description                                                                                                                                                                                       |
 |-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `ORACLE_CLIENT` | Path to the SQL*Plus executable or to the directory containing it. Leave the value empty if `sqlplus` is already on your `PATH`.                                                                  |
-| `DB_HOST`       | Host name or IP address of the database server.                                                                                                                                                   |
+| `DB_HOST`       | Host name or IP address of the database server. The default value is `localhost`.                                                                                                                |
 | `DB_PORT`       | Port of the Oracle listener. The default port is `1521`.                                                                                                                                          |
-| `ORACLE_PDB`    | Service name of the pluggable database (PDB) in which the 3DCityDB instance is created (e.g., `FREEPDB1` for Oracle AI Database Free).                                                            |
-| `DB_USER`       | Database user that owns the 3DCityDB instance.                                                                                                                                                    |
+| `ORACLE_PDB`    | Service name of the PDB containing the 3DCityDB instance. Suggested default names are `FREEPDB1` for Oracle AI Database Free and `ORCLPDB1` for Enterprise Edition. Use the PDB service name of your database. |
+| `DB_USER`       | Database user that owns the 3DCityDB instance. The default value is `citydb`.                                                                                                                    |
+
+!!! note "Oracle PDB names"
+    In the examples below, replace `<PDB name>` with the service name for the selected database: `FREEPDB1` for Oracle AI
+    Database Free or `ORCLPDB1` for Enterprise Edition. Use the actual PDB name for other images.
 
 Below is an example of the required information to include in the `connection-details` file.
 
@@ -86,11 +90,11 @@ Below is an example of the required information to include in the `connection-de
     ```bash
     #!/bin/bash
     # Provide your database details here ------------------------------------------
-    export ORACLE_CLIENT=/opt/oracle/instantclient_[version]
-    export DB_HOST=localhost
-    export DB_PORT=1521
-    export ORACLE_PDB=FREEPDB1
-    export DB_USER=citydb_v5
+    export ORACLE_CLIENT=/opt/oracle/instantclient_<version>
+    export DB_HOST=<DB host>
+    export DB_PORT=<DB port>
+    export ORACLE_PDB=<PDB name>
+    export DB_USER=<DB user>
     #------------------------------------------------------------------------------
     ```
 
@@ -98,11 +102,11 @@ Below is an example of the required information to include in the `connection-de
 
     ```bat
     :: Provide your database details here -----------------------------------------
-    set ORACLE_CLIENT=C:\oracle\instantclient_[version]
-    set DB_HOST=localhost
-    set DB_PORT=1521
-    set ORACLE_PDB=FREEPDB1
-    set DB_USER=citydb_v5
+    set ORACLE_CLIENT=C:\oracle\instantclient_<version>
+    set DB_HOST=<DB host>
+    set DB_PORT=<DB port>
+    set ORACLE_PDB=<PDB name>
+    set DB_USER=<DB user>
     ::-----------------------------------------------------------------------------
     ```
 
