@@ -27,13 +27,15 @@ There are three options to get 3DCityDB:
 
 ## 3DCityDB database scripts
 
-The 3DCityDB software package includes all the database scripts for setting up and running a 3DCityDB `v5` instance on PostgreSQL/PostGIS.
+The 3DCityDB software package includes all the database scripts for setting up and running a 3DCityDB `v5` instance on PostgreSQL/PostGIS
+and Oracle AI Database. The scripts for each database system are located in the `postgresql` and `oracle` subfolders of the package.
 
 - GitHub repository: [https://github.com/3dcitydb/3dcitydb](https://github.com/3dcitydb/3dcitydb){target="blank"}
 - Release download page: [https://github.com/3dcitydb/3dcitydb/releases](https://github.com/3dcitydb/3dcitydb/releases){target="blank"}
 - Issue tracker: [https://github.com/3dcitydb/3dcitydb/issues](https://github.com/3dcitydb/3dcitydb/issues){target="blank"}
 
-A step-by-step guide on setting up a 3DCityDB using the database scripts is available in the [first steps](first-steps/setup.md) chapter. For complete documentation of the 3DCityDB and its relational schema, refer to the [3D City Database section](3dcitydb/index.md).
+A step-by-step guide on setting up a 3DCityDB using the database scripts is available in the first steps chapter for
+[PostgreSQL/PostGIS](first-steps/setup.md) and [Oracle](first-steps/setup-oracle.md). For complete documentation of the 3DCityDB and its relational schema, refer to the [3D City Database section](3dcitydb/index.md).
 
 ## `citydb-tool` database client
 

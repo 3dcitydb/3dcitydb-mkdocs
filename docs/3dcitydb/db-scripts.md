@@ -6,6 +6,8 @@ tags:
   - database scripts
 ---
 
+# Database scripts
+
 The 3DCityDB `v5` software package comes with shell and SQL scripts for tasks such as
 [setting up](../first-steps/setup.md#3dcitydb-setup-steps) or removing a 3DCityDB instance, creating
 additional schemas, and [granting or revoking access permissions](#granting-and-revoking-access).
@@ -13,6 +15,10 @@ additional schemas, and [granting or revoking access permissions](#granting-and-
 !!! tip
     Follow the [download instructions](../download.md) to obtain the database scripts. They are available as an individual
     download package but are also included in the `citydb-tool` software bundle.
+
+!!! info "Oracle"
+    This page describes the database scripts for PostgreSQL/PostGIS. The scripts for Oracle AI Database are documented
+    [here](db-scripts-oracle.md).
 
 ## Shell scripts
 
@@ -129,7 +135,7 @@ on its usage and command-line options.
     psql -d "citydb_v5" \
         -h localhost \
         -U "citydb_user" \
-        -f "/path/to/the/reate-db.sql" \
+        -f "/path/to/the/create-db.sql" \
         -v srid="25833" \
         -v srs_name="urn:ogc:def:crs:EPSG::25833" \
         -v changelog="no"

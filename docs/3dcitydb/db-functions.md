@@ -6,6 +6,8 @@ tags:
   - database functions
 ---
 
+# Database functions
+
 The 3DCityDB `v5` is shipped with database-side functions that are automatically installed during setup. These functions
 provide database operations such as deleting or terminating city objects, computing their envelopes, and managing the
 Coordinate Reference System (CRS) of the 3DCityDB instance. They also provide utility and helper functions for automating
@@ -16,6 +18,10 @@ processes and workflows and for integration with third-party tools.
     `citydb_pkg` is automatically added to the database `search_path` during setup, they can be called without explicitly
     specifying the schema as a prefix. Explicit qualification remains possible when needed, for example
     `citydb_pkg.delete_feature()`.
+
+!!! info "Oracle"
+    For Oracle, the functions are provided as `PL/SQL` packages in the schema of the 3DCityDB instance. They are
+    documented [here](db-functions-oracle.md).
 
 ## Delete functions
 

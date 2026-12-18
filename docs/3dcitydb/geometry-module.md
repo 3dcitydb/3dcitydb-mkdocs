@@ -11,10 +11,19 @@ tags:
 The Geometry module contains the tables for storing feature geometries, as well as implicit geometries. These implicit
 geometries can be reused as templates for multiple features, following the CityGML implicit geometry concept.
 
-![geometry module](assets/geometry-module.png)
-/// figure-caption
-Geometry module of the 3DCityDB `v5` relational schema.
-///
+=== "PostgreSQL"
+
+    ![geometry module](assets/geometry-module.png)
+    /// figure-caption
+    Geometry module of the 3DCityDB `v5` relational schema for PostgreSQL/PostGIS.
+    ///
+
+=== "Oracle"
+
+    ![geometry module for Oracle](assets/geometry-module-oracle.png)
+    /// figure-caption
+    Geometry module of the 3DCityDB `v5` relational schema for Oracle.
+    ///
 
 ## `GEOMETRY_DATA` table
 
@@ -154,6 +163,31 @@ consisting of six polygons. The equivalent CityGML `Solid` geometry is shown in 
       </gml:exterior>
     </gml:Solid>
     ```
+
+!!! info "Oracle"
+    In Oracle, geometries are stored using the `SDO_GEOMETRY` data type of Oracle Spatial. A CityGML solid is stored
+    as an Oracle solid (`SDO_GTYPE` `3008`) whose exterior is a composite surface consisting of the individual polygons.
+    The unit cube from above is represented as follows, with the polygons in the same order as in the polyhedral
+    surface:
+
+    ```sql
+    SDO_GEOMETRY(3008, <SRID>, NULL,
+      SDO_ELEM_INFO_ARRAY(
+        1,1007,1,                              -- solid
+        1,1006,6,                              -- composite surface with 6 polygons
+        1,1003,1, 16,1003,1, 31,1003,1,        -- polygons 1-3
+        46,1003,1, 61,1003,1, 76,1003,1),      -- polygons 4-6
+      SDO_ORDINATE_ARRAY(
+        0,0,0, 0,1,0, 1,1,0, 1,0,0, 0,0,0,
+        0,0,0, 0,1,0, 0,1,1, 0,0,1, 0,0,0,
+        0,0,0, 1,0,0, 1,0,1, 0,0,1, 0,0,0,
+        1,1,1, 1,0,1, 0,0,1, 0,1,1, 1,1,1,
+        1,1,1, 1,0,1, 1,0,0, 1,1,0, 1,1,1,
+        1,1,1, 1,1,0, 0,1,0, 0,1,1, 1,1,1))
+    ```
+
+    The JSON metadata described below is the same for both database systems. The `"geometryIndex"` refers to the
+    polygons of the composite surface in Oracle.
 
 Unlike the PostGIS polyhedral surface, the CityGML `Solid` geometry has an additional `Shell` to represent
 the outer shell formed by the polygons. Moreover, the solid, the shell, and each polygon have an

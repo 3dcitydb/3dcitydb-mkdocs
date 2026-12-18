@@ -13,10 +13,19 @@ The Appearance module enables the storage and assignment of textures and colors 
 `v5`. It implements the CityGML appearance concept, where appearances act as containers for surface data, which is
 mapped to the surface geometries of city objects to define their visual and observable properties.
 
-![appearance module](assets/appearance-module.png)
-/// figure-caption
-Appearance module of the 3DCityDB `v5` relational schema.
-///
+=== "PostgreSQL"
+
+    ![appearance module](assets/appearance-module.png)
+    /// figure-caption
+    Appearance module of the 3DCityDB `v5` relational schema for PostgreSQL/PostGIS.
+    ///
+
+=== "Oracle"
+
+    ![appearance module for Oracle](assets/appearance-module-oracle.png)
+    /// figure-caption
+    Appearance module of the 3DCityDB `v5` relational schema for Oracle.
+    ///
 
 ## `APPEARANCE` table
 

@@ -19,6 +19,10 @@ available [here](db-scripts.md#shell-scripts).
     - The upgrade aborts without changes if the PostgreSQL or PostGIS version of the database is older than the
       [minimum supported version](../first-steps/requirements.md). Upgrade PostgreSQL or PostGIS first in this case.
 
+!!! info "Oracle"
+    Upgrade scripts are currently only available for PostgreSQL/PostGIS. The [database scripts for Oracle](db-scripts-oracle.md)
+    do not include an `upgrade-db` script.
+
 ## 3DCityDB upgrade steps
 
 ### Step 1: Edit the `connection-details` script
