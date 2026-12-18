@@ -3265,7 +3265,7 @@
 <p>Use the attribute names listed in the advice.yml file in the file( Common pattern : <code>[NAMESPACE_ALIAS]_[PROPERTY_NAME]</code> .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (<code>\</code>) and double quote (<code>"</code>) to encapsulate the whole attribute name (i.e. <code>\"gen_地区計画\"</code> .) The terms <code>~geom</code>, <code>~class</code> and <code>~namespace</code> can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).</p>
 <details class="warning">
 <summary>there is known issue about the &lt;, &gt;, &lt;=, &gt;=</summary>
-<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).</p>
+<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.2).</p>
 </details>
 <ul>
 <li>Example : <code>--filter "bldg_usage = '1100' AND S_INTERSECTS(~geom, POINT(29.52 41.38) )"</code></li>
@@ -3285,7 +3285,7 @@ An example: <code>--filter "bldg_usage ='1100'"</code>. You can use the single q
 <p>The SQL Filter accepts WHERE conditions just as they are written in standard SQL queries. Use the attribute names listed in the advice.yml file in the file( Common pattern : <code>[NAMESPACE_ALIAS]_[PROPERTY_NAME]</code> .) If the property name contains non-ASCII characters (i.e. ß, ä), use the backslash (<code>\</code>) and double quote (<code>"</code>) to encapsulate the whole attribute name (i.e. <code>\"gen_地区計画\"</code> .) The terms <code>~geom</code>, <code>~class</code> and <code>~namespace</code> can be used as wildcards to refer the relevant columns (geometry_data.geometry, objectclass.classname, namespace.alias).</p>
 <details class="warning">
 <summary>there is known issue about the &lt;, &gt;, &lt;=, &gt;=</summary>
-<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.1).</p>
+<p>There is known issue about the comparison operators &lt;, &gt;, &lt;=, &gt;=, BETWEEN and the date/time operators. This issue is planned to be fixed in the next minor release (1.0.2).</p>
 </details>
 <ul>
 <li>Example : <code>--sql-filter "bldg_usage = 'residential'"</code></li>
