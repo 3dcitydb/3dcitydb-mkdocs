@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -2194,6 +2194,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#time-based-feature-history-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3603,6 +3614,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#time-based-feature-history-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3840,7 +3862,7 @@
 </span></code></pre></div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Link to this headline for referencing">¶</a></h2>
 <p>The <code>export</code> command inherits global options from the main <a href="../cli/"><code>citydb</code></a> command. Additionally, it defines general
-export, query and filter, time-based feature history, tiling, and database connection options, which apply to all of its <a href="#commands">subcommands</a>.</p>
+export, query and filter, ID list, time-based feature history, tiling, and database connection options, which apply to all of its <a href="#commands">subcommands</a>.</p>
 <h3 id="global-options">Global options<a class="headerlink" href="#global-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
@@ -4003,8 +4025,8 @@ export, query and filter, time-based feature history, tiling, and database conne
 </tr>
 <tr>
 <td><code>--start-index=&lt;index&gt;</code></td>
-<td>Index within the input set from which features are processed.</td>
-<td></td>
+<td>Index of the first selected feature to process.</td>
+<td><code>0</code></td>
 </tr>
 <tr>
 <td><code>-l</code>, <code>--lod=&lt;lod&gt;<br>[,&lt;lod&gt;...]</code></td>
@@ -4025,6 +4047,43 @@ export, query and filter, time-based feature history, tiling, and database conne
 <td><code>-a</code>, <code>--appearance-theme=&lt;theme&gt;<br>[,&lt;theme&gt;...]</code></td>
 <td>Process appearances with a matching theme. Use <code>none</code> for the null theme.</td>
 <td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-list-options">ID list options<a class="headerlink" href="#id-list-options" title="Link to this headline for referencing">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code>, <code>--id=&lt;id&gt;[,&lt;id&gt;...]</code></td>
+<td>IDs of the features to process.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--id-file=&lt;file&gt;</code></td>
+<td>CSV or text file with the IDs to process.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--id-column=&lt;column&gt;</code></td>
+<td>Name or number of the ID column.</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>--id-delimiter=&lt;string&gt;</code></td>
+<td>ID file delimiter, <code>\t</code> for tab.</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td><code>--id-type=&lt;type&gt;</code></td>
+<td>ID type: <code>objectId</code>, <code>database</code>.</td>
+<td><code>objectId</code></td>
 </tr>
 </tbody>
 </table>
@@ -4223,6 +4282,54 @@ options to control which features are included in the export.</p>
 defined in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code>OBJECTCLASS</code></a> table of the 3DCityDB <code>v5</code>. To avoid
 ambiguity, you can use the namespace alias from the <a href="../../3dcitydb/metadata-module/#namespace-table"><code>NAMESPACE</code></a> table
 as a prefix in the format <code>prefix:name</code>. Only features matching the specified type will be exported.</p>
+<h4 id="feature-identifier-filter">Feature identifier filter<a class="headerlink" href="#feature-identifier-filter" title="Link to this headline for referencing">¶</a></h4>
+<p>The <code>--id</code> option specifies the features to export by one or more identifiers, provided as a comma-separated list. For long
+lists, use the <code>--id-file</code> option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be exported.</p>
+<p>By default, the identifiers are compared with the <code>objectid</code> column of the
+<a href="../../3dcitydb/feature-module/#feature-table"><code>FEATURE</code></a> table. Set the <code>--id-type</code> option to <code>database</code> to compare them
+with the primary key in the <code>id</code> column instead.</p>
+<p>The <code>--id-column</code> option defines which column of the file contains the identifiers:</p>
+<ul>
+<li>By number, starting at <code>1</code>: The file is read without a header line. By default, the first column is used.</li>
+<li>By name: The first line of the file must be a header line containing this name.</li>
+</ul>
+<p>The columns are separated by commas unless a different delimiter is specified with the <code>--id-delimiter</code> option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the <a href="../export-config/#id-list-options">JSON configuration</a>.</p>
+<p>The example below exports the features listed in the <code>gmlid</code> column of a file that uses semicolons as delimiter.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--id-file<span class="o">=</span>ids.csv<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--id-column<span class="o">=</span>gmlid<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>--id-delimiter<span class="o">=</span><span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="se"> </span>   --id-file=ids.csv <span class="se">^</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="se"> </span>   --id-column=gmlid <span class="se">^</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="se"> </span>   --id-delimiter=<span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>If the ID list is empty, no features are exported. Identifiers without a matching feature are ignored.</li>
+<li>The number of identifiers is printed to the console, for an ID file together with the column and its first
+  identifier. This makes it easy to spot a wrong column or delimiter.</li>
+<li>Without the <code>--type-name</code> option, only top-level features are considered. To export subfeatures by their identifier, also
+  specify their feature type, for example <code>--type-name=con:WallSurface</code>.</li>
+<li>Several versions of a feature can share the same <code>objectid</code>. By default, only the valid version is exported (see
+  <a href="#exporting-historical-versions">here</a>).</li>
+<li>ID list options on the command line replace the ID list of a <a href="../export-config/#id-list-options">configuration file</a>,
+  whereas the other filters of the file still apply.</li>
+</ul>
+</div>
 <h4 id="cql2-based-filtering"><abbr title="OGC Common Query Language">CQL2</abbr>-based filtering<a class="headerlink" href="#cql2-based-filtering" title="Link to this headline for referencing">¶</a></h4>
 <p>citydb-tool supports the <a href="https://www.ogc.org/publications/standard/cql2/" target="blank"><abbr title="Open Geospatial Consortium">OGC</abbr> Common Query Language (<abbr title="OGC Common Query Language">CQL2</abbr>)</a> as the
 default language for filtering features from the 3DCityDB <code>v5</code>. <abbr title="OGC Common Query Language">CQL2</abbr> enables both attribute-based and spatial
@@ -4236,35 +4343,35 @@ instance. To specify a different <abbr title="Coordinate Reference System">CRS</
 <p>For more details on using <abbr title="OGC Common Query Language">CQL2</abbr> with the 3DCityDB <code>v5</code>, refer to the <a href="../cql2/"><abbr title="OGC Common Query Language">CQL2</abbr> documentation</a>.</p>
 </div>
 <p>The example below demonstrates how to export buildings based on their <code>height</code> property.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"con:height &gt; 15"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"con:height &gt; 15"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="se"> </span>   --filter=<span class="s2">"con:height &gt; 15"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --filter=<span class="s2">"con:height &gt; 15"</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>To apply a bounding box filter to the <code>envelope</code> property of features, you can use the following <abbr title="OGC Common Query Language">CQL2</abbr> filter expression.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--filter-crs<span class="o">=</span><span class="m">4326</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--filter-crs<span class="o">=</span><span class="m">4326</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --filter=<span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span> <span class="se">^</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --filter-crs=4326
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   --filter=<span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span> <span class="se">^</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="se"> </span>   --filter-crs=4326
 </span></code></pre></div>
 </div>
 </div>
@@ -4277,16 +4384,16 @@ the <a href="../../3dcitydb/feature-module/#feature-table">FEATURE</a> table. On
 considered for export.</p>
 <p>Below is a simple example of filtering features based on their identifier in the <code>objectid</code> column of the <code>FEATURE</code>
 table. The <code>SELECT</code> statement must be enclosed in quotes, and special characters may need to be escaped.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--sql-filter<span class="o">=</span><span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--sql-filter<span class="o">=</span><span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   --sql-filter=<span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="se"> </span>   --sql-filter=<span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -4317,18 +4424,18 @@ depending on the <abbr title="OGC City Geography Markup Language">CityGML</abbr>
 at least one of its subfeatures has a matching <abbr title="Level of Detail">LoD</abbr> representation.</p>
 </div>
 <p>The following command exports features represented in LoD2 or LoD3, retaining only their highest <abbr title="Level of Detail">LoD</abbr>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label><label for="__tabbed_5_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--lod<span class="o">=</span><span class="m">2</span>,3<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--lod-mode<span class="o">=</span>maximum
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--lod<span class="o">=</span><span class="m">2</span>,3<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>--lod-mode<span class="o">=</span>maximum
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="se"> </span>   --lod=2,3 <span class="se">^</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="se"> </span>   --lod-mode=maximum
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="se"> </span>   --lod=2,3 <span class="se">^</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="se"> </span>   --lod-mode=maximum
 </span></code></pre></div>
 </div>
 </div>
@@ -4345,18 +4452,18 @@ the attribute with the same JSON path notation used in <abbr title="OGC Common Q
 to the property name defines the sort order: <code>+</code> for ascending (default), and <code>-</code> for descending.</p>
 <p>The example below exports buildings, sorting them first by <code>height</code> in ascending order, and then by <code>objectId</code> in
 descending order.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label><label for="__tabbed_5_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Linux</label><label for="__tabbed_6_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>--sort-by<span class="o">=</span>con:height,core:objectId-
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span>--sort-by<span class="o">=</span>con:height,core:objectId-
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="se"> </span>   --sort-by=con:height,core:objectId-
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="se"> </span>   --sort-by=con:height,core:objectId-
 </span></code></pre></div>
 </div>
 </div>
@@ -4398,20 +4505,20 @@ exported.</p>
 they must have been valid when the exported feature was terminated.</p>
 <p>In <code>invalid</code> mode, features are exported with the subfeatures they had at their termination.</p>
 <p>The example below demonstrates how to export a historical version of your city model that was valid on 2018-07-01:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio"><input id="__tabbed_6_2" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="__tabbed_6_1">Linux</label><label for="__tabbed_6_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio"><input id="__tabbed_7_2" name="__tabbed_7" type="radio"><div class="tabbed-labels"><label for="__tabbed_7_1">Linux</label><label for="__tabbed_7_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span>--validity<span class="o">=</span>valid<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span>--validity-at<span class="o">=</span><span class="m">2018</span>-07-01<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span>--validity-reference<span class="o">=</span>database
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span>--validity<span class="o">=</span>valid<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span>--validity-at<span class="o">=</span><span class="m">2018</span>-07-01<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span>--validity-reference<span class="o">=</span>database
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="se"> </span>   --validity=valid <span class="se">^</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="se"> </span>   --validity-at=2018-07-01 <span class="se">^</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="se"> </span>   --validity-reference=database
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="se"> </span>   --validity=valid <span class="se">^</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="se"> </span>   --validity-at=2018-07-01 <span class="se">^</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="se"> </span>   --validity-reference=database
 </span></code></pre></div>
 </div>
 </div>
@@ -4440,18 +4547,18 @@ or its identifier. citydb-tool supports both <abbr title="Open Geospatial Consor
 and simpler formats like <code>EPSG:4326</code>. </p>
 <p>Using the <code>--crs-name</code> option, you can specify the name or identifier of the target <abbr title="Coordinate Reference System">CRS</abbr> to be included in the output
 file, for example, as the value of the <code>srsName</code> attribute in <abbr title="OGC City Geography Markup Language">CityGML</abbr> files.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio"><input id="__tabbed_7_2" name="__tabbed_7" type="radio"><div class="tabbed-labels"><label for="__tabbed_7_1">Linux</label><label for="__tabbed_7_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio"><input id="__tabbed_8_2" name="__tabbed_8" type="radio"><div class="tabbed-labels"><label for="__tabbed_8_1">Linux</label><label for="__tabbed_8_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span>--crs<span class="o">=</span><span class="m">25833</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span>--crs-name<span class="o">=</span>urn:ogc:def:crs,crs:EPSG::25833,crs:EPSG::7837
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span>--crs<span class="o">=</span><span class="m">25833</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span>--crs-name<span class="o">=</span>urn:ogc:def:crs,crs:EPSG::25833,crs:EPSG::7837
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="se"> </span>   --crs=25833 <span class="se">^</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="se"> </span>   --crs-name=urn:ogc:def:crs,crs:EPSG::25833,crs:EPSG::7837
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="se"> </span>   --crs=25833 <span class="se">^</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="se"> </span>   --crs-name=urn:ogc:def:crs,crs:EPSG::25833,crs:EPSG::7837
 </span></code></pre></div>
 </div>
 </div>
@@ -4475,20 +4582,20 @@ x \\ y \\ z \\ 1
 \]</div>
 <p>The <code>--transform</code> option expects a comma-separated list of 12 matrix coefficients in row-major order, from <span class="arithmatex">\(m_0\)</span>
 to <span class="arithmatex">\(m_{11}\)</span>:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>--transform<span class="o">=</span>m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>--transform<span class="o">=</span>m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11
 </span></code></pre></div>
 <p>A common use case is swapping the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> coordinates while keeping <span class="arithmatex">\(z\)</span> unchanged. You can use <code>swap_xy</code> as
 shorthand for this transformation, as shown below.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio"><input id="__tabbed_8_2" name="__tabbed_8" type="radio"><div class="tabbed-labels"><label for="__tabbed_8_1">Linux</label><label for="__tabbed_8_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio"><input id="__tabbed_9_2" name="__tabbed_9" type="radio"><div class="tabbed-labels"><label for="__tabbed_9_1">Linux</label><label for="__tabbed_9_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span>--transform<span class="o">=</span>swap_xy
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span>--transform<span class="o">=</span>swap_xy
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="se"> </span>   --transform=swap_xy
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>citydb export citygml [...] -o my-city.gml <span class="se">^</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="se"> </span>   --transform=swap_xy
 </span></code></pre></div>
 </div>
 </div>
@@ -4566,13 +4673,13 @@ exported files efficiently. The following tile-specific tokens are available:</p
 </tbody>
 </table>
 <p>For example, setting the <a href="#specifying-the-output-file">output file</a> as follows:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>--output<span class="o">=</span>tiles/@column@/tile_@row@.gml
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>--output<span class="o">=</span>tiles/@column@/tile_@row@.gml
 </span></code></pre></div>
 <p>Will generate files like:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>tiles/0/tile_0.gml
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>tiles/0/tile_1.gml
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>tiles/1/tile_0.gml
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>...
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>tiles/0/tile_0.gml
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>tiles/0/tile_1.gml
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>tiles/1/tile_0.gml
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>...
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -4603,25 +4710,25 @@ containing exported features are retained, reducing the number of generated file
 <p>The following command exports all roads from the 3DCityDB, organizing them into 2x2 km tiles. The tiling extent is
 auto-computed. Tiles align with the database <abbr title="Coordinate Reference System">CRS</abbr> grid and are chosen to cover the tiling extent. 
 Tokens with formatting are used in the output path to control the output structure.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio"><input id="__tabbed_9_2" name="__tabbed_9" type="radio"><div class="tabbed-labels"><label for="__tabbed_9_1">Linux</label><label for="__tabbed_9_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio"><input id="__tabbed_10_2" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">Linux</label><label for="__tabbed_10_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>tiles/tile_@x_min,%3.3s@_@y_min,%4.4s@.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span>--type-name<span class="o">=</span>tran:Road<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span>--tile-dimension<span class="o">=</span>2km,2km
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>-o<span class="w"> </span>tiles/tile_@x_min,%3.3s@_@y_min,%4.4s@.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span>--type-name<span class="o">=</span>tran:Road<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span>--tile-dimension<span class="o">=</span>2km,2km
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>citydb export citygml [...] -o tiles\tile_@x_min,<span class="nv">%3</span>.3s@_@y_min,<span class="nv">%4</span>.4s@.gml <span class="se">^</span>
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="se"> </span>   --type-name=tran:Road <span class="se">^</span>
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="se"> </span>   --tile-dimension=2km,2km
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>citydb export citygml [...] -o tiles\tile_@x_min,<span class="nv">%3</span>.3s@_@y_min,<span class="nv">%4</span>.4s@.gml <span class="se">^</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="se"> </span>   --type-name=tran:Road <span class="se">^</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="se"> </span>   --tile-dimension=2km,2km
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>In this example, the length unit <code>km</code> is explicitly provided. If omitted, the default unit of the database <abbr title="Coordinate Reference System">CRS</abbr>
 is used. For example, if the <abbr title="Coordinate Reference System">CRS</abbr> uses meters, a 2x2 km tiling should be defined as follows:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>--tile-dimension=2000,2000
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>--tile-dimension=2000,2000
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>

@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -2291,6 +2291,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#time-based-feature-history-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3584,6 +3595,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#time-based-feature-history-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3751,7 +3773,7 @@ prompt. You can first run the command in <a href="#previewing-the-deletion">prev
 </span></code></pre></div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Link to this headline for referencing">¶</a></h2>
 <p>The <code>delete</code> command inherits global options from the main <a href="../cli/"><code>citydb</code></a> command. Additionally, it defines general
-delete, query and filter, and metadata options.</p>
+delete, query and filter, ID list, and metadata options.</p>
 <h3 id="global-options">Global options<a class="headerlink" href="#global-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
@@ -3916,8 +3938,45 @@ delete, query and filter, and metadata options.</p>
 </tr>
 <tr>
 <td><code>--start-index=&lt;index&gt;</code></td>
-<td>Index within the input set from which features are processed.</td>
+<td>Index of the first selected feature to process.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-list-options">ID list options<a class="headerlink" href="#id-list-options" title="Link to this headline for referencing">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code>, <code>--id=&lt;id&gt;[,&lt;id&gt;...]</code></td>
+<td>IDs of the features to process.</td>
 <td></td>
+</tr>
+<tr>
+<td><code>--id-file=&lt;file&gt;</code></td>
+<td>CSV or text file with the IDs to process.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--id-column=&lt;column&gt;</code></td>
+<td>Name or number of the ID column.</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>--id-delimiter=&lt;string&gt;</code></td>
+<td>ID file delimiter, <code>\t</code> for tab.</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td><code>--id-type=&lt;type&gt;</code></td>
+<td>ID type: <code>objectId</code>, <code>database</code>.</td>
+<td><code>objectId</code></td>
 </tr>
 </tbody>
 </table>
@@ -4052,6 +4111,54 @@ before they affect the database, ensuring the actual delete operation proceeds a
 defined in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code>OBJECTCLASS</code></a> table of the 3DCityDB <code>v5</code>. To avoid
 ambiguity, you can use the namespace alias from the <a href="../../3dcitydb/metadata-module/#namespace-table"><code>NAMESPACE</code></a> table
 as a prefix in the format <code>prefix:name</code>. Only features matching the specified type will be deleted.</p>
+<h4 id="feature-identifier-filter">Feature identifier filter<a class="headerlink" href="#feature-identifier-filter" title="Link to this headline for referencing">¶</a></h4>
+<p>The <code>--id</code> option specifies the features to delete by one or more identifiers, provided as a comma-separated list. For long
+lists, use the <code>--id-file</code> option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be deleted.</p>
+<p>By default, the identifiers are compared with the <code>objectid</code> column of the
+<a href="../../3dcitydb/feature-module/#feature-table"><code>FEATURE</code></a> table. Set the <code>--id-type</code> option to <code>database</code> to compare them
+with the primary key in the <code>id</code> column instead.</p>
+<p>The <code>--id-column</code> option defines which column of the file contains the identifiers:</p>
+<ul>
+<li>By number, starting at <code>1</code>: The file is read without a header line. By default, the first column is used.</li>
+<li>By name: The first line of the file must be a header line containing this name.</li>
+</ul>
+<p>The columns are separated by commas unless a different delimiter is specified with the <code>--id-delimiter</code> option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the <a href="../delete-config/#id-list-options">JSON configuration</a>.</p>
+<p>The example below deletes the features listed in the <code>gmlid</code> column of a file that uses semicolons as delimiter.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--id-file<span class="o">=</span>ids.csv<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--id-column<span class="o">=</span>gmlid<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>--id-delimiter<span class="o">=</span><span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb delete [...] <span class="se">^</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="se"> </span>   --id-file=ids.csv <span class="se">^</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="se"> </span>   --id-column=gmlid <span class="se">^</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="se"> </span>   --id-delimiter=<span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>If the ID list is empty, no features are deleted. Identifiers without a matching feature are ignored.</li>
+<li>The number of identifiers is printed to the console, for an ID file together with the column and its first
+  identifier. This makes it easy to spot a wrong column or delimiter.</li>
+<li>Without the <code>--type-name</code> option, only top-level features are considered. To delete subfeatures by their identifier, also
+  specify their feature type, for example <code>--type-name=con:WallSurface</code>.</li>
+<li>Several versions of a feature can share the same <code>objectid</code>. By default, only the valid version is deleted (see
+  <a href="#deleting-historical-versions">here</a>).</li>
+<li>ID list options on the command line replace the ID list of a <a href="../delete-config/#id-list-options">configuration file</a>,
+  whereas the other filters of the file still apply.</li>
+</ul>
+</div>
 <h4 id="cql2-based-filtering"><abbr title="OGC Common Query Language">CQL2</abbr>-based filtering<a class="headerlink" href="#cql2-based-filtering" title="Link to this headline for referencing">¶</a></h4>
 <p>citydb-tool supports the <a href="https://www.ogc.org/publications/standard/cql2/" target="blank"><abbr title="Open Geospatial Consortium">OGC</abbr> Common Query Language (<abbr title="OGC Common Query Language">CQL2</abbr>)</a> as the
 default language for filtering features from the 3DCityDB <code>v5</code>. <abbr title="OGC Common Query Language">CQL2</abbr> enables both attribute-based and spatial
@@ -4065,35 +4172,35 @@ instance. To specify a different <abbr title="Coordinate Reference System">CRS</
 <p>For more details on using <abbr title="OGC Common Query Language">CQL2</abbr> with the 3DCityDB <code>v5</code>, refer to the <a href="../cql2/"><abbr title="OGC Common Query Language">CQL2</abbr> documentation</a>.</p>
 </div>
 <p>The example below demonstrates how to delete buildings based on their <code>height</code> property.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"con:height &gt; 15"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"con:height &gt; 15"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>citydb delete [...] <span class="se">^</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="se"> </span>   --filter=<span class="s2">"con:height &gt; 15"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb delete [...] <span class="se">^</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --type-name=bldg:Building <span class="se">^</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --filter=<span class="s2">"con:height &gt; 15"</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>To apply a bounding box filter to the <code>envelope</code> property of features, you can use the following <abbr title="OGC Common Query Language">CQL2</abbr> filter expression.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--filter-crs<span class="o">=</span><span class="m">4326</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--filter<span class="o">=</span><span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--filter-crs<span class="o">=</span><span class="m">4326</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb delete [...] <span class="se">^</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --filter=<span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span> <span class="se">^</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --filter-crs=4326
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb delete [...] <span class="se">^</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   --filter=<span class="s2">"s_intersects(core:envelope, bbox(13.369,52.506,13.405,52.520))"</span> <span class="se">^</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="se"> </span>   --filter-crs=4326
 </span></code></pre></div>
 </div>
 </div>
@@ -4106,16 +4213,16 @@ the <a href="../../3dcitydb/feature-module/#feature-table">FEATURE</a> table. On
 considered for deletion.</p>
 <p>Below is a simple example of filtering features based on their identifier in the <code>objectid</code> column of the <code>FEATURE</code>
 table. The <code>SELECT</code> statement must be enclosed in quotes, and special characters may need to be escaped.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--sql-filter<span class="o">=</span><span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--sql-filter<span class="o">=</span><span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb delete [...] <span class="se">^</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   --sql-filter=<span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>citydb delete [...] <span class="se">^</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="se"> </span>   --sql-filter=<span class="s2">"SELECT id FROM feature WHERE objectid IN ('ABC', 'DEF')"</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -4159,22 +4266,22 @@ deleted.</p>
 they must have been valid when the deleted feature was terminated.</p>
 <p>The example below demonstrates how to physically remove all features that were terminated before 2018-07-01, and are
 thus <code>invalid</code> at that date:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Linux</label><label for="__tabbed_5_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span>--delete-mode<span class="o">=</span>delete<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--validity<span class="o">=</span>invalid<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span>--validity-at<span class="o">=</span><span class="m">2018</span>-07-01<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span>--validity-reference<span class="o">=</span>database
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./citydb<span class="w"> </span>delete<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>--delete-mode<span class="o">=</span>delete<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>--validity<span class="o">=</span>invalid<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span>--validity-at<span class="o">=</span><span class="m">2018</span>-07-01<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span>--validity-reference<span class="o">=</span>database
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>citydb delete [...] <span class="se">^</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="se"> </span>   --delete-mode=delete <span class="se">^</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="se"> </span>   --validity=invalid <span class="se">^</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="se"> </span>   --validity-at=2018-07-01 <span class="se">^</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="se"> </span>   --validity-reference=database
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>citydb delete [...] <span class="se">^</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="se"> </span>   --delete-mode=delete <span class="se">^</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="se"> </span>   --validity=invalid <span class="se">^</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="se"> </span>   --validity-at=2018-07-01 <span class="se">^</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="se"> </span>   --validity-reference=database
 </span></code></pre></div>
 </div>
 </div>

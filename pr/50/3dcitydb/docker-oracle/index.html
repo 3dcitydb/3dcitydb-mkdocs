@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3734,13 +3734,31 @@ image, such as <code>ORACLE_PWD</code> or <code>ORACLE_CHARACTERSET</code>, rema
 creates a database user and sets up the 3DCityDB schema for this user, following the same steps as the
 <a href="../../first-steps/setup-oracle/"><code>create-db</code> shell script</a>.</p>
 <h2 id="tldr">TL;DR<a class="headerlink" href="#tldr" title="Link to this headline for referencing">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Password rules for <code>ORACLE_PWD</code></p>
+<p>Replace <code>&lt;theSecretPassword&gt;</code> with your own password before running these commands. It must:</p>
+<ul>
+<li>be at least 15 characters long and start with a letter;</li>
+<li>contain at least two uppercase letters, two lowercase letters, and two digits;</li>
+<li>contain at least two special characters selected from <code>_</code>, <code>$</code>, and <code>#</code>;</li>
+<li>use only letters, digits, <code>_</code>, <code>$</code>, and <code>#</code>;</li>
+<li>not match the username, its reverse, or the database name, and not contain <code>oracle</code> in any casing;</li>
+<li>when changing an existing password, differ from the previous password by at least 8 characters;</li>
+<li>be no longer than 1,024 bytes (the Oracle AI Database 26ai maximum).</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oracle <abbr title="Pluggable Database">PDB</abbr> names</p>
+<p>Replace <code>&lt;PDB name&gt;</code> in the run commands with the <abbr title="Pluggable Database">PDB</abbr> service name for the selected base image: <code>FREEPDB1</code> for
+Oracle AI Database Free or <code>ORCLPDB1</code> for Oracle AI Database Enterprise Edition. Use the actual <abbr title="Pluggable Database">PDB</abbr> name for other images.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/3dcitydb/3dcitydb.git
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>3dcitydb
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle<span class="w"> </span>.
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span>latest<span class="w"> </span>.
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>citydb-oracle<span class="w"> </span>-p<span class="w"> </span><span class="m">1521</span>:1521<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">ORACLE_PWD</span><span class="o">=</span>&lt;theSecretPassword&gt;<span class="w"> </span><span class="se">\</span>
@@ -3749,7 +3767,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="o">[</span>-e<span class="w"> </span><span class="nv">SRS_NAME</span><span class="o">=</span>&lt;mySrsName&gt;<span class="o">]</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="o">[</span>-e<span class="w"> </span><span class="nv">CHANGELOG</span><span class="o">=</span>&lt;yes<span class="p">|</span>no&gt;<span class="o">]</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="o">[</span>-e<span class="w"> </span><span class="nv">DB_USER</span><span class="o">=</span>&lt;username&gt;<span class="o">]</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="o">[</span>-e<span class="w"> </span><span class="nv">ORACLE_PDB</span><span class="o">=</span>&lt;PDB<span class="w"> </span>name&gt;<span class="o">]</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">ORACLE_PDB</span><span class="o">=</span>&lt;PDB<span class="w"> </span>name&gt;<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span>-v<span class="w"> </span>citydb-oradata:/opt/oracle/oradata<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>3dcitydb-oracle
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
@@ -3760,7 +3778,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git clone https://github.com/3dcitydb/3dcitydb.git
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">cd</span> 3dcitydb
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>docker run -d --name citydb-oracle -p 1521:1521 <span class="se">^</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="se"> </span>   -e ORACLE_PWD=<span class="p">&lt;</span>theSecretPassword<span class="p">&gt;</span> <span class="se">^</span>
@@ -3769,7 +3787,7 @@ creates a database user and sets up the 3DCityDB schema for this user, following
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="se"> </span>   [-e SRS_NAME=<span class="p">&lt;</span>mySrsName<span class="p">&gt;</span>] <span class="se">^</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="se"> </span>   [-e CHANGELOG=<span class="p">&lt;</span>yes<span class="p">|</span>no<span class="p">&gt;</span>] <span class="se">^</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="se"> </span>   [-e DB_USER=<span class="p">&lt;</span>username<span class="p">&gt;</span>] <span class="se">^</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="se"> </span>   [-e ORACLE_PDB=<span class="p">&lt;</span>PDB name<span class="p">&gt;</span>] <span class="se">^</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="se"> </span>   -e ORACLE_PDB=<span class="p">&lt;</span>PDB name<span class="p">&gt;</span> <span class="se">^</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="se"> </span>   -v citydb-oradata:/opt/oracle/oradata <span class="se">^</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="se">3</span>dcitydb-oracle
 </span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
@@ -3794,13 +3812,13 @@ creates a database user and sets up the 3DCityDB schema for this user, following
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/3dcitydb/3dcitydb.git
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>3dcitydb
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle<span class="w"> </span>.
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span>latest<span class="w"> </span>.
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git clone https://github.com/3dcitydb/3dcitydb.git
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">cd</span> 3dcitydb
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>docker build -f Dockerfile.oracle -t 3dcitydb-oracle --build-arg BASEIMAGE_TAG=latest .
 </span></code></pre></div>
 </div>
 </div>
@@ -3813,13 +3831,14 @@ check out the corresponding release tag (<code>git checkout v&lt;version&gt;</co
 that include the <code>Dockerfile.oracle</code> file support Oracle.</p>
 </div>
 <h3 id="build-arguments">Build arguments<a class="headerlink" href="#build-arguments" title="Link to this headline for referencing">¶</a></h3>
-<p>The following build arguments are supported. Pass them to <code>docker build</code> using <code>--build-arg &lt;NAME&gt;=&lt;value&gt;</code>.</p>
+<p>The following build-argument settings select one of the two recommended full Oracle base images. Pass each argument to <code>docker build</code> using <code>--build-arg &lt;NAME&gt;=&lt;value&gt;</code>. The examples below explicitly select the <code>latest</code> tag.</p>
+<h4 id="oracle-ai-database-free">Oracle AI Database Free<a class="headerlink" href="#oracle-ai-database-free" title="Link to this headline for referencing">¶</a></h4>
 <figure id="__table-caption_1">
 <table>
 <thead>
 <tr>
 <th>Build argument</th>
-<th>Default value</th>
+<th>Value for the recommended image</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -3827,71 +3846,98 @@ that include the <code>Dockerfile.oracle</code> file support Oracle.</p>
 <tr>
 <td><code>BASEIMAGE_NAME</code></td>
 <td><code>container-registry.oracle.com/database/free</code></td>
-<td>Name of the Oracle Database base image.</td>
+<td>Oracle AI Database Free base image.</td>
 </tr>
 <tr>
 <td><code>BASEIMAGE_TAG</code></td>
-<td><code>23.26.3.0</code></td>
-<td>Tag of the Oracle Database base image.</td>
+<td><code>latest</code></td>
+<td>Latest image tag in the Free repository. The Dockerfile default is <code>23.26.3.0</code>; pass <code>latest</code> explicitly to use the latest image.</td>
 </tr>
 <tr>
 <td><code>BUILDER_IMAGE_TAG</code></td>
 <td><code>21-jdk-jammy</code></td>
-<td>Tag of the Eclipse Temurin image used in the build stage.</td>
+<td>Tag of the Eclipse Temurin image used in the build stage (Dockerfile default).</td>
 </tr>
 <tr>
 <td><code>CITYDB_VERSION</code></td>
-<td><em>version of the sources</em></td>
-<td>3DCityDB version shown in the container log. If not set, the version is read from the <code>version.txt</code> file of the sources. Usually, there is no need to set it.</td>
+<td><em>omit to use the source version</em></td>
+<td>Version shown in the container log. If omitted, it is read from the source <code>version.txt</code> file.</td>
 </tr>
 </tbody>
 </table>
 <figcaption>
-<p><span class="caption-prefix">Table 1.</span> Build arguments of the 3DCityDB Oracle Dockerfile.</p>
+<p><span class="caption-prefix">Table 1.</span> Build arguments for the recommended Oracle AI Database Free image.</p>
 </figcaption>
 </figure>
+<h4 id="oracle-ai-database-enterprise-edition">Oracle AI Database Enterprise Edition<a class="headerlink" href="#oracle-ai-database-enterprise-edition" title="Link to this headline for referencing">¶</a></h4>
+<figure id="__table-caption_2">
+<table>
+<thead>
+<tr>
+<th>Build argument</th>
+<th>Value for the recommended image</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BASEIMAGE_NAME</code></td>
+<td><code>container-registry.oracle.com/database/enterprise</code></td>
+<td>Oracle AI Database Enterprise Edition base image.</td>
+</tr>
+<tr>
+<td><code>BASEIMAGE_TAG</code></td>
+<td><code>latest</code></td>
+<td>Latest image tag in the Enterprise Edition repository. The Dockerfile default is <code>23.26.3.0</code>; pass <code>latest</code> explicitly to use the latest image.</td>
+</tr>
+<tr>
+<td><code>BUILDER_IMAGE_TAG</code></td>
+<td><code>21-jdk-jammy</code></td>
+<td>Tag of the Eclipse Temurin image used in the build stage (Dockerfile default).</td>
+</tr>
+<tr>
+<td><code>CITYDB_VERSION</code></td>
+<td><em>omit to use the source version</em></td>
+<td>Version shown in the container log. If omitted, it is read from the source <code>version.txt</code> file.</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p><span class="caption-prefix">Table 2.</span> Build arguments for the recommended Oracle AI Database Enterprise Edition image.</p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Version-specific tags</p>
+<p>The Dockerfile's current default tag, <code>23.26.3.0</code>, corresponds to the full Oracle AI Database version <code>23.26.3.0.0</code>; the registry tag omits the final <code>.0</code> segment. Oracle's five-part release number identifies the major release, release-update year, update quarter, monthly recommended patch level, and recut level, respectively.</p>
+</div>
 <h3 id="choose-a-base-image">Choose a base image<a class="headerlink" href="#choose-a-base-image" title="Link to this headline for referencing">¶</a></h3>
-<p>The following examples show how to build the image on different Oracle Database base images.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Free</label><label for="__tabbed_3_2">Free (lite)</label><label for="__tabbed_3_3">Enterprise Edition</label></div>
+<p>Oracle publishes additional database images and variants. The following two full images are the recommended choices for 3DCityDB. Oracle's <a href="https://docs.oracle.com/en/operating-systems/oracle-linux/podman/registries.html#registry_ocr" target="blank">Container Registry guide</a> uses Podman commands, but the registry requirements also apply to Docker: licensed images require sign-in and acceptance of their license terms, and Docker users authenticate with <code>docker login</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Oracle AI Database Free</label><label for="__tabbed_3_2">Oracle AI Database Enterprise Edition</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Oracle AI Database 26ai Free is the default base image. It is free to use and can be pulled without signing in to the
-Oracle Container Registry.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle<span class="w"> </span>.
+<p>Oracle AI Database 26ai Free is available without signing in to the Oracle Container Registry. It is suitable for smaller 3DCityDB datasets that fit the Free Edition limits: up to 2 CPUs, 2 GB of RAM, and 12 GB of user data. See Oracle's <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html" target="blank">Free Edition licensing restrictions</a>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle:free<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_NAME</span><span class="o">=</span>container-registry.oracle.com/database/free<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span>latest<span class="w"> </span>.
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>The <code>lite</code> variants of the Free image are considerably smaller and start faster, but omit some database
-components. They are well suited for testing, development, and CI pipelines. The 3DCityDB is tested with the
-<code>lite</code> images.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle:lite<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span><span class="m">23</span>.26.3.0-lite<span class="w"> </span>.
+<p>Choose Enterprise Edition when a dataset or workload exceeds the Free Edition limits. Sign in to the Oracle Container Registry and accept the Enterprise Edition license terms before building:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>login<span class="w"> </span>container-registry.oracle.com
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle:ee<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_NAME</span><span class="o">=</span>container-registry.oracle.com/database/enterprise<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span>latest<span class="w"> </span>.
 </span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<p>The Enterprise Edition images require you to sign in to the Oracle Container Registry and to accept the license
-terms of the <code>database/enterprise</code> repository on the registry website before you can pull them.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>login<span class="w"> </span>container-registry.oracle.com
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>Dockerfile.oracle<span class="w"> </span>-t<span class="w"> </span>3dcitydb-oracle:ee<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_NAME</span><span class="o">=</span>container-registry.oracle.com/database/enterprise<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span>--build-arg<span class="w"> </span><span class="nv">BASEIMAGE_TAG</span><span class="o">=</span>&lt;tag&gt;<span class="w"> </span>.
-</span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The 3DCityDB requires Oracle AI Database 26ai. Make sure the selected tag refers to a 26ai release. Also note
-that the default <abbr title="Pluggable Database">PDB</abbr> name of the Enterprise Edition images is <code>ORCLPDB1</code>, so you have to set the
-<a href="#usage-and-configuration"><code>ORACLE_PDB</code></a> environment variable accordingly when running the container.</p>
+<p>The Enterprise Edition image uses <code>ORCLPDB1</code> as its default <abbr title="Pluggable Database">PDB</abbr> name. Set the <a href="#usage-and-configuration"><code>ORACLE_PDB</code></a> environment variable accordingly when starting the container.</p>
 </div>
 </div>
 </div>
-</div>
-<p>Refer to the <a href="https://container-registry.oracle.com/ords/ocr/ba/database" target="blank">Oracle Container Registry</a>
-for the list of available images and tags.</p>
+<p>Oracle also publishes additional images and variants, including Lite and release-update-specific tags. This guide recommends the full Free and Enterprise Edition images above. For image details and available tags, see the <a href="https://container-registry.oracle.com/ords/ocr/ba/database" target="blank">Oracle Container Registry</a>. The <code>latest</code> tag moves as Oracle publishes new images; check that it refers to a database release supported by the 3DCityDB version you are building.</p>
 <h2 id="usage-and-configuration">Usage and configuration<a class="headerlink" href="#usage-and-configuration" title="Link to this headline for referencing">¶</a></h2>
 <p>A 3DCityDB container is configured with environment variables passed to <code>docker run</code> using <code>-e &lt;VARIABLE&gt;=&lt;value&gt;</code>.
 The following variables are read by the 3DCityDB startup script.</p>
-<figure id="__table-caption_2">
+<figure id="__table-caption_3">
 <table>
 <thead>
 <tr>
@@ -3926,20 +3972,19 @@ The following variables are read by the 3DCityDB startup script.</p>
 </tr>
 <tr>
 <td><code>ORACLE_PDB</code></td>
-<td>Name of the pluggable database (<abbr title="Pluggable Database">PDB</abbr>) in which the 3DCityDB instance is created. The default value is <code>FREEPDB1</code>, which is the <abbr title="Pluggable Database">PDB</abbr> of the Free images. Set it to the <abbr title="Pluggable Database">PDB</abbr> name of your base image when using other images, e.g., <code>ORCLPDB1</code> for the Enterprise Edition.</td>
+<td>Name of the <abbr title="Pluggable Database">PDB</abbr> in which the 3DCityDB instance is created. The suggested default <abbr title="Pluggable Database">PDB</abbr> name is <code>FREEPDB1</code> for Oracle AI Database Free and <code>ORCLPDB1</code> for Enterprise Edition. If omitted, this variable defaults to <code>FREEPDB1</code>; set it to the <abbr title="Pluggable Database">PDB</abbr> name of the selected base image.</td>
 </tr>
 </tbody>
 </table>
 <figcaption>
-<p><span class="caption-prefix">Table 2.</span> Environment variables of the 3DCityDB Oracle image.</p>
+<p><span class="caption-prefix">Table 3.</span> Environment variables of the 3DCityDB Oracle image.</p>
 </figcaption>
 </figure>
 <div class="admonition warning">
 <p class="admonition-title">Password rules</p>
-<p>The value of <code>ORACLE_PWD</code> is used unquoted in SQL statements and connection strings by the startup script. Use a
-password that starts with a letter and only contains letters, digits, and the characters <code>_</code>, <code>$</code>, and <code>#</code>.
-Also note that the same password is used for the administrative accounts and the 3DCityDB user. Change the passwords
-after the first start if the container is not only used for testing.</p>
+<p>The startup script uses <code>ORACLE_PWD</code> unquoted in SQL statements and connection strings. Follow the password rules in the
+note under <a href="#tl-dr">TL;DR</a>. The same password is used for the administrative accounts and the 3DCityDB user. Change the
+passwords after the first start if the container is not only used for testing.</p>
 </div>
 <p>Additional options of the Oracle base images, such as <code>ORACLE_CHARACTERSET</code>, <code>ENABLE_ARCHIVELOG</code>, or
 <code>ENABLE_FORCE_LOGGING</code>, are documented in the
@@ -3956,13 +4001,13 @@ executes the 3DCityDB startup script, which</p>
 <li>sets up the 3DCityDB schema for this user, using the <abbr title="Coordinate Reference System">CRS</abbr> and changelog settings from the environment variables.</li>
 </ol>
 <p>Follow the container log to see when the setup is finished:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>citydb-oracle
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>citydb-oracle
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Creating user 'citydb' ...
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Creating user 'citydb' done.
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Setting up 3DCityDB database schema for user 'citydb' ...
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Setting up 3DCityDB database schema for user 'citydb' done.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Creating user 'citydb' ...
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Creating user 'citydb' done.
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>Setting up 3DCityDB database schema for user 'citydb' ...
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Setting up 3DCityDB database schema for user 'citydb' done.
 </span></code></pre></div>
 <p>The log then shows a summary of the 3DCityDB configuration. If the setup fails, the log contains the message
 <code>Failed to create user '&lt;DB_USER&gt;'.</code> or <code>Failed to set up 3DCityDB database schema for user '&lt;DB_USER&gt;'.</code></p>
@@ -3974,7 +4019,7 @@ connecting to the instance.</p>
 </div>
 <p>The startup script runs on <strong>every</strong> container start. If a 3DCityDB instance already exists for <code>DB_USER</code>, the setup
 is skipped:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>3DCityDB instance already exists for user 'citydb'. Skipping setup.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>3DCityDB instance already exists for user 'citydb'. Skipping setup.
 </span></code></pre></div>
 <p>This means that changing <code>SRID</code>, <code>CHANGELOG</code>, or other 3DCityDB variables has no effect on an existing instance. Use the
 <a href="../db-scripts-oracle/">database scripts</a> and <a href="../db-functions-oracle/#crs-functions">database functions</a> to change
@@ -3982,11 +4027,18 @@ an existing instance, or start over with a new container and an empty data volum
 <h3 id="persist-data">Persist data<a class="headerlink" href="#persist-data" title="Link to this headline for referencing">¶</a></h3>
 <p>Oracle stores its data files in <code>/opt/oracle/oradata</code> inside the container. Mount a named volume or a host directory to
 this path to keep your 3DCityDB instance when the container is removed or the image is updated:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>citydb-oracle<span class="w"> </span>-p<span class="w"> </span><span class="m">1521</span>:1521<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">ORACLE_PWD</span><span class="o">=</span>changeMe_1234<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">SRID</span><span class="o">=</span><span class="m">25832</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span>-v<span class="w"> </span>citydb-oradata:/opt/oracle/oradata<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>3dcitydb-oracle
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Replace <code>&lt;theSecretPassword&gt;</code> with your own password and <code>&lt;PDB name&gt;</code> with the <abbr title="Pluggable Database">PDB</abbr> service name for the selected
+base image, using the mapping in the Oracle <abbr title="Pluggable Database">PDB</abbr> names note above.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>citydb-oracle<span class="w"> </span>-p<span class="w"> </span><span class="m">1521</span>:1521<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">ORACLE_PWD</span><span class="o">=</span>&lt;theSecretPassword&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">SRID</span><span class="o">=</span><span class="m">25832</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">ORACLE_PDB</span><span class="o">=</span>&lt;PDB<span class="w"> </span>name&gt;<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span>-v<span class="w"> </span>citydb-oradata:/opt/oracle/oradata<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>3dcitydb-oracle
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -3996,35 +4048,40 @@ of the container (UID <code>54321</code>).</p>
 <h3 id="connect-to-the-3dcitydb-instance">Connect to the 3DCityDB instance<a class="headerlink" href="#connect-to-the-3dcitydb-instance" title="Link to this headline for referencing">¶</a></h3>
 <p>The container listens on the default Oracle port <code>1521</code>. Use the <code>docker run -p</code> switch to expose it to the host. A
 container started with the command above hosts a 3DCityDB instance configured like this:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>CONTAINER NAME    citydb-oracle
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>DB HOST           localhost or 127.0.0.1
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>DB PORT           1521
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>DB SERVICE (PDB)  FREEPDB1
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>DB USER           citydb
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>DB PASSWD         changeMe_1234
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>DB SRID           25832
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Replace <code>&lt;PDB name&gt;</code> below with the same <abbr title="Pluggable Database">PDB</abbr> service name used for <code>ORACLE_PDB</code>: <code>FREEPDB1</code> for Free Edition or
+<code>ORCLPDB1</code> for Enterprise Edition. Replace <code>&lt;theSecretPassword&gt;</code> with the password you provided to <code>ORACLE_PWD</code>.</p>
+</div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>CONTAINER NAME    citydb-oracle
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>DB HOST           localhost or 127.0.0.1
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>DB PORT           1521
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>DB SERVICE (PDB)  &lt;PDB name&gt;
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>DB USER           citydb
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>DB PASSWD         &lt;theSecretPassword&gt;
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>DB SRID           25832
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
 </span></code></pre></div>
 <p>SQL*Plus is included in the image, so you can open an SQL session inside the container:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>citydb-oracle<span class="w"> </span>sqlplus<span class="w"> </span>citydb/changeMe_1234@FREEPDB1
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>citydb-oracle<span class="w"> </span>sqlplus<span class="w"> </span>citydb/&lt;theSecretPassword&gt;@&lt;PDB<span class="w"> </span>name&gt;
 </span></code></pre></div>
 <p>From the host or other machines, connect with any Oracle client using the service name of the <abbr title="Pluggable Database">PDB</abbr>, for example
-<code>citydb@//localhost:1521/FREEPDB1</code> with SQL*Plus or SQLcl, or the <abbr title="Java Database Connectivity">JDBC</abbr> URL
-<code>jdbc:oracle:thin:@//localhost:1521/FREEPDB1</code>.</p>
+<code>citydb@//localhost:1521/&lt;PDB name&gt;</code> with SQL*Plus or SQLcl, or the <abbr title="Java Database Connectivity">JDBC</abbr> URL
+<code>jdbc:oracle:thin:@//localhost:1521/&lt;PDB name&gt;</code>.</p>
 <h3 id="check-the-3dcitydb-instance">Check the 3DCityDB instance<a class="headerlink" href="#check-the-3dcitydb-instance" title="Link to this headline for referencing">¶</a></h3>
 <p>The following queries check the version and the <abbr title="Coordinate Reference System">CRS</abbr> of the 3DCityDB instance and make sure all database objects
 are valid.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">citydb_util</span><span class="p">.</span><span class="n">citydb_version</span><span class="p">);</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">srid</span><span class="p">,</span><span class="w"> </span><span class="n">srs_name</span><span class="p">,</span><span class="w"> </span><span class="n">coord_ref_sys_name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">citydb_util</span><span class="p">.</span><span class="n">db_metadata</span><span class="p">);</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">user_objects</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'VALID'</span><span class="p">;</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">citydb_util</span><span class="p">.</span><span class="n">citydb_version</span><span class="p">);</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">srid</span><span class="p">,</span><span class="w"> </span><span class="n">srs_name</span><span class="p">,</span><span class="w"> </span><span class="n">coord_ref_sys_name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">citydb_util</span><span class="p">.</span><span class="n">db_metadata</span><span class="p">);</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">user_objects</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'VALID'</span><span class="p">;</span>
 </span></code></pre></div>
 <p>The last query should return <code>0</code>.</p>
 <h2 id="removing-a-container">Removing a container<a class="headerlink" href="#removing-a-container" title="Link to this headline for referencing">¶</a></h2>
 <p>To remove the container and all of its data, delete the container together with its data volume:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>citydb-oracle
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span>citydb-oradata
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>citydb-oracle
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span>citydb-oradata
 </span></code></pre></div>
 
 

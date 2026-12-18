@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3820,7 +3820,7 @@ Oracle image yourself. See <a href="../docker-oracle/">3DCityDB Docker for Oracl
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Depending on the base image variant and version, different versions of PostGIS dependencies (e.g. geos, gdal, proj, sfcgal) are shipped in the base images. Make sure to check the <a href="https://hub.docker.com/r/postgis/postgis" target="blank">official PostGIS Docker</a> page for details, if you have specific version requirements.</p>
-<p>The <code>latest</code> tag always points to the most recent PostgreSQL and PostGIS versions (currently <code>18-3.7</code>), e.g. <code>latest-alpine</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> <code>18-3.7-5.2.0-alpine</code>. For 3DCityDB <code>v4</code>, the most recent image is <code>17-3.5-4.4.0-alpine</code>.</p>
+<p>The <code>latest</code> tag always points to the most recent PostgreSQL and PostGIS versions (currently <code>19-3.7</code>), e.g. <code>latest-alpine</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span> <code>19-3.7-5.2.0-alpine</code>. For 3DCityDB <code>v4</code>, the most recent image is <code>17-3.5-4.4.0-alpine</code>.</p>
 </div>
 <p>The <code>edge</code> images are automatically built and published on every push to the <em>master</em> branch of the <a href="https://github.com/3dcitydb/3dcitydb" target="blank">3DCityDB Github repository</a> using the latest stable version of the base images. The <code>latest</code> and <em>release</em> image versions are only built when a new release is published on Github. The <code>latest</code> tag will point to the most recent release version using the latest base image version.</p>
 <figure id="__table-caption_1">
@@ -4262,7 +4262,7 @@ using <code>psql</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio"><input id="__tabbed_10_2" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">Linux</label><label for="__tabbed_10_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5342<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>-e<span class="w"> </span><span class="nv">SRID</span><span class="o">=</span><span class="m">25832</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>changeMe<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="hll">3dcitydb/3dcitydb-pg<span class="w"> </span>postgres<span class="w"> </span><span class="se">\</span>
@@ -4285,7 +4285,7 @@ using <code>psql</code>.</p>
 </span></span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>docker run -d -i -t --name citydb -p 5432:5342 <span class="se">^</span>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>docker run -d -i -t --name citydb -p 5432:5432 <span class="se">^</span>
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="se">-</span>e SRID=25832 <span class="se">^</span>
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="se">-</span>e POSTGRES_PASSWORD=changeMe <span class="se">^</span>
 </span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="hll"><span class="se">3</span>dcitydb/3dcitydb-pg postgres <span class="se">^</span>
@@ -4343,7 +4343,7 @@ using <code>psql</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio"><input id="__tabbed_11_2" name="__tabbed_11" type="radio"><div class="tabbed-labels"><label for="__tabbed_11_1">Linux</label><label for="__tabbed_11_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5342<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="hll"><span class="w">    </span>--shm-size<span class="o">=</span>8g<span class="w"> </span><span class="se">\</span>
 </span></span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">SRID</span><span class="o">=</span><span class="m">25832</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>changeMe<span class="w"> </span><span class="se">\</span>
@@ -4369,7 +4369,7 @@ using <code>psql</code>.</p>
 </span></span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5342<span class="w"> </span>^
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>--name<span class="w"> </span>citydb<span class="w"> </span>-p<span class="w"> </span><span class="m">5432</span>:5432<span class="w"> </span>^
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="hll"><span class="w">    </span>--shm-size<span class="o">=</span>8g<span class="w"> </span>^
 </span></span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">SRID</span><span class="o">=</span><span class="m">25832</span><span class="w"> </span>^
 </span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>changeMe<span class="w"> </span>^

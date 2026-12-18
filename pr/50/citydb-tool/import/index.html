@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -2055,6 +2055,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#database-connection-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3625,6 +3636,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#database-connection-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3862,7 +3884,7 @@
 </span></code></pre></div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Link to this headline for referencing">¶</a></h2>
 <p>The <code>import</code> command inherits global options from the main <a href="../cli/"><code>citydb</code></a> command. Additionally, it defines general
-import, metadata, filter, and database connection options, which apply to all of its <a href="#commands">subcommands</a>.</p>
+import, metadata, filter, ID list, and database connection options, which apply to all of its <a href="#commands">subcommands</a>.</p>
 <h3 id="global-options">Global options<a class="headerlink" href="#global-options" title="Link to this headline for referencing">¶</a></h3>
 <table>
 <thead>
@@ -4036,11 +4058,6 @@ import, metadata, filter, and database connection options, which apply to all of
 <td></td>
 </tr>
 <tr>
-<td><code>-i</code>, <code>--id=&lt;id&gt;[,&lt;id&gt;...]</code></td>
-<td>Identifiers of the features to process.</td>
-<td></td>
-</tr>
-<tr>
 <td><code>-b</code>, <code>--bbox=&lt;x_min,y_min,x_max,y_max<br>[,srid]&gt;</code></td>
 <td>Bounding box to use as spatial filter.</td>
 <td></td>
@@ -4057,8 +4074,40 @@ import, metadata, filter, and database connection options, which apply to all of
 </tr>
 <tr>
 <td><code>--start-index=&lt;index&gt;</code></td>
-<td>Index within the input set from which features are processed.</td>
+<td>Index of the first selected feature to process.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-list-options">ID list options<a class="headerlink" href="#id-list-options" title="Link to this headline for referencing">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code>, <code>--id=&lt;id&gt;[,&lt;id&gt;...]</code></td>
+<td>IDs of the features to process.</td>
 <td></td>
+</tr>
+<tr>
+<td><code>--id-file=&lt;file&gt;</code></td>
+<td>CSV or text file with the IDs to process.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--id-column=&lt;column&gt;</code></td>
+<td>Name or number of the ID column.</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>--id-delimiter=&lt;string&gt;</code></td>
+<td>ID file delimiter, <code>\t</code> for tab.</td>
+<td><code>,</code></td>
 </tr>
 </tbody>
 </table>
@@ -4205,8 +4254,48 @@ defined in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code
 ambiguity, you can use the namespace alias from the <a href="../../3dcitydb/metadata-module/#namespace-table"><code>NAMESPACE</code></a> table
 as a prefix in the format <code>prefix:name</code>. Only features matching the specified type will be imported.</p>
 <h4 id="feature-identifier-filter">Feature identifier filter<a class="headerlink" href="#feature-identifier-filter" title="Link to this headline for referencing">¶</a></h4>
-<p>The <code>--id</code> option enables filtering by one or more feature identifiers provided as a comma-separated list. Only features
-with a matching identifier will be imported.</p>
+<p>The <code>--id</code> option specifies the features to import by one or more identifiers, provided as a comma-separated list. For long
+lists, use the <code>--id-file</code> option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be imported.</p>
+<p>The identifiers are compared with the feature identifiers in the input file (e.g., <code>gml:id</code> for <abbr title="OGC City Geography Markup Language">CityGML</abbr> files).</p>
+<p>The <code>--id-column</code> option defines which column of the file contains the identifiers:</p>
+<ul>
+<li>By number, starting at <code>1</code>: The file is read without a header line. By default, the first column is used.</li>
+<li>By name: The first line of the file must be a header line containing this name.</li>
+</ul>
+<p>The columns are separated by commas unless a different delimiter is specified with the <code>--id-delimiter</code> option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the <a href="../import-config/#id-list-options">JSON configuration</a>.</p>
+<p>The example below imports the features listed in the <code>gmlid</code> column of a file that uses semicolons as delimiter.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span>import<span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--id-file<span class="o">=</span>ids.csv<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--id-column<span class="o">=</span>gmlid<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>--id-delimiter<span class="o">=</span><span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb import citygml [...] my-city.gml <span class="se">^</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --id-file=ids.csv <span class="se">^</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --id-column=gmlid <span class="se">^</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="se"> </span>   --id-delimiter=<span class="s2">";"</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li>If the ID list is empty, no features are imported. Identifiers without a matching feature are ignored.</li>
+<li>The number of identifiers is printed to the console, for an ID file together with the column and its first
+  identifier. This makes it easy to spot a wrong column or delimiter.</li>
+<li>Only top-level features are compared with the ID list, but not their subfeatures.</li>
+<li>ID list options on the command line replace the ID list of a <a href="../import-config/#id-list-options">configuration file</a>,
+  whereas the other filters of the file still apply.</li>
+</ul>
+</div>
 <h4 id="bounding-box-filter">Bounding box filter<a class="headerlink" href="#bounding-box-filter" title="Link to this headline for referencing">¶</a></h4>
 <p>The <code>--bbox</code> option defines a 2D bounding box as a spatial filter using four coordinates for the lower-left and
 upper-right corners. By default, the coordinates are assumed to be in the same <abbr title="Coordinate Reference System">CRS</abbr> as the 3DCityDB instance. However,
@@ -4217,7 +4306,7 @@ commas.</p>
 <li><code>intersects</code>: Only features whose bounding box overlaps with the filter bounding box will be imported. This is the
   default mode.</li>
 <li><code>contains</code>: Only features whose bounding box is entirely within the filter bounding box will be imported.</li>
-<li><code>on_tile</code>: Only features whose bounding box center lies within the filter bounding box or on its left/bottom
+<li><code>on_tile</code>: Only features whose bounding box center lies within the filter bounding box or on its right/top
   boundary will be imported. This mode ensures that when multiple filter bounding boxes are organized in a tile grid,
   each feature matches exactly one tile.</li>
 </ul>
@@ -4227,22 +4316,22 @@ defines the <code>0</code>-based index of the first feature to import. These opt
 separately or together to control the total number of features imported.</p>
 <h4 id="filter-example">Filter example<a class="headerlink" href="#filter-example" title="Link to this headline for referencing">¶</a></h4>
 <p>The following example illustrates a <abbr title="OGC City Geography Markup Language">CityGML</abbr> import command with multiple filters:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>./citydb<span class="w"> </span>import<span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building,tran:Road<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--bbox<span class="o">=</span><span class="m">367123</span>,5807268,367817,5807913,25833<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>--bbox-mode<span class="o">=</span>on_tile<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>--limit<span class="o">=</span><span class="m">100</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span>import<span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>--type-name<span class="o">=</span>bldg:Building,tran:Road<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>--bbox<span class="o">=</span><span class="m">367123</span>,5807268,367817,5807913,25833<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>--bbox-mode<span class="o">=</span>on_tile<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>--limit<span class="o">=</span><span class="m">100</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>citydb import citygml [...] my-city.gml <span class="se">^</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="se"> </span>   --type-name=bldg:Building,tran:Road <span class="se">^</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="se"> </span>   --bbox=367123,5807268,367817,5807913,25833 <span class="se">^</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="se"> </span>   --bbox-mode=on_tile <span class="se">^</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="se"> </span>   --limit=100
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb import citygml [...] my-city.gml <span class="se">^</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   --type-name=bldg:Building,tran:Road <span class="se">^</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="se"> </span>   --bbox=367123,5807268,367817,5807913,25833 <span class="se">^</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="se"> </span>   --bbox-mode=on_tile <span class="se">^</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="se"> </span>   --limit=100
 </span></code></pre></div>
 </div>
 </div>
@@ -4305,20 +4394,20 @@ x \\ y \\ z \\ 1
 \]</div>
 <p>The <code>--transform</code> option expects a comma-separated list of 12 matrix coefficients in row-major order, from <span class="arithmatex">\(m_0\)</span>
 to <span class="arithmatex">\(m_{11}\)</span>:</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>--transform<span class="o">=</span>m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>--transform<span class="o">=</span>m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11
 </span></code></pre></div>
 <p>A common use case is swapping the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> coordinates while keeping <span class="arithmatex">\(z\)</span> unchanged. You can use <code>swap_xy</code> as
 shorthand for this transformation, as shown below.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./citydb<span class="w"> </span>import<span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>--transform<span class="o">=</span>swap_xy
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./citydb<span class="w"> </span>import<span class="w"> </span>citygml<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>my-city.gml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>--transform<span class="o">=</span>swap_xy
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>citydb import citygml [...] my-city.gml <span class="se">^</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="se"> </span>   --transform=swap_xy
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>citydb import citygml [...] my-city.gml <span class="se">^</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="se"> </span>   --transform=swap_xy
 </span></code></pre></div>
 </div>
 </div>
@@ -4379,22 +4468,22 @@ username used to establish the 3DCityDB database connection will be used as the 
 <p>The <code>file_*</code> and <code>content_*</code> placeholders produce identical results for <strong>regular files</strong>. For <strong>ZIP archives</strong>,
 the <code>file_*</code> placeholders refer to the ZIP file itself, while the <code>content_*</code> placeholders refer to the specific file
 inside the archive.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Regular files</label><label for="__tabbed_4_2">ZIP archives</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Regular files</label><label for="__tabbed_5_2">ZIP archives</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Example input file: <code>/path/to/my/city.gml</code></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>@file_path@     → /path/to/my/city.gml
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>@file_name@     → city.gml
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>@content_path@  → /path/to/my/city.gml
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>@content_name@  → city.gml
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>@file_path@     → /path/to/my/city.gml
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>@file_name@     → city.gml
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>@content_path@  → /path/to/my/city.gml
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>@content_name@  → city.gml
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Example input ZIP archive: <code>/path/to/my/city-archive.zip</code> with entry <code>buildings.gml</code></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>@file_path@     → /path/to/my/city-archive.zip
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>@file_name@     → city-archive.zip
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>@content_path@  → /path/to/my/city-archive.zip/buildings.gml
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>@content_name@  → buildings.gml
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>@file_path@     → /path/to/my/city-archive.zip
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>@file_name@     → city-archive.zip
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>@content_path@  → /path/to/my/city-archive.zip/buildings.gml
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>@content_name@  → buildings.gml
 </span></code></pre></div>
 </div>
 </div>

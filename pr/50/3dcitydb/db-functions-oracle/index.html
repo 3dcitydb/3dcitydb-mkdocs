@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3581,7 +3581,7 @@ instance, and utility functions for integrating the 3DCityDB with other tools.</
 <p>For Oracle, the functions are written in <code>PL/SQL</code> and organized in packages that reside in the schema of the 3DCityDB
 instance, alongside the data tables. Functions are therefore called with the package name as prefix, for example
 <code>citydb_delete.delete_feature</code>. Users who access the 3DCityDB instance of another database user must additionally
-qualify the package with the schema name (see <a href="../db-scripts-oracle/#granting-and-revoking-access">here</a>).</p>
+qualify the package with the schema name (see <a href="../db-scripts-oracle/#granting-and-revoking-access">schema-qualified examples</a>).</p>
 <p>The following table lists the available packages and the <a href="../db-scripts-oracle/#granting-and-revoking-access">access modes</a>
 for which they are granted to other users.</p>
 <figure id="__table-caption_1">
@@ -3626,12 +3626,12 @@ for which they are granted to other users.</p>
 </tr>
 <tr>
 <td><code>citydb_util</code></td>
-<td><a href="#utility-functions">Utility functions</a></td>
+<td><a href="#utility-functions">Utility functions for the 3DCityDB schema</a></td>
 <td><code>RO</code>, <code>RU</code>, <code>RW</code></td>
 </tr>
 <tr>
 <td><code>citydb_schema</code></td>
-<td><a href="#utility-functions">Utility functions</a></td>
+<td><a href="#utility-functions">Utility functions for objects in the 3DCityDB schema</a></td>
 <td><code>RO</code>, <code>RU</code>, <code>RW</code></td>
 </tr>
 </tbody>

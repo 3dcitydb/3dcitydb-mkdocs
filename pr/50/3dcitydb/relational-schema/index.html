@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3630,8 +3630,8 @@ the Oracle schema diagrams. Most string columns allow <code>1000</code> characte
 <li><strong>Schema:</strong> All tables, sequences, and <a href="../db-functions-oracle/">PL/SQL packages</a> are created in the schema of the
   database user that runs the setup. There is no separate schema for the database functions like <code>citydb_pkg</code> in
   PostgreSQL.</li>
-<li><strong>Sequences:</strong> Like in PostgreSQL, primary keys are populated from sequences named <code>&lt;table&gt;_SEQ</code> (e.g.,
-  <code>FEATURE_SEQ</code>), which are used as column default values.</li>
+<li><strong>Sequences:</strong> Like in PostgreSQL, primary keys in most tables are populated from sequences named <code>&lt;table&gt;_SEQ</code> (e.g.,
+  <code>FEATURE_SEQ</code>), which are used as column default values. The <code>NAMESPACE</code>, <code>OBJECTCLASS</code>, and <code>DATATYPE</code> tables use predefined IDs, while <code>DATABASE_SRS.SRID</code> is set from the selected <abbr title="Coordinate Reference System">CRS</abbr>; these keys do not use sequences.</li>
 <li><strong>Spatial metadata:</strong> Every <code>SDO_GEOMETRY</code> column is registered in the Oracle spatial metadata view
   <code>USER_SDO_GEOM_METADATA</code> with the <abbr title="Spatial Reference ID">SRID</abbr> of the 3DCityDB instance. Implicit geometries in the <code>implicit_geometry</code> column of
   the <code>GEOMETRY_DATA</code> table use local coordinates and are registered without <abbr title="Spatial Reference ID">SRID</abbr>.</li>

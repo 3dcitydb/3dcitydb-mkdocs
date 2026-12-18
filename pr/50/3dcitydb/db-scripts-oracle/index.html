@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3574,27 +3574,32 @@ their tasks. The <code>connection-details</code> script serves a special purpose
 3DCityDB <code>v5</code> instance. These details are used by all other scripts, so make sure to adjust them before executing any of
 them. This includes the path to the SQL*Plus client, which is required by all scripts.</p>
 <p>Open the <code>connection-details</code> script with a text editor of your choice and enter the necessary information, as shown
-below. The meaning of each variable is explained in the <a href="../../first-steps/setup-oracle/#step-3-edit-the-connection-details-script">setup instructions</a>.</p>
+below. The meaning of each variable and its default values are explained in the <a href="../../first-steps/setup-oracle/#step-3-edit-the-connection-details-script">setup instructions</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Oracle <abbr title="Pluggable Database">PDB</abbr> names</p>
+<p>Replace <code>&lt;PDB name&gt;</code> in the examples with the service name of the <abbr title="Pluggable Database">PDB</abbr> for your database: <code>FREEPDB1</code> for Oracle AI
+Database Free or <code>ORCLPDB1</code> for Enterprise Edition. Use the actual <abbr title="Pluggable Database">PDB</abbr> name for other images.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="ch">#!/bin/bash</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># Provide your database details here ------------------------------------------</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ORACLE_CLIENT</span><span class="o">=</span>/opt/oracle/instantclient_<span class="o">[</span>version<span class="o">]</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_HOST</span><span class="o">=</span>localhost
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_PORT</span><span class="o">=</span><span class="m">1521</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ORACLE_PDB</span><span class="o">=</span>FREEPDB1
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_USER</span><span class="o">=</span>citydb_v5
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ORACLE_CLIENT</span><span class="o">=</span>/opt/oracle/instantclient_&lt;version&gt;
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_HOST</span><span class="o">=</span>&lt;DB<span class="w"> </span>host&gt;
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_PORT</span><span class="o">=</span>&lt;DB<span class="w"> </span>port&gt;
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ORACLE_PDB</span><span class="o">=</span>&lt;PDB<span class="w"> </span>name&gt;
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DB_USER</span><span class="o">=</span>&lt;DB<span class="w"> </span>user&gt;
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">#------------------------------------------------------------------------------</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">:</span><span class="c1">: Provide your database details here -----------------------------------------</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">set</span> <span class="nv">ORACLE_CLIENT</span><span class="p">=</span>C:\oracle\instantclient_[version]
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">set</span> <span class="nv">DB_HOST</span><span class="p">=</span>localhost
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">set</span> <span class="nv">DB_PORT</span><span class="p">=</span>1521
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">set</span> <span class="nv">ORACLE_PDB</span><span class="p">=</span>FREEPDB1
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">set</span> <span class="nv">DB_USER</span><span class="p">=</span>citydb_v5
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">set</span> <span class="nv">ORACLE_CLIENT</span><span class="p">=</span>C:\oracle\instantclient_<span class="p">&lt;</span>version&gt;
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">set</span> <span class="nv">DB_HOST</span><span class="p">=&lt;</span>DB host&gt;
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">set</span> <span class="nv">DB_PORT</span><span class="p">=&lt;</span>DB port&gt;
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">set</span> <span class="nv">ORACLE_PDB</span><span class="p">=&lt;</span>PDB name&gt;
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">set</span> <span class="nv">DB_USER</span><span class="p">=&lt;</span>DB user&gt;
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">:</span><span class="c1">:-----------------------------------------------------------------------------</span>
 </span></code></pre></div>
 </div>
@@ -3682,21 +3687,22 @@ the scripts must be run from within the <code>sql-scripts</code> directory so th
 </tr>
 </tbody>
 </table>
-<p>Below is an example of how to invoke the <code>create-db.sql</code> script to set up a 3DCityDB <code>v5</code> instance. The required input
-parameters for this script are discussed in the <a href="../../first-steps/setup-oracle/#3dcitydb-setup-steps">setup instructions</a>.
+<p>Below is an example of how to invoke the <code>create-db.sql</code> script to set up a 3DCityDB <code>v5</code> instance. Replace the
+connection-string placeholders with the values from <code>connection-details</code>. The required input parameters for this script
+are discussed in the <a href="../../first-steps/setup-oracle/#3dcitydb-setup-steps">setup instructions</a>.
 Refer to the <a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/sqpug/" target="blank">SQL*Plus documentation</a>
 for more details on its usage and command-line options.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>/path/to/3dcitydb/oracle/sql-scripts
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sqlplus<span class="w"> </span>-L<span class="w"> </span><span class="s2">"citydb_v5@localhost:1521/FREEPDB1"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sqlplus<span class="w"> </span>-L<span class="w"> </span><span class="s2">"&lt;DB user&gt;@&lt;DB host&gt;:&lt;DB port&gt;/&lt;PDB name&gt;"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>@create-db.sql<span class="w"> </span><span class="m">25832</span><span class="w"> </span><span class="s2">"urn:ogc:def:crs:EPSG::25832"</span><span class="w"> </span>no
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-bat highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">cd</span> /d C:\path\to\3dcitydb\oracle\sql-scripts
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sqlplus -L <span class="s2">"citydb_v5@localhost:1521/FREEPDB1"</span> <span class="se">^</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sqlplus -L <span class="s2">"&lt;DB user&gt;@&lt;DB host&gt;:&lt;DB port&gt;/&lt;PDB name&gt;"</span> <span class="se">^</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="se"> </span>   @create-db.sql 25832 <span class="s2">"urn:ogc:def:crs:EPSG::25832"</span> no
 </span></code></pre></div>
 </div>

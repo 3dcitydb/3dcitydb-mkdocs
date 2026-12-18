@@ -12,7 +12,7 @@
         <link rel="canonical" href="https://docs.3dcitydb.org/pr/50/citydb-tool/includes/import-filter-options/">
       
       
-        <link rel="prev" href="../global-options/">
+        <link rel="prev" href="../id-list-options/">
       
       
         <link rel="next" href="../import-general-options/">
@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -104,7 +104,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -3367,11 +3367,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>-i</code>, <code>--id=&lt;id&gt;[,&lt;id&gt;...]</code></td>
-<td>Identifiers of the features to process.</td>
-<td></td>
-</tr>
-<tr>
 <td><code>-b</code>, <code>--bbox=&lt;x_min,y_min,x_max,y_max<br>[,srid]&gt;</code></td>
 <td>Bounding box to use as spatial filter.</td>
 <td></td>
@@ -3388,8 +3383,8 @@
 </tr>
 <tr>
 <td><code>--start-index=&lt;index&gt;</code></td>
-<td>Index within the input set from which features are processed.</td>
-<td></td>
+<td>Index of the first selected feature to process.</td>
+<td><code>0</code></td>
 </tr>
 </tbody>
 </table>
@@ -3430,7 +3425,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../global-options/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Global options">
+          <a href="../id-list-options/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Id list options">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3440,7 +3435,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Global options
+                Id list options
               </div>
             </div>
           </a>

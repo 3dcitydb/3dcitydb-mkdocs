@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/img/logos/3dcitydb-logo-transparent.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -109,7 +109,7 @@
             
   
   <a href="https://github.com/3dcitydb/3dcitydb-mkdocs/pull/50" style="font-weight: 600;">
-    🔍 Preview of pull request #50 (commit 4cbb205) — not the official documentation.
+    🔍 Preview of pull request #50 (commit 4ce8079) — not the official documentation.
   </a>
   
 
@@ -2466,6 +2466,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3419,6 +3430,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#id-list-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID list options
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3529,9 +3551,10 @@ applicable, the description of each JSON property links to the command-line opti
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">"lineage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myLineage"</span><span class="p">,</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">"updatingPerson"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myUpdatingPerson"</span><span class="p">,</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">"reasonForUpdate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myReasonForUpdate"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">}</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">},</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nt">"idList"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="err">...</span><span class="p">}</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="general-delete-options">General delete options<a class="headerlink" href="#general-delete-options" title="Link to this headline for referencing">¶</a></h2>
 <table>
@@ -3696,6 +3719,87 @@ applicable, the description of each JSON property links to the command-line opti
 </tr>
 </tbody>
 </table>
+<h2 id="id-list-options">ID list options<a class="headerlink" href="#id-list-options" title="Link to this headline for referencing">¶</a></h2>
+<p>The <code>"idList"</code> property is a container object for an ID list that defines the features to process. Features must be
+contained in the list and additionally satisfy all conditions of the <code>"query"</code> property.</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"idList"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">"ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"foo"</span><span class="p">,</span><span class="s2">"bar"</span><span class="p">],</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ids.csv"</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">"column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gmlid"</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"objectId"</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">"delimiter"</span><span class="p">:</span><span class="w"> </span><span class="s2">";"</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">"header"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">"quote"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\""</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">"escape"</span><span class="p">:</span><span class="w"> </span><span class="s2">"\\"</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">"commentMarker"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#"</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">"encoding"</span><span class="p">:</span><span class="w"> </span><span class="s2">"UTF-8"</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">}</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"ids"</code></a></td>
+<td>Array of identifiers defining the features to process.</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"file"</code></a></td>
+<td>Path to a CSV or text file with the identifiers. A relative path is resolved against the working directory.</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"column"</code></a></td>
+<td>Column of the file with the identifiers, either the name as string or the number as integer, starting at <code>1</code>.</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"type"</code></a></td>
+<td>ID type: <code>objectId</code>, <code>database</code>.</td>
+<td><code>objectId</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"delimiter"</code></a></td>
+<td>Delimiter between the columns. It can consist of more than one character.</td>
+<td><code>,</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"header"</code></a></td>
+<td>Defines whether the first line of the file is a header line. Only required if the column is given by number, since a column name always implies a header line.</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"quote"</code></a></td>
+<td>Character enclosing values that contain the delimiter.</td>
+<td><code>"</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"escape"</code></a></td>
+<td>Escape character. By default, no escape character is used.</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"commentMarker"</code></a></td>
+<td>Lines starting with this character are ignored.</td>
+<td><code>#</code></td>
+</tr>
+<tr>
+<td><a href="../delete/#feature-identifier-filter"><code>"encoding"</code></a></td>
+<td>Encoding of the file.</td>
+<td><code>UTF-8</code></td>
+</tr>
+</tbody>
+</table>
+<p>At least one of the <code>"ids"</code> and <code>"file"</code> properties is required. If both are provided, the identifiers are combined. An
+empty list selects no features.</p>
 
 
 
