@@ -39,7 +39,8 @@ The example below illustrates the JSON structure for the export options.
     },
     "query": {...},
     "idList": {...},
-    "tiling": {...}
+    "tiling": {...},
+    "propertyOptions": {...}
   }
 }
 ```
@@ -256,6 +257,38 @@ The `"scheme"` property is an object that defines the [tiling scheme](export.md#
     | `"type"`                                        | `"Matrix"` (fixed).                                       |               |
     | [`"columns"`](export.md#defining-the-tile-grid) | Specifies the number of `columns` for the resulting grid. | `1`           |
     | [`"rows"`](export.md#defining-the-tile-grid)    | Specifies the number of `rows` for the resulting grid.    | `1`           |
+
+### Property options
+
+The `"propertyOptions"` property is a container object for rules that leave out properties and rename generic
+attributes on export. Its keys are feature type names in the format `"prefix:name"`, also of abstract types such as
+`core:AbstractFeature`. A rule applies to the given feature type and its subtypes.
+
+```json
+{
+  "propertyOptions": {
+    "core:AbstractFeature": {
+      "exclude": ["gen:internal_*", "core:lineage"]
+    },
+    "bldg:Building": {
+      "exclude": ["gen:*", "bldg:buildingRoom"],
+      "keep": ["gen:owner", "gen:bj"],
+      "rename": {
+        "gen:bj": "gen:yearBuilt"
+      }
+    }
+  }
+}
+```
+
+| Property                                                   | Description                                                                                                        | Default value |
+|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|---------------|
+| [`"exclude"`](export.md#selecting-and-renaming-properties) | Array of property names to leave out. The wildcard `*` stands for any sequence of characters.                      |               |
+| [`"keep"`](export.md#selecting-and-renaming-properties)    | Array of property names that are exported even if they match the `"exclude"` array. The wildcard `*` is supported. |               |
+| [`"rename"`](export.md#selecting-and-renaming-properties)  | Object that maps names of generic attributes to new names of generic attributes. Wildcards are not supported.      |               |
+
+Each array or object is taken from the closest supertype that defines it and replaces the inherited one. More details on
+the rules are provided in the [usage section](export.md#selecting-and-renaming-properties).
 
 ## Write options
 

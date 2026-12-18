@@ -457,6 +457,76 @@ shorthand for this transformation, as shown below.
 !!! note
     Ensure that the transformed coordinates remain consistent with the CRS used for the export.
 
+### Selecting and renaming properties
+
+The [`"propertyOptions"`](export-config.md#property-options) of the export configuration leave out properties and
+rename generic attributes per feature type. They are only available in the JSON configuration, which is passed with
+the `--config-file` option. The example below defines a rule for all features and one for buildings.
+
+```json
+{
+  "exportOptions": {
+    "propertyOptions": {
+      "core:AbstractFeature": {
+        "exclude": ["gen:internal_*", "core:lineage"]
+      },
+      "bldg:Building": {
+        "exclude": ["gen:*", "bldg:buildingRoom"],
+        "keep": ["gen:owner", "gen:bj"],
+        "rename": {
+          "gen:bj": "gen:yearBuilt"
+        }
+      }
+    }
+  }
+}
+```
+
+The keys of `"propertyOptions"` are feature type names, also of abstract types such as `core:AbstractFeature`. A rule
+applies to the given feature type and its subtypes. Each of the lists `"exclude"`, `"keep"` and `"rename"` is taken from
+the closest supertype that defines it and replaces the inherited one. In the example, the `"exclude"` list of
+`bldg:Building` replaces the one of `core:AbstractFeature`, so `core:lineage` is still exported for buildings.
+
+- `"exclude"`: Properties to leave out. All kinds of properties can be excluded: attributes, generic attributes,
+  geometries, addresses, appearances (`core:appearance`), subfeatures (for example, `bldg:buildingRoom` or
+  `core:boundary`) and the metadata `core:identifier`, `core:codeSpace`, `core:envelope`, `core:creationDate`,
+  `core:terminationDate`, `core:validFrom`, `core:validTo`, `core:lastModificationDate`, `core:updatingPerson`,
+  `core:reasonForUpdate` and `core:lineage`. `core:objectId` cannot be excluded.
+- `"keep"`: Exceptions from `"exclude"`. These properties are exported even if they match the `"exclude"` list.
+- `"rename"`: New names for generic attributes, given as pairs of old and new name. Both names must be names of generic
+  attributes (`gen:`) without wildcards. Only the name changes, the value and the data type remain the same.
+
+Property names use the format `"prefix:name"` with a namespace alias as prefix. Without prefix, a name matches the
+property in any namespace. In `"exclude"` and `"keep"`, the wildcard `*` stands for any sequence of characters, for
+example `gen:internal_*`. `*` alone matches all properties except `core:objectId`. With a wildcard, `gen:` only matches
+generic attributes, not the predefined `gen:class`, `gen:function` and `gen:usage` of generic city objects. These
+predefined properties are not renamed either.
+
+Before the export starts, the property names are checked against the database schema. A name without wildcard must be a
+property of the feature type or one of its subtypes, unless it is the name of a generic attribute. Otherwise, the
+export stops with an error.
+
+A rule only applies to the properties of the feature itself. Nested subfeatures use the rule of their own feature type.
+For example, a rule for `core:AbstractThematicSurface` with `"exclude": ["core:appearance"]` removes the textures and
+materials of the boundary surfaces of buildings, but keeps those of the buildings.
+
+!!! note
+    - An excluded subfeature is removed with all its content, unless the feature also contains it through another
+      property. References to it within the feature are removed. References from other top-level features are kept,
+      even though their target is not exported.
+    - Appearance data that is no longer used is removed, and the envelope is updated. Features that no longer have a
+      geometry are still exported.
+    - Excluding `core:identifier` also removes its `core:codeSpace`.
+    - Mandatory properties can be excluded as well, which may result in invalid output.
+
+`"exclude"` and `"keep"` use the names before renaming. If a generic attribute is renamed to the name of an existing
+attribute, both are exported. To export only the renamed attribute, also exclude the existing one, for example,
+`"exclude": ["gen:yearBuilt"]` together with the rename from `gen:bj` to `gen:yearBuilt`.
+
+!!! warning
+    In CityJSON, attribute names must be unique. If a generic attribute is renamed to the name of another attribute of
+    the feature, including a standard attribute such as `function`, only one of the values is written.
+
 ### Tiled exports
 
 Instead of exporting city model data from the 3DCityDB `v5` into a single, potentially large dataset, citydb-tool supports
