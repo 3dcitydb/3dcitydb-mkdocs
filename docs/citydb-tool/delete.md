@@ -57,7 +57,7 @@ For more details on the global options and usage hints, see [here](cli.md#option
 | `--filter-crs=<crs>`                                                                   | SRID or identifier of the CRS to use for geometries in the filter expression.                       | 3DCityDB CRS  |
 | `--sql-filter=<sql>`                                                                   | SQL query expression to use as filter.                                                              |               |
 | `--limit=<count>`                                                                      | Maximum number of features to process.                                                              |               |
-| `--start-index=<index>`                                                                | Index within the input set from which features are processed.                                       |               |
+| `--start-index=<index>`                                                                | Index of the first selected feature to process.                                                     | `0`           |
 
 ### ID list options
 

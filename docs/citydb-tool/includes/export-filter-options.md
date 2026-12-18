@@ -6,7 +6,7 @@
 | `--sql-filter=<sql>`                                                                   | SQL query expression to use as filter.                                                              |               |
 | `-s`, <code>--sort-by=&lt;property[+&#124;-]><br/>[,&lt;property[+&#124;-]>...]</code> | Properties and sort orders for sorting features.                                                    |               |
 | `--limit=<count>`                                                                      | Maximum number of features to process.                                                              |               |
-| `--start-index=<index>`                                                                | Index within the input set from which features are processed.                                       |               |
+| `--start-index=<index>`                                                                | Index of the first selected feature to process.                                                     | `0`           |
 | `-l`, <code>--lod=&lt;lod><br/>[,&lt;lod>...]</code>                                   | Export geometries with a matching LoD.                                                              |               |
 | `--lod-mode=<mode>`                                                                    | LoD filter mode: `or`, `and`, `minimum`, `maximum`.                                                 | `or`          |
 | `--no-appearances`                                                                     | Do not process appearances.                                                                         |               |
