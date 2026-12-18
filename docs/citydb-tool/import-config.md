@@ -32,7 +32,8 @@ The example below illustrates the JSON structure for the import options.
     "lineage": "myLineage",
     "updatingPerson": "myUpdatingUser",
     "reasonForUpdate": "myReasonForUpdate",
-    "filterOptions": {...}
+    "filterOptions": {...},
+    "idList": {...}
   }
 }
 ```
@@ -93,10 +94,46 @@ The `"filterOptions"` property is a container object for the following filtering
 | <div style="width:110px;">Property</div>          | Description                                                                                                                                                                                                                                                              | Default value |
 |---------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | [`"featureTypes"`](import.md#feature-type-filter) | Array of JSON objects specifying the features to process. Each object must include the `"name"` of the feature type. To avoid ambiguity, use the format `"prefix:name"` with a namespace alias as prefix or specify the full namespace using the `"namespace"` property. |               |
-| [`"ids"`](import.md#feature-identifier-filter)    | Array of identifiers defining the features to process.                                                                                                                                                                                                                   |               |
+| [`"ids"`](import.md#feature-identifier-filter)    | Array of identifiers defining the features to process. We recommend using the [`"idList"`](#id-list-options) property instead, because `"ids"` is lost when filter options are specified on the command line.                                                            |               |
 | [`"bbox"`](import.md#bounding-box-filter)         | Defines a 2D bounding box as a spatial filter using a `"coordinates"` array for the lower-left and upper-right corners. If the coordinates differ from the 3DCityDB CRS, a different `"srs"` can be specified with `"srid"` or `"identifier"` property.                  |               |
 | [`"bboxMode"`](import.md#bounding-box-filter)     | Bounding box mode: `intersects`, `contains`, `onTile`.                                                                                                                                                                                                                   | `intersects`  |
 | [`"countLimit"`](import.md#count-filter)          | The `"limit"` property sets the maximum number of features to import, and the `"startIndex"` property defines the `0`-based index of the first feature to import.                                                                                                        |               |
+
+### ID list options
+
+The `"idList"` property is a container object for an ID list that defines the features to process. Features must be
+contained in the list and additionally satisfy all conditions of the `"filterOptions"` property.
+
+```json
+{
+  "idList": {
+    "ids": ["foo","bar"],
+    "file": "ids.csv",
+    "column": "gmlid",
+    "delimiter": ";",
+    "header": true,
+    "quote": "\"",
+    "escape": "\\",
+    "commentMarker": "#",
+    "encoding": "UTF-8"
+  }
+}
+```
+
+| Property                                                 | Description                                                                                                                                                    | Default value |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| [`"ids"`](import.md#feature-identifier-filter)           | Array of identifiers defining the features to process.                                                                                                         |               |
+| [`"file"`](import.md#feature-identifier-filter)          | Path to a CSV or text file with the identifiers. A relative path is resolved against the working directory.                                                    |               |
+| [`"column"`](import.md#feature-identifier-filter)        | Column of the file with the identifiers, either the name as string or the number as integer, starting at `1`.                                                  | `1`           |
+| [`"delimiter"`](import.md#feature-identifier-filter)     | Delimiter between the columns. It can consist of more than one character.                                                                                      | `,`           |
+| [`"header"`](import.md#feature-identifier-filter)        | Defines whether the first line of the file is a header line. Only required if the column is given by number, since a column name always implies a header line. | `false`       |
+| [`"quote"`](import.md#feature-identifier-filter)         | Character enclosing values that contain the delimiter.                                                                                                         | `"`           |
+| [`"escape"`](import.md#feature-identifier-filter)        | Escape character. By default, no escape character is used.                                                                                                     |               |
+| [`"commentMarker"`](import.md#feature-identifier-filter) | Lines starting with this character are ignored.                                                                                                                | `#`           |
+| [`"encoding"`](import.md#feature-identifier-filter)      | Encoding of the file.                                                                                                                                          | `UTF-8`       |
+
+At least one of the `"ids"` and `"file"` properties is required. If both are provided, the identifiers are combined. An
+empty list selects no features.
 
 ## Read options
 

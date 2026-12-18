@@ -20,7 +20,7 @@ citydb export [OPTIONS] COMMAND
 ## Options
 
 The `export` command inherits global options from the main [`citydb`](cli.md) command. Additionally, it defines general
-export, query and filter, time-based feature history, tiling, and database connection options, which apply to all of its [subcommands](#commands).
+export, query and filter, ID list, time-based feature history, tiling, and database connection options, which apply to all of its [subcommands](#commands).
 
 ### Global options
 
@@ -35,6 +35,10 @@ For more details on the global options and usage hints, see [here](cli.md#option
 ### Query and filter options
 
 --8<-- "docs/citydb-tool/includes/export-filter-options.md"
+
+### ID list options
+
+--8<-- "docs/citydb-tool/includes/id-list-options.md"
 
 ### Time-based feature history options
 
@@ -104,6 +108,56 @@ The `--type-name` option specifies one or more feature types to export. For each
 defined in the [`OBJECTCLASS`](../3dcitydb/metadata-module.md#objectclass-table) table of the 3DCityDB `v5`. To avoid
 ambiguity, you can use the namespace alias from the [`NAMESPACE`](../3dcitydb/metadata-module.md#namespace-table) table
 as a prefix in the format `prefix:name`. Only features matching the specified type will be exported.
+
+#### Feature identifier filter
+
+The `--id` option specifies the features to export by one or more identifiers, provided as a comma-separated list. For long
+lists, use the `--id-file` option to read the identifiers from a CSV or text file. If both options are used, the
+identifiers are combined. Only features with a matching identifier will be exported.
+
+By default, the identifiers are compared with the `objectid` column of the
+[`FEATURE`](../3dcitydb/feature-module.md#feature-table) table. Set the `--id-type` option to `database` to compare them
+with the primary key in the `id` column instead.
+
+The `--id-column` option defines which column of the file contains the identifiers:
+
+- By number, starting at `1`: The file is read without a header line. By default, the first column is used.
+- By name: The first line of the file must be a header line containing this name.
+
+The columns are separated by commas unless a different delimiter is specified with the `--id-delimiter` option. The
+delimiter can consist of more than one character. Further settings for reading the file, such as its encoding, are
+available in the [JSON configuration](export-config.md#id-list-options).
+
+The example below exports the features listed in the `gmlid` column of a file that uses semicolons as delimiter.
+
+=== "Linux"
+
+    ```bash
+    ./citydb export citygml [...] -o my-city.gml \
+        --id-file=ids.csv \
+        --id-column=gmlid \
+        --id-delimiter=";"
+    ```
+
+=== "Windows CMD"
+
+    ```bat
+    citydb export citygml [...] -o my-city.gml ^
+        --id-file=ids.csv ^
+        --id-column=gmlid ^
+        --id-delimiter=";"
+    ```
+
+!!! note
+    - If the ID list is empty, no features are exported. Identifiers without a matching feature are ignored.
+    - The number of identifiers is printed to the console, for an ID file together with the column and its first
+      identifier. This makes it easy to spot a wrong column or delimiter.
+    - Without the `--type-name` option, only top-level features are considered. To export subfeatures by their identifier, also
+      specify their feature type, for example `--type-name=con:WallSurface`.
+    - Several versions of a feature can share the same `objectid`. By default, only the valid version is exported (see
+      [here](#exporting-historical-versions)).
+    - ID list options on the command line replace the ID list of a [configuration file](export-config.md#id-list-options),
+      whereas the other filters of the file still apply.
 
 #### CQL2-based filtering
 
