@@ -1307,6 +1307,8 @@
       
         
       
+        
+      
     
     
     
@@ -1836,6 +1838,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../schema-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1860,10 +1890,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_10">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11">
         
           
-          <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
             
   
   
@@ -1881,8 +1911,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2072,10 +2102,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12" checked="">
         
           
-          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
             
   
   
@@ -2093,8 +2123,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2227,6 +2257,17 @@
     <span class="md-ellipsis">
       
         Property paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-properties-and-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding properties and data types
       
     </span>
   </a>
@@ -3090,6 +3131,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#finding-properties-and-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding properties and data types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#conditions-on-path-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3265,7 +3317,8 @@ other features, and addresses.</p>
 <code>con:height</code> or <code>core:name</code>. The namespace aliases are defined in the
 <a href="../../3dcitydb/metadata-module/#namespace-table"><code>NAMESPACE</code></a> table of the 3DCityDB <code>v5</code>, for example <code>core</code>, <code>bldg</code>,
 <code>con</code>, and <code>gen</code>. The available properties and their namespaces are defined by the JSON-based schema mapping of the
-feature types in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code>OBJECTCLASS</code></a> table.</p>
+feature types in the <a href="../../3dcitydb/metadata-module/#objectclass-table"><code>OBJECTCLASS</code></a> table. Use the
+<code>schema describe</code> command to <a href="#finding-properties-and-data-types">look them up</a>.</p>
 <p>Property names are resolved against the feature types selected with the <code>--type-name</code> option. If several feature
 types are selected, their closest common supertype is used. Without <code>--type-name</code>, all top-level feature types are
 processed, and the filter can only use properties defined for <code>core:AbstractCityObject</code> and its supertypes, such as
@@ -3542,31 +3595,138 @@ types:</p>
 <p>For all other complex attributes, such as <code>core:ExternalReference</code>, the nested property must always be given in the
 path, for example <code>core:externalReference.core:targetResource</code>.</p>
 </div>
+<h2 id="finding-properties-and-data-types">Finding properties and data types<a class="headerlink" href="#finding-properties-and-data-types" title="Link to this headline for referencing">¶</a></h2>
+<p>The <a href="../schema-command/"><code>schema describe</code></a> command shows the properties of a feature type and how they can be used in a
+filter. Start with the feature type you select with <code>--type-name</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb<span class="w"> </span>schema<span class="w"> </span>describe<span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span>bldg:Building
+</span></code></pre></div>
+<p>The output lists the properties with their types. A few of them are shown here:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Attributes:
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  core:creationDate              0..1  timestamp
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  con:elevation                  0..*  con:Elevation
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  con:height                     0..*  con:Height (double)
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  bldg:storeyHeightsAboveGround  0..1  core:MeasureOrNilReasonList (array)
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>Geometries:
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  core:lod2Solid                 0..1  core:AbstractSolid
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>Related objects:
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>  core:boundary                  0..*  -&gt; core:AbstractSpaceBoundary (contains)
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>  bldg:address                   0..*  -&gt; core:Address
+</span></code></pre></div>
+<p>The names in the first column are the steps of a property path. The last column shows how the path can continue and
+what the property can be compared with:</p>
+<table>
+<thead>
+<tr>
+<th>Last column</th>
+<th>Use in a filter</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value type, such as <code>timestamp</code> or <code>(double)</code></td>
+<td>Compare the property directly with a literal of this type, see below.</td>
+<td><code>con:height &gt; 20</code></td>
+</tr>
+<tr>
+<td>Data type, such as <code>con:Height</code> or <code>con:Elevation</code></td>
+<td>Describe the data type and continue the path with one of its properties. This is required if no value type is given.</td>
+<td><code>con:height.con:status = 'measured'</code></td>
+</tr>
+<tr>
+<td><code>(array)</code> or, for example, <code>doubleArray</code></td>
+<td>The property cannot be compared. Only <code>IS NULL</code> and <code>IS NOT NULL</code> are possible.</td>
+<td><code>bldg:storeyHeightsAboveGround IS NOT NULL</code></td>
+</tr>
+<tr>
+<td>Geometry type</td>
+<td>Use the property in a <a href="../cql2-predicates/#spatial-predicates">spatial predicate</a>.</td>
+<td><code>S_INTERSECTS(core:lod2Solid, POINT(458795 5438345))</code></td>
+</tr>
+<tr>
+<td>Target type after the arrow (<code>-&gt;</code>)</td>
+<td>Describe the target type or one of its subtypes and continue the path with one of its properties.</td>
+<td><code>bldg:address.core:city = 'Karlsruhe'</code></td>
+</tr>
+</tbody>
+</table>
+<p>The value types correspond to the following literals:</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Literal</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td><a href="../cql2-predicates/#strings">String</a></td>
+<td><code>bldg:roofType = '1000'</code></td>
+</tr>
+<tr>
+<td><code>integer</code>, <code>double</code></td>
+<td><a href="../cql2-predicates/#numbers-and-booleans">Number</a></td>
+<td><code>bldg:storeysAboveGround &gt;= 5</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><a href="../cql2-predicates/#numbers-and-booleans">Boolean</a></td>
+<td><code>TRUE</code>, <code>FALSE</code></td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td><a href="../cql2-predicates/#dates-and-timestamps">Date or timestamp</a></td>
+<td><code>con:dateOfConstruction &gt;= DATE('1990-01-01')</code></td>
+</tr>
+</tbody>
+</table>
+<p>Properties that can occur more than once, such as <code>con:height</code> with <code>0..*</code>, follow the rules for
+<a href="#multi-valued-properties">multi-valued properties</a>.</p>
+<p>The following steps show how to create a filter for buildings with a roof surface larger than 100 square meters:</p>
+<ol>
+<li>The description of <code>bldg:Building</code> contains the property <code>core:boundary</code>, which leads to features of type
+   <code>core:AbstractSpaceBoundary</code>. The path starts with <code>core:boundary</code>.</li>
+<li><code>core:AbstractSpaceBoundary</code> has no property for the area. The command <code>schema list core:AbstractSpaceBoundary --tree</code>
+   shows its subtypes, one of which is <code>con:RoofSurface</code>.</li>
+<li>The description of <code>con:RoofSurface</code> contains the property <code>core:area</code>. Since this property is not defined for
+   <code>core:AbstractSpaceBoundary</code>, the feature type must be part of the path: <code>core:boundary.con:RoofSurface.core:area</code>.</li>
+<li>The type of <code>core:area</code> is shown as <code>core:QualifiedArea (double)</code>, so it can be compared with a number.</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>core:boundary.con:RoofSurface.core:area &gt; 100
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Generic attributes are not part of the schema. Use <code>schema describe</code> with the
+<a href="../schema-command/#including-generic-attributes"><code>--include-generic-attributes</code></a> option to find out which
+<a href="#generic-attributes">generic attributes</a> are stored for a feature type.</p>
+</div>
 <h2 id="conditions-on-path-steps">Conditions on path steps<a class="headerlink" href="#conditions-on-path-steps" title="Link to this headline for referencing">¶</a></h2>
 <p>A condition in square brackets after a path step restricts the values of this step. Only values satisfying the
 condition are considered for the rest of the path. The condition can be any predicate and uses the same syntax as
 the filter itself. Its property references are resolved relative to the value of the path step.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>bldg:address[core:city = 'Karlsruhe'].core:street LIKE 'Kaiser%'
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>bldg:address[core:city = 'Karlsruhe'].core:street LIKE 'Kaiser%'
 </span></code></pre></div>
 <p>This filter selects buildings with an address in Karlsruhe whose street name starts with <code>Kaiser</code>. Both conditions
 must be satisfied by the <em>same</em> address. In contrast, the following filter is satisfied if the building has some
 address in Karlsruhe and some, possibly different, address with a matching street name:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>bldg:address.core:city = 'Karlsruhe' AND bldg:address.core:street LIKE 'Kaiser%'
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>bldg:address.core:city = 'Karlsruhe' AND bldg:address.core:street LIKE 'Kaiser%'
 </span></code></pre></div>
 <p>A path can end with a condition. Combined with <code>IS NOT NULL</code>, this tests whether a matching value exists at all:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bldg:buildingPart[con:height &gt; 40 AND bldg:roofType = '3100'] IS NOT NULL
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bldg:buildingPart[con:height &gt; 40 AND bldg:roofType = '3100'] IS NOT NULL
 </span></code></pre></div>
 <p>A path can also start with the name of the feature type itself, which allows a condition on the feature before
 navigating into its properties:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>bldg:Building[bldg:roofType = '1000'].con:height &gt; 5
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>bldg:Building[bldg:roofType = '1000'].con:height &gt; 5
 </span></code></pre></div>
 <h2 id="selecting-values-by-position">Selecting values by position<a class="headerlink" href="#selecting-values-by-position" title="Link to this headline for referencing">¶</a></h2>
 <p>Properties such as <code>bldg:function</code> can have several values. The <code>INDEX()</code> function returns the position of a value
 within its property and can be used in a condition on the path step. A number in square brackets is short for a
 comparison with <code>INDEX()</code>.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="w"> </span><span class="c1">-- (1)!</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">INDEX</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="w"> </span><span class="c1">-- (2)!</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">INDEX</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="c1">-- (3)!</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="w"> </span><span class="c1">-- (1)!</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">INDEX</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="w"> </span><span class="c1">-- (2)!</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">INDEX</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="c1">-- (3)!</span>
 </span></code></pre></div>
 <ol>
 <li>The second function is <code>2000</code>.</li>
@@ -3648,9 +3808,9 @@ properties. Use <code>NOT</code> to exclude features with a specific value.</p>
 <h2 id="generic-attributes">Generic attributes<a class="headerlink" href="#generic-attributes" title="Link to this headline for referencing">¶</a></h2>
 <p>Generic attributes are user-defined attributes stored in the <code>gen</code> namespace. They are referenced by their name like
 any other property, optionally with the <code>gen</code> prefix. Generic attribute sets are traversed with a property path.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">gen</span><span class="p">:</span><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span><span class="w"> </span><span class="c1">-- (1)!</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">gen</span><span class="p">:</span><span class="n">energy</span><span class="p">.</span><span class="n">gen</span><span class="p">:</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'E03'</span><span class="w"> </span><span class="c1">-- (2)!</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">gen</span><span class="p">:</span><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span><span class="w"> </span><span class="c1">-- (1)!</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">gen</span><span class="p">:</span><span class="n">energy</span><span class="p">.</span><span class="n">gen</span><span class="p">:</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'E03'</span><span class="w"> </span><span class="c1">-- (2)!</span>
 </span></code></pre></div>
 <ol>
 <li>The same, if the feature type has no property named <code>district</code>.</li>
@@ -3681,11 +3841,11 @@ type.</p>
 <li>For all other data types, a type cast must be appended to the name with <code>::</code>. Otherwise, the filter fails with an
   error asking for an explicit type cast.</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>gen:storeys::int &gt; 4
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>gen:area::double BETWEEN 200 AND 400
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>gen:constructionDate::timestamp &lt; DATE('1950-01-01')
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>gen:website::uri LIKE '%.org/%'
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>gen:energy.gen:rating::int &gt;= 2
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gen:storeys::int &gt; 4
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>gen:area::double BETWEEN 200 AND 400
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>gen:constructionDate::timestamp &lt; DATE('1950-01-01')
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>gen:website::uri LIKE '%.org/%'
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>gen:energy.gen:rating::int &gt;= 2
 </span></code></pre></div>
 <p>The following type casts are available. Upper and lower case are ignored.</p>
 <table>

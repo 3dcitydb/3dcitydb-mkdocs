@@ -15,7 +15,7 @@
         <link rel="prev" href="../delete/">
       
       
-        <link rel="next" href="../config/">
+        <link rel="next" href="../schema-command/">
       
       
         
@@ -91,7 +91,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#usage" class="md-skip">
+        <a href="#synopsis" class="md-skip">
           Skip to content
         </a>
       
@@ -1307,6 +1307,8 @@
       
         
       
+        
+      
     
     
     
@@ -1867,10 +1869,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#usage" class="md-nav__link">
+  <a href="#synopsis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Usage
+        Synopsis
       
     </span>
   </a>
@@ -1950,7 +1952,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage_1" class="md-nav__link">
+  <a href="#usage" class="md-nav__link">
     <span class="md-ellipsis">
       
         Usage
@@ -2025,6 +2027,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../schema-command/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema command
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -2049,10 +2079,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_10">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11">
         
           
-          <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
             
   
   
@@ -2070,8 +2100,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2259,10 +2289,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12">
         
           
-          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
             
   
   
@@ -2280,8 +2310,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3099,10 +3129,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#usage" class="md-nav__link">
+  <a href="#synopsis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Usage
+        Synopsis
       
     </span>
   </a>
@@ -3182,7 +3212,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#usage_1" class="md-nav__link">
+  <a href="#usage" class="md-nav__link">
     <span class="md-ellipsis">
       
         Usage
@@ -3293,7 +3323,7 @@ status of indexes, as well as for creating and dropping them.</p>
 <p>Indexes improve query performance and enable faster data retrieval, both of which are especially important for large
 databases. However, maintaining indexes comes with a cost, as they are updated in real time, potentially slowing down
 processes such as data imports or deletions. The <code>index</code> command gives you control over handling the indexes.</p>
-<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Link to this headline for referencing">¶</a></h2>
+<h2 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Link to this headline for referencing">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>citydb<span class="w"> </span>index<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND
 </span></code></pre></div>
 <h2 id="options">Options<a class="headerlink" href="#options" title="Link to this headline for referencing">¶</a></h2>
@@ -3478,7 +3508,7 @@ and <code>index create</code> subcommands offer more options tailored to their r
 </tr>
 </tbody>
 </table>
-<h2 id="usage_1">Usage<a class="headerlink" href="#usage_1" title="Link to this headline for referencing">¶</a></h2>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Link to this headline for referencing">¶</a></h2>
 <h3 id="supported-indexes">Supported indexes<a class="headerlink" href="#supported-indexes" title="Link to this headline for referencing">¶</a></h3>
 <p>The <code>index</code> command operates on a subset of all indexes defined in the 3DCityDB <code>v5</code>. This subset includes the
 most time-intensive spatial indexes and regular indexes on columns crucial for querying and filtering features.</p>
@@ -3787,13 +3817,13 @@ that basic queries, such as filtering features by their <code>objectid</code> or
         
         
           
-          <a href="../config/" class="md-footer__link md-footer__link--next" aria-label="Next: Configuration overview">
+          <a href="../schema-command/" class="md-footer__link md-footer__link--next" aria-label="Next: Schema command">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Configuration overview
+                Schema command
               </div>
             </div>
             <div class="md-footer__button md-icon">
