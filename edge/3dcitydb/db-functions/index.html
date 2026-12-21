@@ -3389,7 +3389,8 @@ values of successfully terminated features.</p>
 The <code>terminate_feature</code> function allows you to update these values by passing a JSON object as the <code>metadata</code> parameter,
 where each property represents the column name and its corresponding value is the updated data. When omitting
 individual columns in the JSON object, or omitting the JSON object entirely, the values currently stored in these columns
-remain unchanged. The only exception is <code>last_modification_date</code>, which is set to the same timestamp as <code>termination_date</code>.</p>
+remain unchanged. The only exception is <code>last_modification_date</code>, which is set to the same timestamp as <code>termination_date</code>.
+The variants with <code>schema_name</code> require the <code>metadata</code> argument; pass <code>'{}'</code> if no metadata is to be set.</p>
 <p>Subfeatures connected through <a href="../feature-module/#relationships"><code>contains</code></a> relationships (<code>val_relation_type = 1</code>) are
 always terminated together with the feature, so every feature below a terminated feature is terminated itself. This
 applies to top-level features and to subfeatures of an active feature alike: terminating a subfeature terminates its own
@@ -3587,6 +3588,10 @@ returns the schema currently set in the <code>search_path</code>, <code>set_curr
 <code>local</code> parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, <code>set_current_schema</code> automatically
 includes required schemas like <code>citydb_pkg</code> and <code>public</code>. A <code>NULL</code> schema name raises an error.</p>
+<p>A change for the current transaction is skipped if the <code>search_path</code> already starts with the specified schema and
+<code>citydb_pkg</code> and contains <code>public</code>, as it does with the <code>search_path</code> set when the database is created. Further
+schemas after the first two are kept. This matters for performance because a change of the <code>search_path</code> makes clients
+and the server discard prepared statements and their plans.</p>
 <p>The <code>schema_exists</code> function can be used to verify whether the specified schema is a valid 3DCityDB data schema.</p>
 <h2 id="applying-functions-to-different-schemas">Applying functions to different schemas<a class="headerlink" href="#applying-functions-to-different-schemas" title="Link to this headline for referencing">¶</a></h2>
 <p>The 3DCityDB supports using multiple data schemas within the same PostgreSQL database. The default schema
