@@ -161,6 +161,7 @@ The `terminate_feature` function allows you to update these values by passing a 
 where each property represents the column name and its corresponding value is the updated data. When omitting
 individual columns in the JSON object, or omitting the JSON object entirely, the values currently stored in these columns
 remain unchanged. The only exception is `last_modification_date`, which is set to the same timestamp as `termination_date`.
+The variants with `schema_name` require the `metadata` argument; pass `'{}'` if no metadata is to be set.
 
 Subfeatures connected through [`contains`](feature-module.md#relationships) relationships (`val_relation_type = 1`) are
 always terminated together with the feature, so every feature below a terminated feature is terminated itself. This
@@ -283,6 +284,11 @@ returns the schema currently set in the `search_path`, `set_current_schema` upda
 `local` parameter controls the scope of the change: when set to true (default), it applies to the current transaction only;
 when false, it applies to the entire session until explicitly changed. Additionally, `set_current_schema` automatically
 includes required schemas like `citydb_pkg` and `public`. A `NULL` schema name raises an error.
+
+A change for the current transaction is skipped if the `search_path` already starts with the specified schema and
+`citydb_pkg` and contains `public`, as it does with the `search_path` set when the database is created. Further
+schemas after the first two are kept. This matters for performance because a change of the `search_path` makes clients
+and the server discard prepared statements and their plans.
 
 The `schema_exists` function can be used to verify whether the specified schema is a valid 3DCityDB data schema.
 
