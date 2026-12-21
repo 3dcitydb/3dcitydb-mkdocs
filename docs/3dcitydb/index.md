@@ -17,6 +17,10 @@ of the data model defined in the [OGC CityGML 3.0 Conceptual Model](https://www.
 an international standard for representing and exchanging virtual 3D city models, issued by the
 [Open Geospatial Consortium (OGC)](https://www.ogc.org/){target="blank"}.
 
+The 3DCityDB `v5` is available for [PostgreSQL/PostGIS](../first-steps/setup.md) and
+[Oracle AI Database](../first-steps/setup-oracle.md). It comes with a collection of database functions, implemented as
+PL/pgSQL functions for PostgreSQL and as PL/SQL packages for Oracle.
+
 The 3DCityDB is open source and hosted on [GitHub](https://github.com/3dcitydb). You can download the 3DCityDB `v5`
 software packages by following the [download instructions](../download.md). We also offer
 [Docker support](../first-steps/docker.md), making it easy to get a 3DCityDB `v5` instance up and running
@@ -48,7 +52,7 @@ applied in the mapping of the CityGML 3.0 data model onto the [relational schema
 resulting in a significant reduction of the number of database tables.
 
 **Efficient geometry management:** [Geometry objects](geometry-module.md) are now directly mapped onto corresponding
-data types provided by PostGIS; i.e., Solids, MultiSurfaces, CompositeSurfaces, TINs, etc. are no longer
+data types provided by PostGIS or Oracle Spatial; i.e., Solids, MultiSurfaces, CompositeSurfaces, TINs, etc. are no longer
 split into their individual polygons and stored in separate rows as was done in 3DCityDB `v4`.
 This makes it much easier to express spatial queries in SQL, faster to evaluate such queries,
 and also to directly connect to the 3DCityDB from geoinformation systems

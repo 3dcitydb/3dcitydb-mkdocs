@@ -98,6 +98,11 @@ Docker images are available for the following tools of the 3DCityDB software sui
 - [3D Web Map Client](https://3dcitydb-docs.readthedocs.io/en/latest/webmap/docker.html){target="blank"}
 - [3DCityDB Web Feature Service (WFS)](https://3dcitydb-docs.readthedocs.io/en/latest/wfs/docker.html){target="blank"}
 
+!!! info "Oracle"
+    The published 3DCityDB images are based on PostgreSQL/PostGIS. For Oracle AI Database, no pre-built images are
+    available, but you can [build an Oracle image](../3dcitydb/docker-oracle.md) yourself using the Dockerfile included
+    in the 3DCityDB repository. See the [quick start example](#3dcitydb-docker-for-oracle) below.
+
 !!! warning "Docker image compatibility"
 
     3DCityDB `v5` introduces a substantially changed database schema, that requires a new set of tools.
@@ -164,10 +169,11 @@ All images are available from [DockerHub]{target="blank"} or Github container re
 
 The following sections provide _quick start_ code snippets for all 3DCityDB Docker images to get you running in a few seconds. For more comprehensive documentation, please visit the individual chapters of each image.
 
-- [3DCityDB Docker](../3dcitydb/docker.md)
+- [3DCityDB Docker for Postgres/PostGIS](../3dcitydb/docker.md)
+- [3DCityDB Docker for Oracle](../3dcitydb/docker-oracle.md)
 - [citydb-tool Docker](../citydb-tool/docker.md)
 
-### 3DCityDB Docker
+### 3DCityDB Docker for Postgres/PostGIS
 
 To run a PostgreSQL/PostGIS 3DCityDB container the only required settings are a database password (`POSTGRES_PASSWORD`) and the EPSG code of the coordinate reference system (`SRID`) of the 3DCityDB instance. Use the `docker run -p` switch to define a port to expose to the host system for database connections. The detailed documentation for the 3DCityDB Docker image is available [here](../3dcitydb/docker.md).
 
@@ -198,6 +204,62 @@ DB PORT           5432
 DB NAME           postgres
 DB USER           postgres
 DB PASSWD         changeMe
+DB SRID           25832
+DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
+```
+
+### 3DCityDB Docker for Oracle
+
+For Oracle AI Database, build the image from the [3DCityDB GitHub repository](https://github.com/3dcitydb/3dcitydb){target="blank"}
+first. The only required settings for running a container are a password (`ORACLE_PWD`) and the `SRID` of the 3DCityDB
+instance. The detailed documentation for building and running the Oracle image is available
+[here](../3dcitydb/docker-oracle.md).
+
+!!! note
+    Replace `<theSecretPassword>` with your own password before running these commands. Use a password that follows the [Oracle image password rules](../3dcitydb/docker-oracle.md#usage-and-configuration).
+    Also replace `<PDB name>` with `FREEPDB1` for Oracle AI Database Free or `ORCLPDB1` for Enterprise Edition.
+
+=== "Linux"
+
+    ``` shell
+    git clone https://github.com/3dcitydb/3dcitydb.git
+    cd 3dcitydb
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+
+    docker run -d -p 1521:1521 --name cdb-oracle \
+      -e ORACLE_PWD=<theSecretPassword> \
+      -e SRID=25832 \
+
+      -e ORACLE_PDB=<PDB name> \
+    3dcitydb-oracle
+    ```
+
+=== "Windows CMD"
+
+    ``` shell
+    git clone https://github.com/3dcitydb/3dcitydb.git
+    cd 3dcitydb
+    docker build -f Dockerfile.oracle -t 3dcitydb-oracle .
+
+    docker run -d -p 1521:1521 --name cdb-oracle ^
+      -e ORACLE_PWD=<theSecretPassword> ^
+      -e SRID=25832 ^
+
+      -e ORACLE_PDB=<PDB name> \
+    3dcitydb-oracle
+    ```
+
+The first start of the container takes a few minutes. Run `docker logs -f cdb-oracle` and wait for the message
+`Setting up 3DCityDB database schema for user 'citydb' done.` The container then hosts a 3DCityDB instance
+configured like this:
+
+``` text
+CONTAINER NAME    cdb-oracle
+DB HOST           localhost or 127.0.0.1
+DB PORT           1521
+DB SERVICE (PDB)  <PDB name>
+DB USER           citydb
+DB PASSWD         <theSecretPassword>
 DB SRID           25832
 DB GMLSRSNAME     urn:ogc:def:crs:EPSG::25832
 ```

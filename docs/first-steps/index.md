@@ -11,7 +11,7 @@ citydb-tool. Follow the [download instructions](../download.md) to obtain the re
 code of the 3D City Database is hosted and maintained on [GitHub](https://github.com/3dcitydb){target="blank"}.
 
 - [System requirements](requirements.md)
-- [Setting up the 3DCityDB schema](setup.md)
+- Setting up the 3DCityDB schema on [PostgreSQL/PostGIS](setup.md) or [Oracle](setup-oracle.md)
 - [Using the citydb-tool](citydb-tool.md)
 - [Using Docker to run a 3DCityDB and the citydb-tool](docker.md)
 - [Migration from previous releases](migration.md)

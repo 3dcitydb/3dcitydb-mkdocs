@@ -11,6 +11,8 @@ tags:
   - performance tuning
 ---
 
+# 3DCityDB Docker
+
 The 3DCityDB Docker images are available for _PostgreSQL/PostGIS_. The PostgreSQL/PostGIS version is based on the official [PostgreSQL](https://github.com/docker-library/postgres/){target="blank"} and [PostGIS](https://github.com/postgis/docker-postgis/){target="blank} Docker images.
 
 ![3D City Database on Docker](./assets/citydb-docker-logo.png){ width="100" }
@@ -20,8 +22,12 @@ The 3DCityDB Docker images are available for _PostgreSQL/PostGIS_. The PostgreSQ
 The images described here are available for 3DCityDB version `v5.0.0` and newer. Images for 3DCityDB `v4.x.x` and tools are documented [here](https://3dcitydb-docs.readthedocs.io/en/latest/){target="blank"}. Images for older 3DCityDB versions are available from [TUM-GIS 3DCityDB Docker images](https://github.com/tum-gis/3dcitydb-docker-postgis/){target="blank"}.
 
 !!! info "Docker image versions and compatibility"
-    The 3DCityDB Docker images for `>= v5.x.x` are __only__ available for PostgreSQL/PostGIS and are only compatible with
+    The published 3DCityDB Docker images for `>= v5.x.x` are __only__ available for PostgreSQL/PostGIS and are only compatible with
     the [citydb-tool](../citydb-tool/docker.md) images, as of writing this (2025-01). See [here](../compatibility.md) for more on CityGML version and 3DCityDB tools compatibility.
+
+!!! info "Oracle"
+    For Oracle AI Database, no pre-built images are published. Instead, the 3DCityDB provides a Dockerfile to build an
+    Oracle image yourself. See [3DCityDB Docker for Oracle](docker-oracle.md) for details.
 
 When designing the images we tried to stay as close as possible to the behavior of the base images and the [3DCityDB Shell scripts](../first-steps/setup.md). Thus, all configuration options you may be used to from the base images, are available for the 3DCityDB Docker images as well.
 
