@@ -70,7 +70,8 @@ A generic attribute that has the same local name as a predefined property of the
 the `gen` prefix, since the name without prefix resolves to the predefined property.
 
 Names can also be enclosed in double quotes, such as `"con:height"`, as allowed by CQL2. Quoted names follow the same
-rules as unquoted names. In particular, CQL2 does not allow spaces or hyphens in names.
+rules as unquoted names. In addition, the names of [generic attributes](#generic-attributes) can contain spaces and
+hyphens if they are quoted.
 
 ```sql
 con:height > 20 -- (1)!
@@ -293,9 +294,13 @@ Generic attributes can be referenced on features and within generic attribute se
 such as complex attributes or addresses.
 
 !!! tip
-    Generic attribute names containing characters that are not allowed in CQL2 names, such as spaces or hyphens,
-    cannot be referenced in a filter. Use an [SQL predicate](cql2-predicates.md#sql-predicates) instead, for example
-    `SQL('select feature_id from citydb.property where name = ''roof area'' and val_double > 50')`.
+    Generic attribute names containing spaces or hyphens must be enclosed in double quotes, for example
+    `"gen:roof area"::double > 50`. The quotes must enclose the entire path, as in `"gen:energy.gen:roof area"`. In
+    CQL2 JSON, the quotes are part of the property name: `{ "property": "\"gen:roof area\"" }`. This is an extension of
+    citydb-tool and not part of CQL2.
+
+    Quoted names are not supported after a [condition on a path step](#conditions-on-path-steps). Use an
+    [SQL predicate](cql2-predicates.md#sql-predicates) in this case.
 
 ### Type casts
 
