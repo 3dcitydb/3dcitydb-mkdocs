@@ -180,7 +180,7 @@ contained in the list and additionally satisfy all conditions of the `"query"` p
 | [`"header"`](export.md#feature-identifier-filter)        | Defines whether the first line of the file is a header line. Only required if the column is given by number, since a column name always implies a header line. | `false`       |
 | [`"quote"`](export.md#feature-identifier-filter)         | Character enclosing values that contain the delimiter.                                                                                                         | `"`           |
 | [`"escape"`](export.md#feature-identifier-filter)        | Escape character. By default, no escape character is used.                                                                                                     |               |
-| [`"commentMarker"`](export.md#feature-identifier-filter) | Lines starting with this character are ignored.                                                                                                                | `#`           |
+| [`"commentMarker"`](export.md#feature-identifier-filter) | Lines starting with this character are ignored. By default, no comment marker is used.                                                                         |               |
 | [`"encoding"`](export.md#feature-identifier-filter)      | Encoding of the file.                                                                                                                                          | `UTF-8`       |
 
 At least one of the `"ids"` and `"file"` properties is required. If both are provided, the identifiers are combined. An

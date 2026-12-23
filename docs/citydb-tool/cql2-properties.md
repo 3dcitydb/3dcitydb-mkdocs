@@ -359,6 +359,18 @@ gen:energy.gen:label = 'E03' -- (2)!
 Generic attributes can be referenced on features and within generic attribute sets, but not below other properties
 such as complex attributes or addresses.
 
+Since the dot separates the steps of a property path, a dot that is part of an attribute name must be escaped as `\.`.
+This escape is an extension of citydb-tool and not part of CQL2. In CQL2 JSON, the backslash must be doubled, as in
+`{ "property": "gen:zone\\.name" }`.
+
+```sql
+gen:zone\.name = 'A1' -- (1)!
+gen:zone.gen:name = 'A1' -- (2)!
+```
+
+1. Generic attribute `zone.name`.
+2. Attribute `name` of the generic attribute set `zone`.
+
 !!! tip
     Generic attribute names containing characters that are not allowed in CQL2 names, such as spaces or hyphens,
     cannot be referenced in a filter. Use an [SQL predicate](cql2-predicates.md#sql-predicates) instead, for example
