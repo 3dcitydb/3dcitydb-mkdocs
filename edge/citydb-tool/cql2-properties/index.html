@@ -2297,6 +2297,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#testing-the-value-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing the value itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#multi-valued-properties" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3164,6 +3175,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#testing-the-value-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing the value itself
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#multi-valued-properties" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3358,7 +3380,8 @@ detect typos.</p>
 <p>A generic attribute that has the same local name as a predefined property of the feature type must be referenced with
 the <code>gen</code> prefix, since the name without prefix resolves to the predefined property.</p>
 <p>Names can also be enclosed in double quotes, such as <code>"con:height"</code>, as allowed by <abbr title="OGC Common Query Language">CQL2</abbr>. Quoted names follow the same
-rules as unquoted names. In particular, <abbr title="OGC Common Query Language">CQL2</abbr> does not allow spaces or hyphens in names.</p>
+rules as unquoted names. In addition, the names of <a href="#generic-attributes">generic attributes</a> can contain spaces and
+hyphens if they are quoted.</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">con</span><span class="p">:</span><span class="n">height</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="c1">-- (1)!</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">height</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="c1">-- (2)!</span>
 </span></code></pre></div>
@@ -3735,6 +3758,48 @@ comparison with <code>INDEX()</code>.</p>
 </ol>
 <p>The position starts with <code>1</code> and reflects the order in which the values are stored in the database, which is usually
 the order in the imported data. <code>INDEX()</code> must not have arguments and can only be used in a condition on a path step.</p>
+<h2 id="testing-the-value-itself">Testing the value itself<a class="headerlink" href="#testing-the-value-itself" title="Link to this headline for referencing">¶</a></h2>
+<p>The property references in a condition always refer to the properties <em>below</em> the path step. To test the value of the
+path step itself, use <code>@</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="o">@</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">core</span><span class="p">:</span><span class="n">codeSpace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'http://example.org/A'</span><span class="p">]</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="c1">-- (1)!</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">con</span><span class="p">:</span><span class="n">height</span><span class="p">[</span><span class="o">@</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">20</span><span class="p">].</span><span class="n">con</span><span class="p">:</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'measured'</span><span class="w"> </span><span class="c1">-- (2)!</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">INDEX</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2000'</span><span class="p">]</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="c1">-- (3)!</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">bldg</span><span class="p">:</span><span class="k">function</span><span class="p">[</span><span class="k">NOT</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'1000'</span><span class="p">]</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="c1">-- (4)!</span>
+</span></code></pre></div>
+<ol>
+<li>The <em>same</em> function has the value <code>2000</code> and the given code space.</li>
+<li>A height of more than 20 has the status <code>measured</code>.</li>
+<li>The first function is <code>2000</code>.</li>
+<li>At least one function is not <code>1000</code>.</li>
+</ol>
+<p>If only the value is tested, <code>@</code> is not required: <code>bldg:function = '2000'</code> selects the same features as
+<code>bldg:function[@ = '2000'] IS NOT NULL</code>.</p>
+<p>The following rules apply to <code>@</code>:</p>
+<ul>
+<li>It stands for the value that is used when the property is compared directly. For complex attributes with a
+  <a href="#property-paths">value property</a>, this is the value property. <code>con:height[@ &gt; 20]</code> is therefore equivalent to
+  <code>con:height[con:value &gt; 20]</code>.</li>
+<li>It can be used like a property reference. If the path step is a geometry property, this includes
+  <a href="../cql2-predicates/#spatial-predicates">spatial predicates</a>, for example
+  <code>core:lod2Solid[S_INTERSECTS(@, POINT(458795 5438345))] IS NOT NULL</code>.</li>
+<li>It can only be used in a condition on a path step and not as a later step of a path, such as <code>bldg:function.@</code>. In
+  nested conditions, it refers to the innermost path step.</li>
+<li>A leading <code>@.</code> is optional: <code>@.core:codeSpace</code> is the same as <code>core:codeSpace</code>.</li>
+<li>It cannot be used for path steps without a value of their own, such as addresses, features, generic attribute sets, or
+  complex attributes without a value property. Use their nested properties instead.</li>
+</ul>
+<p>A condition is tested for each value separately. This also applies to <code>NOT</code>: the last filter above selects a building with
+the functions <code>1000</code> and <code>2000</code>, whereas <code>NOT bldg:function = '1000'</code> does not, as explained for
+<a href="#multi-valued-properties">multi-valued properties</a>.</p>
+<p>For generic attributes that require a <a href="#type-casts">type cast</a>, the type cast can be given on the path step or on <code>@</code>. The
+following filters are equivalent:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gen:storeys::int[@ &gt; 5] IS NOT NULL
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>gen:storeys[@::int &gt; 5] IS NOT NULL
+</span></code></pre></div>
+<p>If both have a type cast, the one on <code>@</code> is used for the condition. If it does not fit the type of the stored value, the
+filter does not find any values.</p>
+<p>In <abbr title="OGC Common Query Language">CQL2</abbr> JSON, <code>@</code> is written in the same way, since conditions are part of the property name:
+<code>{ "property": "bldg:function[@ = '2000']" }</code>.</p>
 <h2 id="multi-valued-properties">Multi-valued properties<a class="headerlink" href="#multi-valued-properties" title="Link to this headline for referencing">¶</a></h2>
 <p>A property reference can match several values, for example if a building has more than one function or more than one
 address, or if a path leads to several building parts. A predicate on such a property is satisfied if <strong>at least one</strong>
@@ -3808,9 +3873,9 @@ properties. Use <code>NOT</code> to exclude features with a specific value.</p>
 <h2 id="generic-attributes">Generic attributes<a class="headerlink" href="#generic-attributes" title="Link to this headline for referencing">¶</a></h2>
 <p>Generic attributes are user-defined attributes stored in the <code>gen</code> namespace. They are referenced by their name like
 any other property, optionally with the <code>gen</code> prefix. Generic attribute sets are traversed with a property path.</p>
-<div class="language-sql highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">gen</span><span class="p">:</span><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span><span class="w"> </span><span class="c1">-- (1)!</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">gen</span><span class="p">:</span><span class="n">energy</span><span class="p">.</span><span class="n">gen</span><span class="p">:</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'E03'</span><span class="w"> </span><span class="c1">-- (2)!</span>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">gen</span><span class="p">:</span><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">district</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Mitte'</span><span class="w"> </span><span class="c1">-- (1)!</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">gen</span><span class="p">:</span><span class="n">energy</span><span class="p">.</span><span class="n">gen</span><span class="p">:</span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'E03'</span><span class="w"> </span><span class="c1">-- (2)!</span>
 </span></code></pre></div>
 <ol>
 <li>The same, if the feature type has no property named <code>district</code>.</li>
@@ -3818,11 +3883,22 @@ any other property, optionally with the <code>gen</code> prefix. Generic attribu
 </ol>
 <p>Generic attributes can be referenced on features and within generic attribute sets, but not below other properties
 such as complex attributes or addresses.</p>
+<p>Since the dot separates the steps of a property path, a dot that is part of an attribute name must be escaped as <code>\.</code>.
+This escape is an extension of citydb-tool and not part of <abbr title="OGC Common Query Language">CQL2</abbr>. In <abbr title="OGC Common Query Language">CQL2</abbr> JSON, the backslash must be doubled, as in
+<code>{ "property": "gen:zone\\.name" }</code>.</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">gen</span><span class="p">:</span><span class="k">zone</span><span class="err">\</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'A1'</span><span class="w"> </span><span class="c1">-- (1)!</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">gen</span><span class="p">:</span><span class="k">zone</span><span class="p">.</span><span class="n">gen</span><span class="p">:</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'A1'</span><span class="w"> </span><span class="c1">-- (2)!</span>
+</span></code></pre></div>
+<ol>
+<li>Generic attribute <code>zone.name</code>.</li>
+<li>Attribute <code>name</code> of the generic attribute set <code>zone</code>.</li>
+</ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Generic attribute names containing characters that are not allowed in <abbr title="OGC Common Query Language">CQL2</abbr> names, such as spaces or hyphens,
-cannot be referenced in a filter. Use an <a href="../cql2-predicates/#sql-predicates">SQL predicate</a> instead, for example
-<code>SQL('select feature_id from citydb.property where name = ''roof area'' and val_double &gt; 50')</code>.</p>
+<p>Generic attribute names containing spaces or hyphens must be enclosed in double quotes, for example
+<code>"gen:roof area"::double &gt; 50</code>. The quotes must enclose the entire path, as in <code>"gen:energy.gen:roof area"</code>. In
+<abbr title="OGC Common Query Language">CQL2</abbr> JSON, the quotes are part of the property name: <code>{ "property": "\"gen:roof area\"" }</code>. This is an extension of
+citydb-tool and not part of <abbr title="OGC Common Query Language">CQL2</abbr>.</p>
 </div>
 <h3 id="type-casts">Type casts<a class="headerlink" href="#type-casts" title="Link to this headline for referencing">¶</a></h3>
 <p>Unlike predefined properties, generic attributes have no fixed data type in the schema. The same attribute name can
@@ -3841,11 +3917,11 @@ type.</p>
 <li>For all other data types, a type cast must be appended to the name with <code>::</code>. Otherwise, the filter fails with an
   error asking for an explicit type cast.</li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gen:storeys::int &gt; 4
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>gen:area::double BETWEEN 200 AND 400
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>gen:constructionDate::timestamp &lt; DATE('1950-01-01')
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>gen:website::uri LIKE '%.org/%'
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>gen:energy.gen:rating::int &gt;= 2
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>gen:storeys::int &gt; 4
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>gen:area::double BETWEEN 200 AND 400
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>gen:constructionDate::timestamp &lt; DATE('1950-01-01')
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>gen:website::uri LIKE '%.org/%'
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>gen:energy.gen:rating::int &gt;= 2
 </span></code></pre></div>
 <p>The following type casts are available. Upper and lower case are ignored.</p>
 <table>

@@ -3204,7 +3204,34 @@ displayed. In case of errors, the import is aborted, and an error message with d
 will be shown. To enable more verbose logging and get additional error details, add the <code>--log-level debug</code>
 parameter to the export command.</p>
 <figure id="__figure-caption_1">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/citydb-import.png" data-desc-position="bottom"><img alt="citydb-import command" src="../assets/citydb-import.png"></a></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>$ ./citydb import citygml -H localhost -d citydb -u citydb -p citydb samples/datasets/railway_scene_lod3_v2.zip
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>[12:55:14 INFO] Starting citydb-tool, version 2.1.0.
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>[12:55:14 INFO] Loading plugins...
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>[12:55:14 INFO] Executing 'import citygml' command.
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>[12:55:14 INFO] Searching for CityGML input files...
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>[12:55:15 INFO] Found 1 file(s) at samples/datasets/railway_scene_lod3_v2.zip.
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>[12:55:15 INFO] Connecting to database citydb@localhost/citydb.
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>[12:55:15 INFO] 3D City Database: 5.2.1
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>[12:55:15 INFO] DBMS: PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) (PostGIS 3.7.0, SFCGAL n/a)
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>[12:55:15 INFO] Connection: citydb@localhost:5432/citydb
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>[12:55:15 INFO] Schema: citydb
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>[12:55:15 INFO] SRID: 25833
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>[12:55:15 INFO] SRS name: ETRS89 / UTM zone 33N
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>[12:55:15 INFO] SRS URI: urn:ogc:def:crs:EPSG::25833
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>[12:55:15 INFO] Changelog: disabled
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>[12:55:16 INFO] Database indexes are on.
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>[12:55:16 INFO] [1|1] Importing file /citydb-tool/samples/datasets/railway_scene_lod3_v2.zip/railway_scene_lod3_v2.gml.
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>[12:55:19 INFO] Import summary:
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>[12:55:19 INFO] app:Appearance: 175
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>[12:55:19 INFO] bldg:Building: 3
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>[12:55:19 INFO] bldg:BuildingInstallation: 56
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>[12:55:19 INFO] brid:Bridge: 4
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>...
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>[12:55:19 INFO] wtr:WaterGroundSurface: 1
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>[12:55:19 INFO] wtr:WaterSurface: 1
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>[12:55:19 INFO] Total execution time: 05 s.
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>[12:55:19 INFO] citydb successfully completed.
+</span></code></pre></div>
 <figcaption>
 <p><span class="caption-prefix">Figure 1.</span> Example console output of a citydb-tool import operation.</p>
 </figcaption>
@@ -3219,21 +3246,21 @@ your <abbr title="OGC CityJSON">CityJSON</abbr> input file.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows CMD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>-H<span class="w"> </span>the.host.de<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>-d<span class="w"> </span>theDBName<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>-u<span class="w"> </span>theUsername<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span>-p<span class="w"> </span>theSecretPass<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span>-o<span class="w"> </span>/path/to/target/citygml.gml
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>./citydb<span class="w"> </span><span class="nb">export</span><span class="w"> </span>citygml<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>-H<span class="w"> </span>the.host.de<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span>-d<span class="w"> </span>theDBName<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span>-u<span class="w"> </span>theUsername<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span>-p<span class="w"> </span>theSecretPass<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span>-o<span class="w"> </span>/path/to/target/citygml.gml
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bat highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>citydb export citygml <span class="se">^</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="se"> </span>   -H the.host.de <span class="se">^</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="se"> </span>   -d theDBName <span class="se">^</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="se"> </span>   -u theUsername <span class="se">^</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="se"> </span>   -p theSecretPass <span class="se">^</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="se"> </span>   -o C:\path\to\target\citygml.gml
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>citydb export citygml <span class="se">^</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="se"> </span>   -H the.host.de <span class="se">^</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="se"> </span>   -d theDBName <span class="se">^</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="se"> </span>   -u theUsername <span class="se">^</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="se"> </span>   -p theSecretPass <span class="se">^</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="se"> </span>   -o C:\path\to\target\citygml.gml
 </span></code></pre></div>
 </div>
 </div>
@@ -3244,7 +3271,32 @@ Use <code>--log-level debug</code> for detailed output. If you want to export to
 <code>-v</code> parameter with <code>3.0</code>, <code>2.0</code>, or <code>1.0</code> as the value, depending on the desired target version.</p>
 <p>Once the export completes successfully, a summary of the exported city objects will be shown.</p>
 <figure id="__figure-caption_2">
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/citydb-export.png" data-desc-position="bottom"><img alt="citydb-export command" src="../assets/citydb-export.png"></a></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>$ ./citydb export citygml -H localhost -d citydb -u citydb -p citydb -o export.gml
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>[12:55:24 INFO] Starting citydb-tool, version 2.1.0.
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>[12:55:24 INFO] Loading plugins...
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>[12:55:24 INFO] Executing 'export citygml' command.
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>[12:55:24 INFO] Connecting to database citydb@localhost/citydb.
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>[12:55:25 INFO] 3D City Database: 5.2.1
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>[12:55:25 INFO] DBMS: PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) (PostGIS 3.7.0, SFCGAL n/a)
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>[12:55:25 INFO] Connection: citydb@localhost:5432/citydb
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>[12:55:25 INFO] Schema: citydb
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>[12:55:25 INFO] SRID: 25833
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>[12:55:25 INFO] SRS name: ETRS89 / UTM zone 33N
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>[12:55:25 INFO] SRS URI: urn:ogc:def:crs:EPSG::25833
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>[12:55:25 INFO] Changelog: disabled
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>[12:55:25 INFO] Database indexes are on.
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>[12:55:25 INFO] Exporting to CityGML file /citydb-tool/export.gml.
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>[12:55:28 INFO] Export summary:
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>[12:55:28 INFO] app:Appearance: 175
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>[12:55:28 INFO] bldg:Building: 3
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>[12:55:28 INFO] bldg:BuildingInstallation: 56
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>[12:55:28 INFO] brid:Bridge: 4
+</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>...
+</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>[12:55:28 INFO] wtr:WaterGroundSurface: 1
+</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>[12:55:28 INFO] wtr:WaterSurface: 1
+</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>[12:55:28 INFO] Total execution time: 03 s.
+</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>[12:55:28 INFO] citydb successfully completed.
+</span></code></pre></div>
 <figcaption>
 <p><span class="caption-prefix">Figure 2.</span> Example console output of a citydb-tool export operation.</p>
 </figcaption>
