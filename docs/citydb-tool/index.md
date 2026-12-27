@@ -61,9 +61,34 @@ to make the script executable.
 If your system is set up correctly and the `citydb --help` command runs successfully, you should see output similar to the
 example below.
 
-![citydb-help script](assets/citydb-help.png)
+```text
+Usage: citydb [OPTIONS] COMMAND
+Command-line interface for the 3D City Database.
+      [@<filename>...]       One or more argument files containing options.
+      --config-file=<file>   Load configuration from this file.
+  -L, --log-level=<level>    Log level: error, warn, info, debug, trace
+                               (default: info).
+      --log-file=<file>      Write log messages to this file.
+      --quiet                Disable console log messages.
+      --pid-file=<file>      Create a file containing the process ID.
+      --extensions=<dir>     Load extensions from this directory.
+      --use-plugin=<plugin[=true|false]>[,<plugin[=true|false]>...]
+                             Enable or disable plugins with a matching fully
+                               qualified class name (default: true).
+  -h, --help                 Show this help message and exit.
+  -V, --version              Print version information and exit.
+Commands:
+  help     Display help information about the specified command.
+  connect  Test connection to the database.
+  info     Show database contents and summary information.
+  import   Import data in a supported format.
+  export   Export data in a supported format.
+  delete   Delete features from the database.
+  index    Perform index operations.
+  schema   Perform schema operations.
+```
 /// figure-caption
-Running `citydb --help` in the Windows Command Prompt.
+Output of `citydb --help`.
 ///
 
 ## Using environment variables for launch

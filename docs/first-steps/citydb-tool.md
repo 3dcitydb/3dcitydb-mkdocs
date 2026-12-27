@@ -99,7 +99,35 @@ displayed. In case of errors, the import is aborted, and an error message with d
 will be shown. To enable more verbose logging and get additional error details, add the `--log-level debug`
 parameter to the export command.
 
-![citydb-import command](assets/citydb-import.png)
+```text
+$ ./citydb import citygml -H localhost -d citydb -u citydb -p citydb samples/datasets/railway_scene_lod3_v2.zip
+[12:55:14 INFO] Starting citydb-tool, version 2.1.0.
+[12:55:14 INFO] Loading plugins...
+[12:55:14 INFO] Executing 'import citygml' command.
+[12:55:14 INFO] Searching for CityGML input files...
+[12:55:15 INFO] Found 1 file(s) at samples/datasets/railway_scene_lod3_v2.zip.
+[12:55:15 INFO] Connecting to database citydb@localhost/citydb.
+[12:55:15 INFO] 3D City Database: 5.2.1
+[12:55:15 INFO] DBMS: PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) (PostGIS 3.7.0, SFCGAL n/a)
+[12:55:15 INFO] Connection: citydb@localhost:5432/citydb
+[12:55:15 INFO] Schema: citydb
+[12:55:15 INFO] SRID: 25833
+[12:55:15 INFO] SRS name: ETRS89 / UTM zone 33N
+[12:55:15 INFO] SRS URI: urn:ogc:def:crs:EPSG::25833
+[12:55:15 INFO] Changelog: disabled
+[12:55:16 INFO] Database indexes are on.
+[12:55:16 INFO] [1|1] Importing file /citydb-tool/samples/datasets/railway_scene_lod3_v2.zip/railway_scene_lod3_v2.gml.
+[12:55:19 INFO] Import summary:
+[12:55:19 INFO] app:Appearance: 175
+[12:55:19 INFO] bldg:Building: 3
+[12:55:19 INFO] bldg:BuildingInstallation: 56
+[12:55:19 INFO] brid:Bridge: 4
+...
+[12:55:19 INFO] wtr:WaterGroundSurface: 1
+[12:55:19 INFO] wtr:WaterSurface: 1
+[12:55:19 INFO] Total execution time: 05 s.
+[12:55:19 INFO] citydb successfully completed.
+```
 /// figure-caption
 Example console output of a citydb-tool import operation.
 ///
@@ -141,7 +169,33 @@ Use `--log-level debug` for detailed output. If you want to export to a differen
 
 Once the export completes successfully, a summary of the exported city objects will be shown.
 
-![citydb-export command](assets/citydb-export.png)
+```text
+$ ./citydb export citygml -H localhost -d citydb -u citydb -p citydb -o export.gml
+[12:55:24 INFO] Starting citydb-tool, version 2.1.0.
+[12:55:24 INFO] Loading plugins...
+[12:55:24 INFO] Executing 'export citygml' command.
+[12:55:24 INFO] Connecting to database citydb@localhost/citydb.
+[12:55:25 INFO] 3D City Database: 5.2.1
+[12:55:25 INFO] DBMS: PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) (PostGIS 3.7.0, SFCGAL n/a)
+[12:55:25 INFO] Connection: citydb@localhost:5432/citydb
+[12:55:25 INFO] Schema: citydb
+[12:55:25 INFO] SRID: 25833
+[12:55:25 INFO] SRS name: ETRS89 / UTM zone 33N
+[12:55:25 INFO] SRS URI: urn:ogc:def:crs:EPSG::25833
+[12:55:25 INFO] Changelog: disabled
+[12:55:25 INFO] Database indexes are on.
+[12:55:25 INFO] Exporting to CityGML file /citydb-tool/export.gml.
+[12:55:28 INFO] Export summary:
+[12:55:28 INFO] app:Appearance: 175
+[12:55:28 INFO] bldg:Building: 3
+[12:55:28 INFO] bldg:BuildingInstallation: 56
+[12:55:28 INFO] brid:Bridge: 4
+...
+[12:55:28 INFO] wtr:WaterGroundSurface: 1
+[12:55:28 INFO] wtr:WaterSurface: 1
+[12:55:28 INFO] Total execution time: 03 s.
+[12:55:28 INFO] citydb successfully completed.
+```
 /// figure-caption
 Example console output of a citydb-tool export operation.
 ///
