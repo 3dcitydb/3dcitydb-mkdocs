@@ -165,7 +165,7 @@ For each _release_ of 3DCityDB on Github (e.g. `5.x.x`) a set of images using th
 Besides the shorthand tags listed above, version specific tags including the base image version are released. This is helpful, if you want to use a specific PostgreSQL or PostGIS version.
 
 The image tags are compose of the _base image version_, the _3DCityDB version_ and the _image variant_, `<base image version>-<3DCityDB version>-<image variant>`. The base image version is inherited from the [PostGIS Docker
-images](https://hub.docker.com/r/postgis/postgis/tags), e.g. `16-3.4`. Debian is the default image variant, where no image variant is appended to the tag. For the Alpine Linux images `-alpine` is appended. Currently supported base image versions are listed in in the table below.
+images](https://hub.docker.com/r/postgis/postgis/tags), e.g. `16-3.4`. Debian is the default image variant, where no image variant is appended to the tag. For the Alpine Linux images `-alpine` is appended. Currently supported base image versions are listed in the table below.
 
 | PSQL version :material-arrow-down: <br> PostGIS version :material-arrow-right:  |   3.3  |   3.4  |   3.5  |   3.6  |   3.7  |
 |:--:|:------:|:------:|:------:|:------:|:------:|

@@ -129,7 +129,7 @@ the heap space.
     set JAVA_HOME="C:\path\to\your\java\installation"
     set CITYDB_OPTS="-Xmx2g"
 
-    citydb import citygml citygml ^
+    citydb import citygml ^
         -H localhost -d citydb -u citydb_user -p mySecret ^
         C:\my\city.gml
     ```
