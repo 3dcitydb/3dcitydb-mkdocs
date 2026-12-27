@@ -104,6 +104,7 @@ exchanged with other CQL2 implementations.
 | [Property paths](cql2-properties.md#property-paths)                   | Dot-separated paths to nested properties, complex attributes, addresses, and subfeatures, for example `bldg:address.core:city`. |
 | [Conditions on path steps](cql2-properties.md#conditions-on-path-steps) | Conditions in square brackets that restrict the values of a path step, for example `bldg:buildingPart[con:height > 40]`.      |
 | [`INDEX()` function](cql2-properties.md#selecting-values-by-position) | Position of a value of a multi-valued property. `bldg:function[2]` is short for `bldg:function[INDEX() = 2]`.                   |
+| [`@`](cql2-properties.md#testing-the-value-itself)                    | Value of the path step itself in a condition, for example `bldg:function[@ = '2000']`.                                          |
 | [Type casts](cql2-properties.md#type-casts)                           | Data type of a generic attribute, for example `gen:storeys::int`.                                                               |
 | [`S_DWITHIN` and `S_BEYOND`](cql2-predicates.md#distance-predicates)  | Distance-based spatial predicates with an optional unit of measurement.                                                         |
 | [`SQL` predicate](cql2-predicates.md#sql-predicates)                  | SQL subquery returning the IDs of the matching features.                                                                        |

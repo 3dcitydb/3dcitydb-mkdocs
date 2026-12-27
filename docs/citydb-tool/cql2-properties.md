@@ -314,6 +314,58 @@ bldg:function[INDEX() > 1] IS NOT NULL -- (3)!
 The position starts with `1` and reflects the order in which the values are stored in the database, which is usually
 the order in the imported data. `INDEX()` must not have arguments and can only be used in a condition on a path step.
 
+## Testing the value itself
+
+The property references in a condition always refer to the properties _below_ the path step. To test the value of the
+path step itself, use `@`.
+
+```sql
+bldg:function[@ = '2000' AND core:codeSpace = 'http://example.org/A'] IS NOT NULL -- (1)!
+con:height[@ > 20].con:status = 'measured' -- (2)!
+bldg:function[INDEX() = 1 AND @ = '2000'] IS NOT NULL -- (3)!
+bldg:function[NOT @ = '1000'] IS NOT NULL -- (4)!
+```
+
+1. The _same_ function has the value `2000` and the given code space.
+2. A height of more than 20 has the status `measured`.
+3. The first function is `2000`.
+4. At least one function is not `1000`.
+
+If only the value is tested, `@` is not required: `bldg:function = '2000'` selects the same features as
+`bldg:function[@ = '2000'] IS NOT NULL`.
+
+The following rules apply to `@`:
+
+- It stands for the value that is used when the property is compared directly. For complex attributes with a
+  [value property](#property-paths), this is the value property. `con:height[@ > 20]` is therefore equivalent to
+  `con:height[con:value > 20]`.
+- It can be used like a property reference. If the path step is a geometry property, this includes
+  [spatial predicates](cql2-predicates.md#spatial-predicates), for example
+  `core:lod2Solid[S_INTERSECTS(@, POINT(458795 5438345))] IS NOT NULL`.
+- It can only be used in a condition on a path step and not as a later step of a path, such as `bldg:function.@`. In
+  nested conditions, it refers to the innermost path step.
+- A leading `@.` is optional: `@.core:codeSpace` is the same as `core:codeSpace`.
+- It cannot be used for path steps without a value of their own, such as addresses, features, generic attribute sets, or
+  complex attributes without a value property. Use their nested properties instead.
+
+A condition is tested for each value separately. This also applies to `NOT`: the last filter above selects a building with
+the functions `1000` and `2000`, whereas `NOT bldg:function = '1000'` does not, as explained for
+[multi-valued properties](#multi-valued-properties).
+
+For generic attributes that require a [type cast](#type-casts), the type cast can be given on the path step or on `@`. The
+following filters are equivalent:
+
+```text
+gen:storeys::int[@ > 5] IS NOT NULL
+gen:storeys[@::int > 5] IS NOT NULL
+```
+
+If both have a type cast, the one on `@` is used for the condition. If it does not fit the type of the stored value, the
+filter does not find any values.
+
+In CQL2 JSON, `@` is written in the same way, since conditions are part of the property name:
+`{ "property": "bldg:function[@ = '2000']" }`.
+
 ## Multi-valued properties
 
 A property reference can match several values, for example if a building has more than one function or more than one
@@ -377,9 +429,6 @@ gen:zone.gen:name = 'A1' -- (2)!
     `"gen:roof area"::double > 50`. The quotes must enclose the entire path, as in `"gen:energy.gen:roof area"`. In
     CQL2 JSON, the quotes are part of the property name: `{ "property": "\"gen:roof area\"" }`. This is an extension of
     citydb-tool and not part of CQL2.
-
-    Quoted names are not supported after a [condition on a path step](#conditions-on-path-steps). Use an
-    [SQL predicate](cql2-predicates.md#sql-predicates) in this case.
 
 ### Type casts
 
