@@ -92,6 +92,11 @@ For more details on the database connection options and usage hints, see [here](
 The `export citygml` command supports CityGML versions 3.0, 2.0, and 1.0 as output formats. Use the `--citygml-version`
 option to select a specific version for export (default: `3.0`).
 
+!!! note
+    Feature identifiers are written unchanged as `gml:id`. CityJSON allows identifiers that are not valid as `gml:id`,
+    for example, identifiers starting with a digit. If your 3DCityDB `v5` contains features with such identifiers, the
+    exported CityGML file is not valid against the CityGML schema.
+
 ### Upgrading CityGML 2.0 and 1.0
 
 CityGML data can be exported from the 3DCityDB `v5` in the same version as it was imported, without loss. However,

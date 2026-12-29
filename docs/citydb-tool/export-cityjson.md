@@ -183,4 +183,8 @@ The `export cityjson` command provides several options to format the CityJSON ou
     coordinates, including heights.
 
 !!! note
+    The values of `--vertex-precision` and `--template-precision` must be between `0` and `11`. For
+    `--texture-vertex-precision`, any value from `0` is allowed.
+
+!!! note
     The `--pretty-print` option cannot be used with streaming exports that use newline-delimited JSON.
