@@ -387,6 +387,9 @@ The `export` command allows geometries to be reprojected to a different Coordina
 export. This is useful when the 3DCityDB `v5` instance is in one CRS, but the exported data needs to be in another.
 The reprojection is carried out using spatial functions of the underlying database system.
 
+[Implicit geometries](../3dcitydb/geometry-module.md#implicit_geometry-table) keep their shared template geometries. Instead
+of the templates, the reference point and the transformation matrix of each feature are adapted to the target CRS.
+
 To specify a different CRS for the export, use the `--crs` option followed by either the database SRID of the target CRS
 or its identifier. citydb-tool supports both OGC-compliant names, such as `http://www.opengis.net/def/crs/EPSG/0/4326`,
 and simpler formats like `EPSG:4326`. 
