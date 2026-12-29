@@ -3693,12 +3693,12 @@ format-specific export options.</p>
 <tr>
 <td><code>--vertex-precision=&lt;digits&gt;</code></td>
 <td>Number of decimal places to keep for geometry vertices.</td>
-<td>3</td>
+<td>3, or 9 for degrees</td>
 </tr>
 <tr>
 <td><code>--template-precision=&lt;digits&gt;</code></td>
 <td>Number of decimal places to keep for template vertices.</td>
-<td>3</td>
+<td>3, or 9 for degrees</td>
 </tr>
 <tr>
 <td><code>--texture-vertex-precision=&lt;digits&gt;</code></td>
@@ -4027,16 +4027,28 @@ which also reduces the file size.</p>
 <p>The <code>export cityjson</code> command provides several options to format the <abbr title="OGC CityJSON">CityJSON</abbr> output:</p>
 <ul>
 <li><code>--vertex-precision</code>: Controls the number of decimal places retained for the coordinates of geometries. The coordinate
-  values will be rounded to the specified number of decimal places (default: <code>3</code>). This option balances data accuracy
-  with file size. More decimal places increase precision but may result in a larger file size.</li>
+  values will be rounded to the specified number of decimal places (default: <code>3</code>, or <code>9</code> for degrees). This option
+  balances data accuracy with file size. More decimal places increase precision but may result in a larger file size.</li>
 <li><code>--template-precision</code>: Similar to <code>--vertex-precision</code>, but affects the number of decimal places for the coordinates
-  of implicit geometries (default: <code>3</code>).</li>
+  of implicit geometries (default: <code>3</code>, or <code>9</code> for degrees).</li>
 <li><code>--texture-vertex-precision</code>: Similar to <code>--vertex-precision</code>, but affects the number of decimal places for texture
   coordinates (default: <code>7</code>).</li>
 <li><code>--pretty-print</code>: Enhances readability by adding line breaks and indentation to clearly represent the hierarchy and
   nesting of JSON elements, but increases file size.</li>
 <li><code>--html-safe</code>: Escapes special characters in the <abbr title="OGC CityJSON">CityJSON</abbr> output for safe use in <abbr title="Hyper Text Markup Language">HTML</abbr> contexts.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default of <code>9</code> decimal places is used if the coordinates in the output file are in degrees. This depends on the
+<abbr title="Coordinate Reference System">CRS</abbr> of the 3DCityDB instance or, if specified, on the <a href="../export/#reprojecting-geometries">target <abbr title="Coordinate Reference System">CRS</abbr></a> of the export.
+Heights are still rounded to <code>3</code> decimal places. If you set <code>--vertex-precision</code> yourself, the value applies to all
+coordinates, including heights.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The values of <code>--vertex-precision</code> and <code>--template-precision</code> must be between <code>0</code> and <code>11</code>. For
+<code>--texture-vertex-precision</code>, any value from <code>0</code> is allowed.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <code>--pretty-print</code> option cannot be used with streaming exports that use newline-delimited JSON.</p>

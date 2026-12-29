@@ -3740,12 +3740,12 @@ The tags composed of <code>&lt;major&gt;.&lt;minor&gt;</code> and <code>&lt;majo
 </ol>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Link to this headline for referencing">¶</a></h2>
 <p>For the following examples we assume that a 3DCityDB instance with the following settings is running:</p>
-<div class="language-text highlight"><pre><span></span><code>DB HOSTNAME   my.host.de
-DB PORT       5432
-DB NAME       citydb
-DB USERNAME   postgres
-DB PASSWORD   changeMe
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>DB HOSTNAME   my.host.de
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>DB PORT       5432
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>DB NAME       citydb
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a>DB USERNAME   postgres
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>DB PASSWORD   changeMe
+</span></code></pre></div>
 <h3 id="importing-citygml">Importing <abbr title="OGC City Geography Markup Language">CityGML</abbr><a class="headerlink" href="#importing-citygml" title="Link to this headline for referencing">¶</a></h3>
 <p>This section provides some examples for importing <abbr title="OGC City Geography Markup Language">CityGML</abbr> datasets. Refer to <a href="../import-citygml/"><code>import</code></a> for a detailed description of the citydb-tool <abbr title="Command Line Interface">CLI</abbr> import command.</p>
 <p>Import the <abbr title="OGC City Geography Markup Language">CityGML</abbr> dataset <code>/home/me/mydata/bigcity.gml</code> on you host system into the DB given above:</p>
@@ -3837,9 +3837,9 @@ your input file by its filename instead of using an absolute path.</p>
 </div>
 </div>
 <p>The test dataset uses following coordinate reference system:</p>
-<div class="language-text highlight"><pre><span></span><code>SRID        3068
-SRS_NAME    urn:ogc:def:crs,crs:EPSG::3068,crs:EPSG::5783
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>SRID        3068
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>SRS_NAME    urn:ogc:def:crs,crs:EPSG::3068,crs:EPSG::5783
+</span></code></pre></div>
 <p>You can read this information from the unpacked <abbr title="OGC City Geography Markup Language">CityGML</abbr> <code>.gml</code> files <code>srsName</code> property or extract it with a text search utility like <code>grep</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>grep<span class="w"> </span>-i<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>srsName<span class="w"> </span>Railway_Scene_LoD3_exp.gml
 </span></code></pre></div>
@@ -3896,14 +3896,14 @@ SRS_NAME    urn:ogc:def:crs,crs:EPSG::3068,crs:EPSG::5783
 </div>
 </div>
 <p>We now have a 3DCityDB instance running with these properties:</p>
-<div class="language-text highlight"><pre><span></span><code>3DCityDB Version    5.0.0
-SRID                3068
-SRS_NAME            urn:ogc:def:crs,crs:EPSG::3068,crs:EPSG::5783
-DBNAME              postgres
-SCHEMA NAME         citydb
-DBUSER              postgres
-DBPASSWORD          changeMe
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>3DCityDB Version    5.0.0
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>SRID                3068
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>SRS_NAME            urn:ogc:def:crs,crs:EPSG::3068,crs:EPSG::5783
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a>DBNAME              postgres
+</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a>SCHEMA NAME         citydb
+</span><span id="__span-47-6"><a id="__codelineno-47-6" name="__codelineno-47-6" href="#__codelineno-47-6"></a>DBUSER              postgres
+</span><span id="__span-47-7"><a id="__codelineno-47-7" name="__codelineno-47-7" href="#__codelineno-47-7"></a>DBPASSWORD          changeMe
+</span></code></pre></div>
 <p>To verify this, you can check the console log of the database container:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>docker<span class="w"> </span>logs<span class="w"> </span>citydb
 </span></code></pre></div>

@@ -4209,6 +4209,8 @@ they must have been valid when the exported feature was terminated.</p>
 <p>The <code>export</code> command allows geometries to be reprojected to a different Coordinate Reference System (<abbr title="Coordinate Reference System">CRS</abbr>) during
 export. This is useful when the 3DCityDB <code>v5</code> instance is in one <abbr title="Coordinate Reference System">CRS</abbr>, but the exported data needs to be in another.
 The reprojection is carried out using spatial functions of the underlying database system.</p>
+<p><a href="../../3dcitydb/geometry-module/#implicit_geometry-table">Implicit geometries</a> keep their shared template geometries. Instead
+of the templates, the reference point and the transformation matrix of each feature are adapted to the target <abbr title="Coordinate Reference System">CRS</abbr>.</p>
 <p>To specify a different <abbr title="Coordinate Reference System">CRS</abbr> for the export, use the <code>--crs</code> option followed by either the database <abbr title="Spatial Reference ID">SRID</abbr> of the target <abbr title="Coordinate Reference System">CRS</abbr>
 or its identifier. citydb-tool supports both <abbr title="Open Geospatial Consortium">OGC</abbr>-compliant names, such as <code>http://www.opengis.net/def/crs/EPSG/0/4326</code>,
 and simpler formats like <code>EPSG:4326</code>. </p>

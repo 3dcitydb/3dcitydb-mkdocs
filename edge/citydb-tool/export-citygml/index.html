@@ -3880,6 +3880,12 @@ format-specific export options.</p>
 <h3 id="specifying-the-citygml-version">Specifying the <abbr title="OGC City Geography Markup Language">CityGML</abbr> version<a class="headerlink" href="#specifying-the-citygml-version" title="Link to this headline for referencing">¶</a></h3>
 <p>The <code>export citygml</code> command supports <abbr title="OGC City Geography Markup Language">CityGML</abbr> versions 3.0, 2.0, and 1.0 as output formats. Use the <code>--citygml-version</code>
 option to select a specific version for export (default: <code>3.0</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Feature identifiers are written unchanged as <code>gml:id</code>. <abbr title="OGC CityJSON">CityJSON</abbr> allows identifiers that are not valid as <code>gml:id</code>,
+for example, identifiers starting with a digit. If your 3DCityDB <code>v5</code> contains features with such identifiers, the
+exported <abbr title="OGC City Geography Markup Language">CityGML</abbr> file is not valid against the <abbr title="OGC City Geography Markup Language">CityGML</abbr> schema.</p>
+</div>
 <h3 id="upgrading-citygml-20-and-10">Upgrading <abbr title="OGC City Geography Markup Language">CityGML</abbr> 2.0 and 1.0<a class="headerlink" href="#upgrading-citygml-20-and-10" title="Link to this headline for referencing">¶</a></h3>
 <p><abbr title="OGC City Geography Markup Language">CityGML</abbr> data can be exported from the 3DCityDB <code>v5</code> in the same version as it was imported, without loss. However,
 switching <abbr title="OGC City Geography Markup Language">CityGML</abbr> versions between import and export may result in data loss, as <abbr title="OGC City Geography Markup Language">CityGML</abbr> 3.0 is not fully backward
