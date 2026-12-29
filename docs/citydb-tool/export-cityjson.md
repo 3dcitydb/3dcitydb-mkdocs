@@ -39,18 +39,18 @@ For more details on the general export options and usage hints, see [here](expor
 
 ### CityJSON export options
 
-| Option                                | Description                                                                                              | Default value |
-|---------------------------------------|----------------------------------------------------------------------------------------------------------|---------------|
-| `-v`, `--cityjson-version=<version>`  | CityJSON version: `2.0`, `1.1`, `1.0`.                                                                   | `2.0`         |
-| `--[no-]json-lines`                   | Write output as CityJSON Text Sequence in JSON Lines format. This option requires CityJSON 1.1 or later. | `true`        |
-| `--pretty-print`                      | Format and indent output file.                                                                           |               |
-| `--html-safe`                         | Write JSON that is safe to embed into HTML.                                                              |               |
-| `--vertex-precision=<digits>`         | Number of decimal places to keep for geometry vertices.                                                  | 3             |
-| `--template-precision=<digits>`       | Number of decimal places to keep for template vertices.                                                  | 3             |
-| `--texture-vertex-precision=<digits>` | Number of decimal places to keep for texture vertices.                                                   | 7             |
-| `--[no-]transform-coordinates`        | Transform coordinates to integer values when exporting in CityJSON 1.0.                                  | `true`        |
-| `--replace-templates`                 | Replace template geometries with real coordinates.                                                       |               |
-| `--[no-]material-defaults`            | Use CityGML default values for material properties.                                                      | `true`        |
+| Option                                | Description                                                                                              | Default value       |
+|---------------------------------------|----------------------------------------------------------------------------------------------------------|---------------------|
+| `-v`, `--cityjson-version=<version>`  | CityJSON version: `2.0`, `1.1`, `1.0`.                                                                   | `2.0`               |
+| `--[no-]json-lines`                   | Write output as CityJSON Text Sequence in JSON Lines format. This option requires CityJSON 1.1 or later. | `true`              |
+| `--pretty-print`                      | Format and indent output file.                                                                           |                     |
+| `--html-safe`                         | Write JSON that is safe to embed into HTML.                                                              |                     |
+| `--vertex-precision=<digits>`         | Number of decimal places to keep for geometry vertices.                                                  | 3, or 9 for degrees |
+| `--template-precision=<digits>`       | Number of decimal places to keep for template vertices.                                                  | 3, or 9 for degrees |
+| `--texture-vertex-precision=<digits>` | Number of decimal places to keep for texture vertices.                                                   | 7                   |
+| `--[no-]transform-coordinates`        | Transform coordinates to integer values when exporting in CityJSON 1.0.                                  | `true`              |
+| `--replace-templates`                 | Replace template geometries with real coordinates.                                                       |                     |
+| `--[no-]material-defaults`            | Use CityGML default values for material properties.                                                      | `true`              |
 
 ### Upgrade options for CityGML 2.0 and 1.0
 
@@ -166,15 +166,21 @@ which also reduces the file size.
 The `export cityjson` command provides several options to format the CityJSON output:
 
 - `--vertex-precision`: Controls the number of decimal places retained for the coordinates of geometries. The coordinate
-  values will be rounded to the specified number of decimal places (default: `3`). This option balances data accuracy
-  with file size. More decimal places increase precision but may result in a larger file size.
+  values will be rounded to the specified number of decimal places (default: `3`, or `9` for degrees). This option
+  balances data accuracy with file size. More decimal places increase precision but may result in a larger file size.
 - `--template-precision`: Similar to `--vertex-precision`, but affects the number of decimal places for the coordinates
-  of implicit geometries (default: `3`).
+  of implicit geometries (default: `3`, or `9` for degrees).
 - `--texture-vertex-precision`: Similar to `--vertex-precision`, but affects the number of decimal places for texture
   coordinates (default: `7`).
 - `--pretty-print`: Enhances readability by adding line breaks and indentation to clearly represent the hierarchy and
   nesting of JSON elements, but increases file size.
 - `--html-safe`: Escapes special characters in the CityJSON output for safe use in HTML contexts.
+
+!!! note
+    The default of `9` decimal places is used if the coordinates in the output file are in degrees. This depends on the
+    CRS of the 3DCityDB instance or, if specified, on the [target CRS](export.md#reprojecting-geometries) of the export.
+    Heights are still rounded to `3` decimal places. If you set `--vertex-precision` yourself, the value applies to all
+    coordinates, including heights.
 
 !!! note
     The `--pretty-print` option cannot be used with streaming exports that use newline-delimited JSON.
