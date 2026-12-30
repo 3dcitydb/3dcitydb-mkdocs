@@ -281,11 +281,11 @@ attributes on export. Its keys are feature type names in the format `"prefix:nam
 }
 ```
 
-| Property                                                   | Description                                                                                                        | Default value |
-|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|---------------|
-| [`"exclude"`](export.md#selecting-and-renaming-properties) | Array of property names to leave out. The wildcard `*` stands for any sequence of characters.                      |               |
-| [`"keep"`](export.md#selecting-and-renaming-properties)    | Array of property names that are exported even if they match the `"exclude"` array. The wildcard `*` is supported. |               |
-| [`"rename"`](export.md#selecting-and-renaming-properties)  | Object that maps names of generic attributes to new names of generic attributes. Wildcards are not supported.      |               |
+| Property                                                   | Description                                                                                                                          | Default value |
+|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| [`"exclude"`](export.md#selecting-and-renaming-properties) | Array of property names or paths to leave out. In names, the wildcard `*` stands for any sequence of characters.                     |               |
+| [`"keep"`](export.md#selecting-and-renaming-properties)    | Array of property names or paths that are exported even if they match the `"exclude"` array. The wildcard `*` is supported in names. |               |
+| [`"rename"`](export.md#selecting-and-renaming-properties)  | Object that maps names of generic attributes to new names of generic attributes. Wildcards are not supported.                        |               |
 
 Each array or object is taken from the closest supertype that defines it and replaces the inherited one. More details on
 the rules are provided in the [usage section](export.md#selecting-and-renaming-properties).

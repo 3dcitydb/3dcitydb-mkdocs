@@ -495,7 +495,7 @@ the closest supertype that defines it and replaces the inherited one. In the exa
 
 - `"exclude"`: Properties to leave out. All kinds of properties can be excluded: attributes, generic attributes,
   geometries, addresses, appearances (`core:appearance`), subfeatures (for example, `bldg:buildingRoom` or
-  `core:boundary`) and the metadata `core:identifier`, `core:codeSpace`, `core:envelope`, `core:creationDate`,
+  `core:boundary`) and the metadata `core:identifier`, `core:envelope`, `core:creationDate`,
   `core:terminationDate`, `core:validFrom`, `core:validTo`, `core:lastModificationDate`, `core:updatingPerson`,
   `core:reasonForUpdate` and `core:lineage`. `core:objectId` cannot be excluded.
 - `"keep"`: Exceptions from `"exclude"`. These properties are exported even if they match the `"exclude"` list.
@@ -508,9 +508,29 @@ example `gen:internal_*`. `*` alone matches all properties except `core:objectId
 generic attributes, not the predefined `gen:class`, `gen:function` and `gen:usage` of generic city objects. These
 predefined properties are not renamed either.
 
+`"exclude"` and `"keep"` also accept paths to nested properties, with a dot between the steps. The following rule exports
+buildings with only their names, the values of their heights and the cities of their addresses.
+
+```json
+{
+  "bldg:Building": {
+    "exclude": ["*"],
+    "keep": ["core:name", "con:height.con:value", "bldg:address.core:city"]
+  }
+}
+```
+
+A path applies to each value of a property, for example, to all heights of a building. If a property has no nested
+property left, it is not exported. If both lists match, the longer path takes precedence, and `"keep"` does if both have
+the same length. For example, `"exclude": ["*", "con:height.con:status"]` with `"keep": ["con:height"]` exports the
+heights without their status. Paths cannot have wildcards and cannot lead into subfeatures or geometries.
+
+Since the dot separates the steps of a path, a dot that is part of an attribute name must be escaped as `\.`. In JSON, the
+backslash itself must be escaped, for example `"gen:zone\\.name"`. This also applies to the names in `"rename"`.
+
 Before the export starts, the property names are checked against the database schema. A name without wildcard must be a
-property of the feature type or one of its subtypes, unless it is the name of a generic attribute. Otherwise, the
-export stops with an error.
+property of the feature type or one of its subtypes, unless it is the name of a generic attribute. The same applies to
+each step of a path. Otherwise, the export stops with an error.
 
 A rule only applies to the properties of the feature itself. Nested subfeatures use the rule of their own feature type.
 For example, a rule for `core:AbstractThematicSurface` with `"exclude": ["core:appearance"]` removes the textures and
@@ -522,7 +542,10 @@ materials of the boundary surfaces of buildings, but keeps those of the building
       even though their target is not exported.
     - Appearance data that is no longer used is removed, and the envelope is updated. Features that no longer have a
       geometry are still exported.
-    - Excluding `core:identifier` also removes its `core:codeSpace`.
+    - Excluding `core:identifier` also removes its code space. To remove only the code space, exclude
+      `core:identifier.core:codeSpace`.
+    - If a text field of an address is excluded, such as `bldg:address.core:street`, its free text and its original xAL
+      are removed as well, as they may contain the same information.
     - Mandatory properties can be excluded as well, which may result in invalid output.
 
 `"exclude"` and `"keep"` use the names before renaming. If a generic attribute is renamed to the name of an existing
