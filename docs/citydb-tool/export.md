@@ -255,6 +255,9 @@ depending on the CityGML version, but any string value is allowed.
     - `minimum`: Similar to `or`, but only the geometry with the lowest LoD is exported.
     - `maximum`: Similar to `or`, but only the geometry with the highest LoD is exported.
 
+For `minimum` and `maximum`, terrain intersection curves are ignored when determining the lowest or highest LoD, unless
+a feature has no other geometries in the requested LoDs.
+
 !!! tip
     The LoD filter searches the feature and all its nested subfeatures at any level. A feature is exported if it or
     at least one of its subfeatures has a matching LoD representation.
