@@ -3979,6 +3979,8 @@ defines how geometries are filtered by these LoDs:</p>
 </table>
 <p>The <code>--lod</code> option is required for the <code>keep</code> and <code>remove</code> modes. For <code>minimum</code> and <code>maximum</code>, it can be omitted to consider
 all LoDs.</p>
+<p>Terrain intersection curves are ignored when determining the lowest or highest <abbr title="Level of Detail">LoD</abbr>, unless a top-level feature and its
+subfeatures have no other geometries in the LoDs considered.</p>
 <p>Appearances of geometries that are not imported are removed. Features and subfeatures that have geometries only in
 LoDs that are not imported are skipped, while features without any <abbr title="Level of Detail">LoD</abbr> geometry are not affected. Existing bounding
 boxes of the imported features are updated to the remaining geometries.</p>
