@@ -3333,8 +3333,9 @@ limit. JIT compilation is enabled by default up to PostgreSQL 18, and disabled f
 accounts for much of the execution time, first disable JIT compilation in your session and run the query again:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">jit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">off</span><span class="p">;</span>
 </span></code></pre></div>
-<p>If this helps, you can disable it for the entire database. The setting applies to new connections, and a restart is not
-required:</p>
+<p>If this helps, you can disable it for the entire database. The setting applies to new connections, and a restart of
+the server is not required. Applications that keep their connections open, such as web services, may have to be
+restarted:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="o">&lt;</span><span class="k">database</span><span class="w"> </span><span class="n">name</span><span class="o">&gt;</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">jit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">off</span><span class="p">;</span>
 </span></code></pre></div>
 
