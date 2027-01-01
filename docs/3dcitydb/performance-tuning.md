@@ -121,8 +121,9 @@ accounts for much of the execution time, first disable JIT compilation in your s
 SET jit = off;
 ```
 
-If this helps, you can disable it for the entire database. The setting applies to new connections, and a restart is not
-required:
+If this helps, you can disable it for the entire database. The setting applies to new connections, and a restart of
+the server is not required. Applications that keep their connections open, such as web services, may have to be
+restarted:
 
 ``` sql
 ALTER DATABASE <database name> SET jit = off;
