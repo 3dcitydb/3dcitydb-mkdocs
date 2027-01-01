@@ -10,5 +10,6 @@ nav:
   - db-scripts.md
   - db-functions.md
   - db-upgrade.md
+  - performance-tuning.md
   - docker.md
   - ...

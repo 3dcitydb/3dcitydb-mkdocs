@@ -388,175 +388,70 @@ automated tests operating on the exact same data every time or you want to prepa
 
 ## Performance tuning
 
-The configuration of the PostgreSQL database has significant impact on performance, e.g. for data [`import`](../citydb-tool/import.md) and [`export`](../citydb-tool/export.md) operations. PostgreSQL databases offer a wide range of configuration parameters that affect database performance and enable e.g. parallelization of queries. Database optimization is a complex topic but using [PGTune](https://pgtune.leopard.in.ua){target="blank"} you can easily get a set of configuration options, that may help to increase database performance.
+The configuration of the PostgreSQL database has significant impact on performance, e.g. for data [`import`](../citydb-tool/import.md) and [`export`](../citydb-tool/export.md) operations. The [performance tuning](performance-tuning.md) page explains the most important settings and how to generate a set of settings for your system.
 
-1. Visit the [PGTune website](https://pgtune.leopard.in.ua/){target="blank"}, fill in the form and generate a set of parameters for your system. You will get something like this:
-
-    ``` text
-    # DB Version: 13
-    # OS Type: linux
-    # DB Type: mixed
-    # Total Memory (RAM): 8 GB
-    # CPUs num: 8
-    # Connections num: 20
-    # Data Storage: ssd
-
-    max_connections = 20
-    shared_buffers = 2GB
-    effective_cache_size = 6GB
-    maintenance_work_mem = 512MB
-    checkpoint_completion_target = 0.9
-    wal_buffers = 16MB
-    default_statistics_target = 100
-    random_page_cost = 1.1
-    effective_io_concurrency = 200
-    work_mem = 13107kB
-    min_wal_size = 1GB
-    max_wal_size = 4GB
-    max_worker_processes = 8
-    max_parallel_workers_per_gather = 4
-    max_parallel_workers = 8
-    max_parallel_maintenance_workers = 4
-    ```
-
-2. Pass these configuration parameters to `postgres` (see emphasized line) using the `-c` option when starting your 3DCityDB container with [`docker run`](https://docs.docker.com/engine/reference/run){target="blank"}.
-
-    === "Linux"
-
-        ``` bash hl_lines="4-20"
-        docker run -d -i -t --name citydb -p 5432:5432 \
-        -e SRID=25832 \
-        -e POSTGRES_PASSWORD=changeMe \
-        3dcitydb/3dcitydb-pg postgres \
-        -c max_connections=20 \
-        -c shared_buffers=2GB \
-        -c effective_cache_size=6GB \
-        -c maintenance_work_mem=512MB \
-        -c checkpoint_completion_target=0.9 \
-        -c wal_buffers=16MB \
-        -c default_statistics_target=100 \
-        -c random_page_cost=1.1 \
-        -c effective_io_concurrency=200 \
-        -c work_mem=13107kB \
-        -c min_wal_size=1GB \
-        -c max_wal_size=4GB \
-        -c max_worker_processes=8 \
-        -c max_parallel_workers_per_gather=4 \
-        -c max_parallel_workers=8 \
-        -c max_parallel_maintenance_workers=4
-        ```
-
-    === "Windows CMD"
-
-        ``` bat hl_lines="4-20"
-        docker run -d -i -t --name citydb -p 5432:5432 ^
-        -e SRID=25832 ^
-        -e POSTGRES_PASSWORD=changeMe ^
-        3dcitydb/3dcitydb-pg postgres ^
-        -c max_connections=20 ^
-        -c shared_buffers=2GB ^
-        -c effective_cache_size=6GB ^
-        -c maintenance_work_mem=512MB ^
-        -c checkpoint_completion_target=0.9 ^
-        -c wal_buffers=16MB ^
-        -c default_statistics_target=100 ^
-        -c random_page_cost=1.1 ^
-        -c effective_io_concurrency=200 ^
-        -c work_mem=13107kB ^
-        -c min_wal_size=1GB ^
-        -c max_wal_size=4GB ^
-        -c max_worker_processes=8 ^
-        -c max_parallel_workers_per_gather=4 ^
-        -c max_parallel_workers=8 ^
-        -c max_parallel_maintenance_workers=4
-        ```
-
-### Hints for highly parallel systems
-
-If you are running 3DCityDB Docker on a server with many CPUs, a lot of queries can run in parallel, if you apply suitable tuning options as described above. For highly parallel queries PostgreSQL might exceed shared memory space. Thus, it is recommended to increase Docker shared memory size using the [`--shm-size`](https://docs.docker.com/reference/cli/docker/container/run/#options){target="blank"} option of [`docker run`](https://docs.docker.com/reference/cli/docker/container/run/){target="blank"}. Make sure PostgreSQL's [`shared_buffers`](https://www.postgresql.org/docs/current/runtime-config-resource.html) option is increased accordingly, as shown in the example below. Testing indicates that increasing the PostgreSQL [`max_locks_per_transaction`](https://www.postgresql.org/docs/current/runtime-config-locks.html) option is necessary too for large performance gains.
-
-Let's assume a server with following configuration:
-
-``` text hl_lines="4 5"
-# DB Version: 17
-# OS Type: linux
-# DB Type: dw
-# Total Memory (RAM): 32 GB
-# CPUs num: 16
-# Connections num: 100
-# Data Storage: ssd
-
-max_connections = 100
-shared_buffers = 8GB
-effective_cache_size = 24GB
-maintenance_work_mem = 2GB
-checkpoint_completion_target = 0.9
-wal_buffers = 16MB
-default_statistics_target = 500
-random_page_cost = 1.1
-effective_io_concurrency = 200
-work_mem = 36157kB
-huge_pages = try
-min_wal_size = 4GB
-max_wal_size = 16GB
-max_worker_processes = 16
-max_parallel_workers_per_gather = 8
-max_parallel_workers = 16
-max_parallel_maintenance_workers = 4
-```
+To apply the settings to a 3DCityDB container, pass them to `postgres` using the `-c` option when starting the container with [`docker run`](https://docs.docker.com/engine/reference/run){target="blank"} (see emphasized lines). You can add any other setting in the same way.
 
 === "Linux"
 
-    ``` bash hl_lines="2 7 23"
+    ``` bash hl_lines="5-10"
+    docker run -d -i -t --name citydb -p 5432:5432 \
+        -e SRID=25832 \
+        -e POSTGRES_PASSWORD=changeMe \
+        3dcitydb/3dcitydb-pg postgres \
+        -c shared_buffers=8GB \
+        -c effective_cache_size=24GB \
+        -c work_mem=36157kB \
+        -c random_page_cost=1.1 \
+        -c maintenance_work_mem=2GB \
+        -c max_wal_size=16GB
+    ```
+
+=== "Windows CMD"
+
+    ``` bat hl_lines="5-10"
+    docker run -d -i -t --name citydb -p 5432:5432 ^
+        -e SRID=25832 ^
+        -e POSTGRES_PASSWORD=changeMe ^
+        3dcitydb/3dcitydb-pg postgres ^
+        -c shared_buffers=8GB ^
+        -c effective_cache_size=24GB ^
+        -c work_mem=36157kB ^
+        -c random_page_cost=1.1 ^
+        -c maintenance_work_mem=2GB ^
+        -c max_wal_size=16GB
+    ```
+
+### Hints for highly parallel systems
+
+[Parallel queries](performance-tuning.md#parallel-queries) exchange data through shared memory, which Docker limits to 64 MB per container by default. Highly parallel queries might exceed this limit and fail. Thus, it is recommended to increase the shared memory size using the [`--shm-size`](https://docs.docker.com/reference/cli/docker/container/run/#options){target="blank"} option of [`docker run`](https://docs.docker.com/reference/cli/docker/container/run/){target="blank"}, for example on a server with 32 GB of memory and 16 CPUs:
+
+=== "Linux"
+
+    ``` bash hl_lines="2"
     docker run -d -i -t --name citydb -p 5432:5432 \
         --shm-size=8g \
         -e SRID=25832 \
         -e POSTGRES_PASSWORD=changeMe \
-    3dcitydb/3dcitydb-pg postgres \
-        -c max_connections=100 \
+        3dcitydb/3dcitydb-pg postgres \
         -c shared_buffers=8GB \
-        -c effective_cache_size=24GB \
-        -c maintenance_work_mem=2GB \
-        -c checkpoint_completion_target=0.9 \
-        -c wal_buffers=16MB \
-        -c default_statistics_target=500 \
-        -c random_page_cost=1.1 \
-        -c effective_io_concurrency=200 \
-        -c work_mem=36157kB \
-        -c huge_pages=try \
-        -c min_wal_size=4GB \
-        -c max_wal_size=16GB \
         -c max_worker_processes=16 \
-        -c max_parallel_workers_per_gather=8 \
         -c max_parallel_workers=16 \
-        -c max_parallel_maintenance_workers=4 \
+        -c max_parallel_workers_per_gather=8 \
         -c max_locks_per_transaction=1024
     ```
 
 === "Windows CMD"
 
-    ``` bash hl_lines="2 7 23"
+    ``` bat hl_lines="2"
     docker run -d -i -t --name citydb -p 5432:5432 ^
         --shm-size=8g ^
         -e SRID=25832 ^
         -e POSTGRES_PASSWORD=changeMe ^
-    3dcitydb/3dcitydb-pg postgres ^
-        -c max_connections=100 ^
+        3dcitydb/3dcitydb-pg postgres ^
         -c shared_buffers=8GB ^
-        -c effective_cache_size=24GB ^
-        -c maintenance_work_mem=2GB ^
-        -c checkpoint_completion_target=0.9 ^
-        -c wal_buffers=16MB ^
-        -c default_statistics_target=500 ^
-        -c random_page_cost=1.1 ^
-        -c effective_io_concurrency=200 ^
-        -c work_mem=36157kB ^
-        -c huge_pages=try ^
-        -c min_wal_size=4GB ^
-        -c max_wal_size=16GB ^
         -c max_worker_processes=16 ^
-        -c max_parallel_workers_per_gather=8 ^
         -c max_parallel_workers=16 ^
-        -c max_parallel_maintenance_workers=4 ^
+        -c max_parallel_workers_per_gather=8 ^
         -c max_locks_per_transaction=1024
     ```
