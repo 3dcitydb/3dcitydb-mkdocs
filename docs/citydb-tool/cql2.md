@@ -84,7 +84,7 @@ The following table lists the conformance classes of the CQL2 standard and their
 | Case-insensitive Comparison                              |    Yes    | `CASEI` function.                                                                                                                                            |
 | Accent-insensitive Comparison                            |    Yes    | `ACCENTI` function. Requires the PostgreSQL `unaccent` extension, see [here](cql2-predicates.md#case-and-accent-insensitive-comparisons).                    |
 | Basic Spatial Functions                                  |    Yes    | `S_INTERSECTS` with point and bounding box literals.                                                                                                         |
-| Basic Spatial Functions with additional Spatial Literals |    Yes    | All WKT geometry types except `GEOMETRYCOLLECTION`.                                                                                                          |
+| Basic Spatial Functions with additional Spatial Literals |    Yes    | `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOINT`, `MULTILINESTRING`, `MULTIPOLYGON`, and `GEOMETRYCOLLECTION`.                                                 |
 | Spatial Functions                                        |    Yes    | `S_INTERSECTS`, `S_EQUALS`, `S_DISJOINT`, `S_TOUCHES`, `S_WITHIN`, `S_OVERLAPS`, `S_CROSSES`, `S_CONTAINS`.                                                  |
 | Temporal Functions                                       |    No     | Temporal operators such as `T_AFTER` and time intervals are not supported. Use comparison operators with date and timestamp literals instead.                |
 | Array Functions                                          |    No     | Array operators such as `A_CONTAINS` are not supported. Multi-valued properties are handled as described [here](cql2-properties.md#multi-valued-properties). |
@@ -209,6 +209,6 @@ The following parts of CQL2 are not supported by citydb-tool:
   dates and timestamps with the comparison operators instead.
 - Array operators (`A_EQUALS`, `A_CONTAINS`, `A_CONTAINEDBY`, `A_OVERLAPS`) and array literals outside of `IN` lists.
 - Custom functions other than `CASEI`, `ACCENTI`, and `INDEX`.
-- `GEOMETRYCOLLECTION` and empty geometries as literals.
+- Empty geometries and nested `GEOMETRYCOLLECTION` geometries as literals.
 
 Filters using an unsupported part fail with an error message before the database is queried.

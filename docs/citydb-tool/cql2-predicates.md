@@ -73,7 +73,7 @@ BBOX(458780, 5438330, 0, 458832, 5438355, 50)
 ```
 
 The coordinates are expected in the CRS of the 3DCityDB instance unless a different CRS is set with `--filter-crs`, see
-[here](#coordinate-reference-system). `GEOMETRYCOLLECTION` and empty geometries are not supported.
+[here](#coordinate-reference-system). Empty geometries and nested `GEOMETRYCOLLECTION` geometries are not supported.
 
 ## Comparison predicates
 
