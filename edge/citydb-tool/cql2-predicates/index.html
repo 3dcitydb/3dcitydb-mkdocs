@@ -3647,7 +3647,7 @@ after the geometry type for 3D coordinates.</p>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>BBOX(458780, 5438330, 0, 458832, 5438355, 50)
 </span></code></pre></div>
 <p>The coordinates are expected in the <abbr title="Coordinate Reference System">CRS</abbr> of the 3DCityDB instance unless a different <abbr title="Coordinate Reference System">CRS</abbr> is set with <code>--filter-crs</code>, see
-<a href="#coordinate-reference-system">here</a>. <code>GEOMETRYCOLLECTION</code> and empty geometries are not supported.</p>
+<a href="#coordinate-reference-system">here</a>. Empty geometries and nested <code>GEOMETRYCOLLECTION</code> geometries are not supported.</p>
 <h2 id="comparison-predicates">Comparison predicates<a class="headerlink" href="#comparison-predicates" title="Link to this headline for referencing">¶</a></h2>
 <h3 id="binary-comparisons">Binary comparisons<a class="headerlink" href="#binary-comparisons" title="Link to this headline for referencing">¶</a></h3>
 <p>The comparison operators are <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, and <code>&gt;=</code>. They can be applied to strings, numbers, booleans,

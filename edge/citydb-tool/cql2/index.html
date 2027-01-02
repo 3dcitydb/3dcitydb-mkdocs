@@ -3418,7 +3418,7 @@ encodings.</p>
 <tr>
 <td>Basic Spatial Functions with additional Spatial Literals</td>
 <td style="text-align: center;">Yes</td>
-<td>All WKT geometry types except <code>GEOMETRYCOLLECTION</code>.</td>
+<td><code>POINT</code>, <code>LINESTRING</code>, <code>POLYGON</code>, <code>MULTIPOINT</code>, <code>MULTILINESTRING</code>, <code>MULTIPOLYGON</code>, and <code>GEOMETRYCOLLECTION</code>.</td>
 </tr>
 <tr>
 <td>Spatial Functions</td>
@@ -3585,7 +3585,7 @@ avoids shell escaping and makes filters reusable.</p>
   dates and timestamps with the comparison operators instead.</li>
 <li>Array operators (<code>A_EQUALS</code>, <code>A_CONTAINS</code>, <code>A_CONTAINEDBY</code>, <code>A_OVERLAPS</code>) and array literals outside of <code>IN</code> lists.</li>
 <li>Custom functions other than <code>CASEI</code>, <code>ACCENTI</code>, and <code>INDEX</code>.</li>
-<li><code>GEOMETRYCOLLECTION</code> and empty geometries as literals.</li>
+<li>Empty geometries and nested <code>GEOMETRYCOLLECTION</code> geometries as literals.</li>
 </ul>
 <p>Filters using an unsupported part fail with an error message before the database is queried.</p>
 
